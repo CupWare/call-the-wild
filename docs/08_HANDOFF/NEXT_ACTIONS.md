@@ -1,0 +1,25 @@
+# Next actions
+
+_Updated 2026-12-10._
+
+## For the owner (this week)
+1. **CTW-0010**: review the [decision log](../00_FOUNDATION/DECISION_LOG.md) D-008…D-021: approve, change or reject each. (~1 h; read [GDD](../02_GAME_DESIGN/GAME_DESIGN_DOCUMENT.md) first.)
+2. **CTW-0012**: tell us team size, hours per week and budget.
+3. **CTW-0007**: start a trademark search for the title (and alternatives) and the 12 creature names.
+4. Answer the other [open questions](OPEN_QUESTIONS.md) when convenient.
+5. Optional: share the [handoff](HANDOFF_FOR_CHATGPT.md) with ChatGPT for an independent review.
+
+## Next up once design is approved (parallel)
+| Task | Who | Effort |
+|---|---|---|
+| CTW-0013 Greybox migration feel test | Dev (or Claude via Roblox Studio tools, if connected) | 3d |
+| CTW-0016 Visual target + 3 concept sheets | Art | 5d |
+| CTW-0017 Tutorial script | Claude | 1d |
+| CTW-0018 Clickable UI wireframes | Claude | 3d |
+| CTW-0009 Competitor live snapshots | Claude | 0.5d |
+
+## Then (Phase 2 start)
+CTW-0020 Rojo + CI → CTW-0021/0022/0024/0025 in parallel → CTW-0026 CreatureService.
+
+## First 10 development tasks
+CTW-0010, 0012, 0013, 0016, 0020, 0021, 0022, 0024, 0025, 0026. Details in [TASK_BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md).

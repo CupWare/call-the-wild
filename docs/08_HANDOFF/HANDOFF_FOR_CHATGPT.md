@@ -1,0 +1,48 @@
+# Handoff for ChatGPT (and any independent reviewer)
+
+_Last updated 2026-12-10 by Claude. Update whenever a major design or technical decision changes._
+
+You are reviewing **Call the Wild** (working title), a commercial Roblox creature-collection game. You can't talk to Claude; this repo is the shared source of truth. Please read [AGENTS.md](../../AGENTS.md) first.
+
+## 1. Vision (APPROVED direction)
+"Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
+
+## 2. Latest mechanics (all PROPOSED unless marked)
+- **Size:** log-normal, median 1.00×, σ by species variance (0.15/0.20/0.25), clamp 0.25-4.0×; 9 percentile classes from Microscopic (1/10,000) to Titanic (1/10,000); stored with percentile and distribution version; immutable. 10M-roll simulation verified. → [SIZE](../02_GAME_DESIGN/SIZE_RANDOMIZATION.md)
+- **Rarity axes:** species tier (5) + size class + coat (Standard/Dusk 1:40/Gilded 1:400/Aurora 1:4,000) + trait (~10%, 4 traits). One "1 in N" rarity score. → [CREATURE](../02_GAME_DESIGN/CREATURE_SYSTEM.md), [PERKS](../02_GAME_DESIGN/PERKS_AND_MUTATIONS.md)
+- **Migration:** every 5 min. 6-10 visible Followers (each player claims one with a 3 s hold) + 1 Leader (Rare+) won by weighted draw in the Calling Circle; Bond pity 1.0-3.0×; every 8th is a Grand Migration; Leader tier odds scale with server population to stop private-server farming; Robux never affects Leader odds. → [MIGRATION](../02_GAME_DESIGN/MIGRATION_EVENTS.md)
+- **Sanctuary:** 6-30 spots, habitat zones (+25% match), habitat levels (+12%/level), offline 30%/8 h, no collect chore. → [SANCTUARY](../02_GAME_DESIGN/SANCTUARY_SYSTEM.md)
+- **Growth:** Young → Adult → Elder while displayed; income/visual only; never touches size roll.
+- **Economy:** one soft currency (Coins), **not sold for Robux at launch**; creature supply fixed by odds; exponential sinks; 5% coin burn on trades. → [ECONOMY](../02_GAME_DESIGN/ECONOMY.md)
+- **Trading:** same-server; Ready resets on change; 5 s review; lopsided warning; Trade Ready quiz; write-ahead journal with idempotent replay; PolicyService gating. → [TRADING](../02_GAME_DESIGN/TRADING_SYSTEM.md)
+- **Map:** Ring Trail (hub center, 8 plots on a ring, herd loop between); River Valley rejected for fairness. → [MAP](../02_GAME_DESIGN/MAP_AND_WORLD_DESIGN.md)
+- **Tech:** Rojo + Git, plain service modules, ProfileStore, deterministic herd path rendered client-side. → [ARCH](../03_TECHNICAL/TECHNICAL_ARCHITECTURE.md)
+- **Monetization:** passes (spots, storage, offline), subscription, cosmetics, Stampede Horn (server event with odds disclosure), private servers, rewarded video. → [MONETIZATION](../05_BUSINESS/MONETIZATION.md)
+
+## 3. Important decisions
+See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007. PROPOSED: D-008…D-021.
+
+## 4. Roadmap status
+Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
+
+## 5. Recent changes
+2026-12-10: Project created; full documentation and simulations. → [CHANGELOG](../../CHANGELOG.md)
+
+## 6. Open questions
+→ [OPEN_QUESTIONS](OPEN_QUESTIONS.md) (title trademark risk, team/budget, Rojo, size class names).
+
+## 7. Top risks
+1. **Discovery/market timing**: the creature/garden trend may cool; Roblox bookings fell YoY in Q3 2026 [S05].
+2. **Hook unproven**: is a visible shared herd more exciting than private rolls? (A-01) Test with greybox first.
+3. **Title trademark conflict** (IP-01).
+4. **Trade integrity bugs** (dupes destroy economies): mitigated by journal + chaos tests.
+5. **Art throughput**: 12 species + map is the longest MVP track.
+
+## 8. Please review independently
+1. Is the **Follower + Leader** split the simplest exciting version of the migration? Would you cut anything?
+2. Are **three rarity axes** too many for 9-12 year olds? Is the "1 in N" score enough to make them legible?
+3. Is the **log-normal σ = 0.20** spread visually exciting enough? Would a fat-tailed mixture be better?
+4. Monetization: is excluding coin packs leaving too much revenue on the table, or is it the right trust trade-off?
+5. Any **policy or IP risks** we missed (Roblox paid-random-item rules, Select eligibility for trading games)?
+6. Economy: is the day-1 pace (6 → 12-17 spots) too fast? Late-game sink plan sufficient?
+Write findings into [OPEN_QUESTIONS § Reviewer findings](OPEN_QUESTIONS.md#reviewer-findings).

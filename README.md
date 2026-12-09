@@ -1,0 +1,42 @@
+# CALL THE WILD (working title)
+
+An original Roblox creature-collection game. Players collect creatures as **collectibles** (not companions or fighters). Every creature has a **permanent, server-rolled size**. Players claim new creatures from **shared migrations** that cross their server, show them off in their **sanctuary**, earn passive income and **trade**.
+
+> Status: **Phase 0/1: research and design proposal.** No game code yet. Everything marked PROPOSED needs owner approval. See [CURRENT_STATE.md](CURRENT_STATE.md).
+
+## Start here
+| If you want to… | Read |
+|---|---|
+| Understand the game in 5 minutes | [Project brief](docs/00_FOUNDATION/PROJECT_BRIEF.md) → [Game vision](docs/00_FOUNDATION/GAME_VISION.md) |
+| See what's decided vs proposed | [Decision log](docs/00_FOUNDATION/DECISION_LOG.md) |
+| Know what to do next | [Next actions](docs/08_HANDOFF/NEXT_ACTIONS.md) |
+| Review as ChatGPT / an outside reviewer | [Handoff for ChatGPT](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md) |
+| Work in this repo as an AI agent | [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) |
+
+## Documentation map
+**00 Foundation**: [Project brief](docs/00_FOUNDATION/PROJECT_BRIEF.md) · [Game vision](docs/00_FOUNDATION/GAME_VISION.md) · [Pillars](docs/00_FOUNDATION/GAME_PILLARS.md) · [Glossary](docs/00_FOUNDATION/GLOSSARY.md) · [Assumptions](docs/00_FOUNDATION/ASSUMPTIONS.md) · [Decision log](docs/00_FOUNDATION/DECISION_LOG.md)
+
+**01 Research**: [Market research](docs/01_RESEARCH/MARKET_RESEARCH.md) · [Competitor analysis](docs/01_RESEARCH/COMPETITOR_ANALYSIS.md) · [Target audience](docs/01_RESEARCH/TARGET_AUDIENCE.md) · [Player psychology](docs/01_RESEARCH/PLAYER_PSYCHOLOGY.md) · [IP risk register](docs/01_RESEARCH/IP_RISK_REGISTER.md)
+
+**02 Game design**: [GDD (master)](docs/02_GAME_DESIGN/GAME_DESIGN_DOCUMENT.md) · [Core loop](docs/02_GAME_DESIGN/CORE_GAMEPLAY_LOOP.md) · [Creatures](docs/02_GAME_DESIGN/CREATURE_SYSTEM.md) · [Size randomization](docs/02_GAME_DESIGN/SIZE_RANDOMIZATION.md) · [Perks & mutations](docs/02_GAME_DESIGN/PERKS_AND_MUTATIONS.md) · [Migration events](docs/02_GAME_DESIGN/MIGRATION_EVENTS.md) · [Sanctuary](docs/02_GAME_DESIGN/SANCTUARY_SYSTEM.md) · [Progression](docs/02_GAME_DESIGN/PROGRESSION_SYSTEM.md) · [Economy](docs/02_GAME_DESIGN/ECONOMY.md) · [Trading](docs/02_GAME_DESIGN/TRADING_SYSTEM.md) · [Social](docs/02_GAME_DESIGN/SOCIAL_SYSTEMS.md) · [Map & world](docs/02_GAME_DESIGN/MAP_AND_WORLD_DESIGN.md)
+
+**03 Technical**: [Architecture](docs/03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) · [Project structure](docs/03_TECHNICAL/PROJECT_STRUCTURE.md) · [Data model](docs/03_TECHNICAL/DATA_MODEL.md) · [Server/client](docs/03_TECHNICAL/SERVER_CLIENT_ARCHITECTURE.md) · [Security & anti-exploit](docs/03_TECHNICAL/SECURITY_AND_ANTI_EXPLOIT.md) · [Performance](docs/03_TECHNICAL/PERFORMANCE.md) · [Testing strategy](docs/03_TECHNICAL/TESTING_STRATEGY.md)
+
+**04 UX & art**: [UI/UX](docs/04_UX_AND_ART/UI_UX_DESIGN.md) · [Visual identity](docs/04_UX_AND_ART/VISUAL_IDENTITY.md) · [Creature art](docs/04_UX_AND_ART/CREATURE_ART_GUIDELINES.md) · [Animation](docs/04_UX_AND_ART/ANIMATION_GUIDELINES.md) · [Asset pipeline](docs/04_UX_AND_ART/ASSET_PIPELINE.md)
+
+**05 Business**: [Monetization](docs/05_BUSINESS/MONETIZATION.md) · [Revenue model](docs/05_BUSINESS/REVENUE_MODEL.md) · [Retention](docs/05_BUSINESS/RETENTION_STRATEGY.md) · [Analytics](docs/05_BUSINESS/ANALYTICS.md) · [Live ops](docs/05_BUSINESS/LIVE_OPERATIONS.md)
+
+**06 Production**: [Master roadmap](docs/06_PRODUCTION/MASTER_ROADMAP.md) · [Milestones](docs/06_PRODUCTION/MILESTONES.md) · [Task backlog](docs/06_PRODUCTION/TASK_BACKLOG.md) · [Dev workflow](docs/06_PRODUCTION/DEVELOPMENT_WORKFLOW.md) · [Test plan](docs/06_PRODUCTION/TEST_PLAN.md) · [Launch checklist](docs/06_PRODUCTION/LAUNCH_CHECKLIST.md)
+
+**07 References**: [Sources](docs/07_REFERENCES/SOURCES.md) · [Competitor refs](docs/07_REFERENCES/COMPETITOR_REFERENCES.md) · [Technical refs](docs/07_REFERENCES/TECHNICAL_REFERENCES.md) · [Design refs](docs/07_REFERENCES/DESIGN_REFERENCES.md)
+
+**08 Handoff**: [Handoff for ChatGPT](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md) · [Open questions](docs/08_HANDOFF/OPEN_QUESTIONS.md) · [Next actions](docs/08_HANDOFF/NEXT_ACTIONS.md)
+
+**Diagrams**: [Gameplay flow](diagrams/GAMEPLAY_FLOW.md) · [System architecture](diagrams/SYSTEM_ARCHITECTURE.md) · [Creature lifecycle](diagrams/CREATURE_LIFECYCLE.md) · [Migration flow](diagrams/MIGRATION_FLOW.md) · [Economy flow](diagrams/ECONOMY_FLOW.md) · [Dev dependencies](diagrams/DEVELOPMENT_DEPENDENCIES.md) · [Top-down map (SVG)](diagrams/MAP_TOPDOWN.svg)
+
+**Tools**: [Size simulation](tools/sim/size_sim.py) ([output](tools/sim/size_sim_output.txt)) · [Economy simulation](tools/sim/economy_sim.py) · [Revenue model](tools/sim/revenue_model.py)
+
+## Repo conventions
+- Docs are the source of truth. If code and docs disagree, raise it; don't silently "fix" either.
+- Labels: **APPROVED** (owner decided) · **PROPOSED** (needs approval) · **ASSUMPTION** (unverified) · **VERIFY** (check source before relying on it).
+- Every change to an approved decision goes through the [decision log](docs/00_FOUNDATION/DECISION_LOG.md).

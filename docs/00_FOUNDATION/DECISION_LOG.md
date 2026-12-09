@@ -1,0 +1,32 @@
+# Decision log
+
+Status: **APPROVED** = owner decided (in the master instruction of 2026-12-10, or later). **PROPOSED** = recommended by Claude, awaiting approval. **REJECTED** = considered and dropped.
+
+To change an APPROVED decision: problem → alternative → pros/cons → owner approval → new entry that supersedes the old one.
+
+| ID | Decision | Status | Reasoning / source |
+|---|---|---|---|
+| D-001 | Creatures are collectibles, not playable characters, fighters or workers | APPROVED | Owner master instruction §2 |
+| D-002 | Every creature gets a random, server-generated, permanent size; growth is separate | APPROVED | Owner §2 |
+| D-003 | Shared migration is the signature acquisition hook | APPROVED | Owner §3 |
+| D-004 | Original IP only; IP risks tracked; no legal-clearance claims | APPROVED | Owner §5 |
+| D-005 | No Palworld-style survival, combat, crafting trees or worker management | APPROVED | Owner §4 |
+| D-006 | Built in Roblox Studio with Luau | APPROVED | Owner §11 |
+| D-007 | Docs in this repo are the source of truth; ChatGPT reviews via the handoff file | APPROVED | Owner §18 |
+| D-008 | Size uses a **log-normal** distribution (median 1.00×, σ = 0.20 default, clamp 0.25-4.0×) with **percentile-based size classes** shared by all species | PROPOSED | Simulation shows uniform rolls make "rare" sizes common (2.85× would be 1 in 17). Log-normal is symmetric in feel (2× as rare as 0.5×). [SIZE_RANDOMIZATION](../02_GAME_DESIGN/SIZE_RANDOMIZATION.md) |
+| D-009 | Store size multiplier **and** percentile **and** distribution version at birth; never recompute | PROPOSED | Future rebalancing must not change owned creatures |
+| D-010 | Three rarity axes only: size class, coat (4 levels), trait (0-1). Plus species tier. | PROPOSED | Owner warned against overlapping rarity systems; this keeps one readable card |
+| D-011 | Growth: Young → Adult → Elder, time-based while displayed; affects income and an Elder cosmetic, **not** size roll | PROPOSED | Separates progression from collectible value (owner requirement) |
+| D-012 | Migration: 6-10 **Followers** (one claim per player per herd, first to finish a 3 s Call hold) + 1 **Leader** (weighted draw in the Calling Circle with Bond pity) | PROPOSED | Followers = guaranteed reward for everyone; Leader = shared drama. [MIGRATION_EVENTS](../02_GAME_DESIGN/MIGRATION_EVENTS.md) |
+| D-013 | Migration every 5 min; Grand Migration ~1 in 8; schedule per server | PROPOSED | ~3 per 15-min session; tune with telemetry (A-04) |
+| D-014 | Robux never affects contested Leader odds | PROPOSED | Pay-to-win in the shared moment would poison the signature mechanic and the trading economy |
+| D-015 | 8-player servers, 8 sanctuary plots | PROPOSED | Enough contestants for drama; manageable herd claim contention (A-03) |
+| D-016 | One soft currency (Coins); **Coins are not sold for Robux** at launch | PROPOSED | Keeps coin purchases non-random and non-paid, avoids pay-to-progress, simplifies paid-random-item compliance. Revisit after soft launch |
+| D-017 | Same-server trading only for MVP, with two-step confirm and a write-ahead trade journal | PROPOSED | Cross-server market is high-cost; prove trading demand first (A-09) |
+| D-018 | Map: **Ring Trail** layout (hub center, 8 plots on a ring, trail between) | PROPOSED | Every sanctuary is equidistant from the herd, which is fair. [MAP](../02_GAME_DESIGN/MAP_AND_WORLD_DESIGN.md) |
+| D-019 | Rojo + Git for code; ProfileStore for player data | PROPOSED | Git is our source of truth and two AIs need to read code; ProfileStore gives session locking. [ARCHITECTURE](../03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) |
+| D-020 | MVP content: 3 habitats × 4 species = 12 species on 3 base rigs | PROPOSED | Smallest set that shows variety and tests the pipeline |
+| D-021 | Target Roblox Select eligibility (Moderate or lower maturity, verified creator, 2SV) | PROPOSED | Core 9-15 audience must be able to find the game ([S08]) |
+| D-022 | Combat/battling | REJECTED | Owner D-001/D-005 |
+| D-023 | Uniform random size | REJECTED | Makes extremes common; see D-008 |
+| D-024 | Coin packs for Robux at launch | REJECTED (for now) | See D-016 |

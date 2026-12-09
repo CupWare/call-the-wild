@@ -1,0 +1,84 @@
+
+### sigma = 0.15
+| Class | Percentile band | Odds (1 in N) | Size range |
+|---|---|---|---|
+| Microscopic | 0.00%-0.01% | 10,000 | 0.25x-0.57x |
+| Pocket | 0.01%-0.10% | 1,111 | 0.57x-0.63x |
+| Tiny | 0.10%-1.00% | 111 | 0.63x-0.71x |
+| Small | 1.00%-15.00% | 7 | 0.71x-0.86x |
+| Normal | 15.00%-85.00% | 1 | 0.86x-1.17x |
+| Large | 85.00%-99.00% | 7 | 1.17x-1.42x |
+| Huge | 99.00%-99.90% | 111 | 1.42x-1.59x |
+| Colossal | 99.90%-99.99% | 1,111 | 1.59x-1.75x |
+| Titanic | 99.99%-100.00% | 10,000 | 1.75x-4.00x |
+P(size >= 2.0x) = 1 in 523,657
+P(size >= 2.5x) = 1 in 1,989,934,816
+P(size >= 2.85x) = 1 in 687,888,296,538
+P(size >= 3.0x) = 1 in 8,314,635,300,405
+P(size <= 0.5x) = 1 in 523,657
+P(size <= 0.35x) = 1 in 774,779,434,938
+
+### sigma = 0.2
+| Class | Percentile band | Odds (1 in N) | Size range |
+|---|---|---|---|
+| Microscopic | 0.00%-0.01% | 10,000 | 0.25x-0.48x |
+| Pocket | 0.01%-0.10% | 1,111 | 0.48x-0.54x |
+| Tiny | 0.10%-1.00% | 111 | 0.54x-0.63x |
+| Small | 1.00%-15.00% | 7 | 0.63x-0.81x |
+| Normal | 15.00%-85.00% | 1 | 0.81x-1.23x |
+| Large | 85.00%-99.00% | 7 | 1.23x-1.59x |
+| Huge | 99.00%-99.90% | 111 | 1.59x-1.86x |
+| Colossal | 99.90%-99.99% | 1,111 | 1.86x-2.10x |
+| Titanic | 99.99%-100.00% | 10,000 | 2.10x-4.00x |
+P(size >= 2.0x) = 1 in 3,782
+P(size >= 2.5x) = 1 in 433,130
+P(size >= 2.85x) = 1 in 12,227,473
+P(size >= 3.0x) = 1 in 50,629,671
+P(size <= 0.5x) = 1 in 3,782
+P(size <= 0.35x) = 1 in 13,085,984
+
+### sigma = 0.25
+| Class | Percentile band | Odds (1 in N) | Size range |
+|---|---|---|---|
+| Microscopic | 0.00%-0.01% | 10,000 | 0.25x-0.39x |
+| Pocket | 0.01%-0.10% | 1,111 | 0.39x-0.46x |
+| Tiny | 0.10%-1.00% | 111 | 0.46x-0.56x |
+| Small | 1.00%-15.00% | 7 | 0.56x-0.77x |
+| Normal | 15.00%-85.00% | 1 | 0.77x-1.30x |
+| Large | 85.00%-99.00% | 7 | 1.30x-1.79x |
+| Huge | 99.00%-99.90% | 111 | 1.79x-2.17x |
+| Colossal | 99.90%-99.99% | 1,111 | 2.17x-2.53x |
+| Titanic | 99.99%-100.00% | 10,000 | 2.53x-4.00x |
+P(size >= 2.0x) = 1 in 360
+P(size >= 2.5x) = 1 in 8,091
+P(size >= 2.85x) = 1 in 71,468
+P(size >= 3.0x) = 1 in 180,093
+P(size <= 0.5x) = 1 in 360
+P(size <= 0.35x) = 1 in 74,695
+
+Monte Carlo, sigma=0.2, N=10,000,000
+  Microscopic  expected 0.000100 got 0.000103
+  Pocket       expected 0.000900 got 0.000916
+  Tiny         expected 0.009000 got 0.008984
+  Small        expected 0.140000 got 0.139896
+  Normal       expected 0.700000 got 0.700183
+  Large        expected 0.140000 got 0.139905
+  Huge         expected 0.009000 got 0.009020
+  Colossal     expected 0.000900 got 0.000893
+  Titanic      expected 0.000100 got 0.000101
+  max=2.90x min=0.35x median=1.000x
+
+Uniform 0.5-3.0x: P(>=2.85x) = 1 in 17  (rare sizes become common)
+
+Expected daily supply at 1,000,000 rolls/day (all species combined):
+  Microscopic  100.0/day
+  Pocket       900.0/day
+  Tiny         9,000.0/day
+  Small        140,000.0/day
+  Normal       700,000.0/day
+  Large        140,000.0/day
+  Huge         9,000.0/day
+  Colossal     900.0/day
+  Titanic      100.0/day
+
+self-check passed
