@@ -8,14 +8,22 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 > **Status key (corrected 2026-12-10, V3.1 audit):**
 > 1. **Owner-approved decisions (in force):** D-001…D-007 and D-025 in the [decision log](../00_FOUNDATION/DECISION_LOG.md). D-001 still reads "creatures are collectibles, not playable characters, fighters or workers"; D-005 still forbids survival, combat, crafting and workers.
 > 2. **Proposed amendments (NOT approved):** letting creatures accompany players and use field skills (would amend D-001); any combat (would amend D-005).
-> 3. **New recommendations (NOT approved):** everything in the v2, v3 and V3.1 review docs.
-> 4. **Awaiting owner decision:** [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md), [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md), [V3.1 final decisions](V3_1/OWNER_FINAL_DECISIONS.md). The owner has approved **none** of them, and has not approved companions, field skills or combat.
+> 3. **New recommendations (NOT approved):** everything in the v2, v3, V3.1 and V3.2 review docs, including every balance number.
+> 4. **Awaiting owner decision:** [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md), [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md), [V3.1 final decisions](V3_1/OWNER_FINAL_DECISIONS.md), [V3.2 decisions B-01…B-10](V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32). The owner has approved **none** of them, and has not approved companions, field skills or combat.
 
 ## 1. Vision (APPROVED direction)
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V3.1 final design audit (2026-12-10, newest): read this first.** It corrects V3 and recommends **Scope B "D-plus"** with the **Balanced** budget:
+> **V3.2 balance integrity (2026-12-10, newest): read this first.** All files are in [V3_2/](V3_2/BALANCE_CONFIGURATION_V3_2.md):
+> - [BALANCE_CONFIGURATION_V3_2](V3_2/BALANCE_CONFIGURATION_V3_2.md): one canonical (still PROPOSED) value per balance parameter, generated from `tools/sim/v3_2/balance_config.py`.
+> - [TRACKING_STATE_MODEL](V3_2/TRACKING_STATE_MODEL.md): the V3.1 charge formula overcounted (Regular 8.0 → 5.6 trails a day).
+> - [SIZE_RARITY_FINAL](V3_2/SIZE_RARITY_FINAL.md): exact rarity from the stored z; 2.85× is 1 in 12.2M.
+> - [ECONOMY_SIMULATION_V3_2](V3_2/ECONOMY_SIMULATION_V3_2.md), [MIGRATION_VALIDATION](V3_2/MIGRATION_VALIDATION.md), [CREATURE_COLLECTION_AND_TRADING](V3_2/CREATURE_COLLECTION_AND_TRADING.md), [PROTOTYPE_REVISED](V3_2/PROTOTYPE_REVISED.md), [PRODUCTION_APPROVAL_PLAN](V3_2/PRODUCTION_APPROVAL_PLAN.md).
+> 
+> Supply is now **14.6 creatures per DAU per day** (Legendary 1 in 252). Owner decisions B-01…B-10 are in [PRODUCTION_APPROVAL_PLAN §6](V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32). Nothing is approved. The V3.1 block below is history where V3.2 differs.
+>
+> **V3.1 final design audit (2026-12-10).** It corrects V3 and recommends **Scope B "D-plus"** with the **Balanced** budget:
 > - an expedition team of 3 (1 visible lead + 2 pack);
 > - 12 species signature abilities;
 > - 3 size-gate tiers;
@@ -64,7 +72,7 @@ See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007 an
 Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
 
 ## 5. Recent changes
-2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2, V3 direction review and V3.1 final audit (proposals only). → [CHANGELOG](../../CHANGELOG.md)
+2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2, V3 direction review, V3.1 final audit and V3.2 balance integrity (proposals only). → [CHANGELOG](../../CHANGELOG.md)
 
 ## 6. Open questions
 → [OPEN_QUESTIONS](OPEN_QUESTIONS.md) (title trademark risk, team/budget, Rojo, size class names).

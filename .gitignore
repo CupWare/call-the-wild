@@ -6,3 +6,8 @@ __pycache__/
 # Roblox
 *.rbxlx.lock
 *.rbxl.lock
+
+# V3.2 sim intermediates (rebuilt by tools/sim/v3_2/run_all.py)
+tools/sim/v3_2/economy_results.pkl
+tools/sim/v3_2/supply_bags.json
+tools/sim/v3_2/*.log

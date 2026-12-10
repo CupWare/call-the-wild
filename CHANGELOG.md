@@ -2,6 +2,19 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V3.2 balance integrity and production readiness (PROPOSED, no approved decision changed)
+- New folder `docs/08_HANDOFF/V3_2/` with 8 docs:
+  - BALANCE_CONFIGURATION_V3_2: one canonical (PROPOSED) table of 36 parameters, generated from `tools/sim/v3_2/balance_config.py`;
+  - TRACKING_STATE_MODEL, SIZE_RARITY_FINAL, ECONOMY_SIMULATION_V3_2, MIGRATION_VALIDATION;
+  - CREATURE_COLLECTION_AND_TRADING, PROTOTYPE_REVISED, PRODUCTION_APPROVAL_PLAN (owner decisions B-01…B-10).
+- New sims in `tools/sim/v3_2/` (all read the config; `run_all.py` rebuilds every output). V1-V3.1 docs, sims and outputs are unchanged.
+- Corrections to V3.1:
+  - Tracking charges per day were overcounted (Regular 8.0 → 5.6 trails a day); supply is 14.6 creatures per DAU per day, not 15.3.
+  - The Grand Leader low-population rule had no effect; now scaled by pledgers at the draw.
+  - The V3.1 vault discarded active-play income (Regular 14%); the V3.1 economy auto-released creatures silently.
+  - Growth now happens only while displayed.
+- Updated CURRENT_STATE, HANDOFF_FOR_CHATGPT, NEXT_ACTIONS and README.
+
 ## 2026-12-10 · Claude · V3.1 final design audit (PROPOSED, no approved decision changed)
 - Approval status fixed in OWNER_DECISIONS_V3, DECISION_LOG (a "proposed amendments, not approved" section), HANDOFF_FOR_CHATGPT (§0 status key), CURRENT_STATE, NEXT_ACTIONS and README. D-001 and D-005 remain in force.
 - New folder `docs/08_HANDOFF/V3_1/` with 10 docs:

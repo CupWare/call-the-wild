@@ -2,9 +2,10 @@
 
 _Updated 2026-12-10._
 
-> Nothing in the v2, v3 or V3.1 reviews is approved. D-001 and D-005 remain in force: the owner has not approved companions, field skills or combat.
+> Nothing in the v2, v3, V3.1 or V3.2 reviews is approved, and no balance number is approved. D-001 and D-005 remain in force: the owner has not approved companions, field skills or combat.
 
 ## For the owner (this week)
+0000. **V3.2 balance integrity**: answer B-01…B-10 in [PRODUCTION_APPROVAL_PLAN §6](V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32), together with F-01…F-03. The next spending step it proposes is the prototype only (Stage 1, ~70 person-days).
 000. **V3.1 final audit**: answer F-01…F-13 in [OWNER_FINAL_DECISIONS](V3_1/OWNER_FINAL_DECISIONS.md), starting with F-01 (amend D-001), F-02 (keep D-005) and F-03 (scope). It replaces OD3-01…OD3-14 where they overlap.
 00. **V3 direction review**: answer OD3-01…OD3-14 in [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md). Start with OD3-01 (amend D-001 so creatures can accompany players) and OD3-03 (direction). v3 supersedes v2 OD-01, OD-05 and OD-10 ([mapping](OWNER_DECISIONS_V3.md#3-effect-on-the-open-v2-questions)).
 0. **Independent review v2**: answer OD-01…OD-14 in [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md) (start with OD-01, direction). Read [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) first (~30 min). The v2 answers replace parts of D-008…D-021, so do this together with CTW-0010.
