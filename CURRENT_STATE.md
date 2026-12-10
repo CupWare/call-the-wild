@@ -1,9 +1,9 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (independent review v2)_
+_Last updated: 2026-12-10 by Claude (V3 product direction review)_
 
 ## Phase
-**Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design **and the v2 review** ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)).
+**Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) and the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)). v3 recommends companions with size-gated field skills (needs D-001 amended) and no combat at launch. Next build step after sign-off: the first playable prototype (greybox).
 
 ## What exists
 | Area | State |

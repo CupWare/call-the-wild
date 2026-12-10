@@ -3,6 +3,7 @@
 _Updated 2026-12-10._
 
 ## For the owner (this week)
+00. **V3 direction review**: answer OD3-01…OD3-14 in [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md). Start with OD3-01 (amend D-001 so creatures can accompany players) and OD3-03 (direction). v3 supersedes v2 OD-01, OD-05 and OD-10 ([mapping](OWNER_DECISIONS_V3.md#3-effect-on-the-open-v2-questions)).
 0. **Independent review v2**: answer OD-01…OD-14 in [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md) (start with OD-01, direction). Read [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) first (~30 min). The v2 answers replace parts of D-008…D-021, so do this together with CTW-0010.
 1. **CTW-0010**: review the [decision log](../00_FOUNDATION/DECISION_LOG.md) D-008…D-021: approve, change or reject each. (~1 h; read [GDD](../02_GAME_DESIGN/GAME_DESIGN_DOCUMENT.md) first.)
 2. **CTW-0012**: tell us team size, hours per week and budget.
@@ -22,6 +23,9 @@ _Updated 2026-12-10._
 
 ## Then (Phase 2 start)
 CTW-0020 Rojo + CI → CTW-0021/0022/0024/0025 in parallel → CTW-0026 CreatureService.
+
+## After the v3 decisions
+The first tasks are V3-01…V3-08 in [OWNER_DECISIONS_V3 §4](OWNER_DECISIONS_V3.md#4-first-tasks-after-approval): decision log, prototype spec, greybox prototype, A/B playtest, legal searches.
 
 ## After the v2 decisions
 The first 10 tasks are T-01…T-10 in [OWNER_DECISIONS_V2 §3](OWNER_DECISIONS_V2.md#3-first-10-tasks-after-approval). They get CTW IDs (from CTW-0082) once approved. The list below is the v1 plan and will be re-ordered then.

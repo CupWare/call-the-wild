@@ -8,6 +8,14 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
+> **V3 product direction review (2026-12-10, newest): read this first.** The owner asked to reach Pokémon/Palworld players while keeping the collectible economy. v3 compares four directions and recommends **D-scoped**:
+> - One companion follows you and has one field verb (Sniff/Dig/Shove/Glow).
+> - **Size gates access** (Pocket-only burrows, Colossal-only boulders), never strength.
+> - Co-op non-combat Wild Trials; **no combat at launch**.
+> - Leader Trust replaced by **Pledge**; a 24 h Sanctuary Vault; Long Rest removed (12 h offline for all).
+>
+> This needs D-001 amended (owner decision). Docs: [comparison](GAME_DIRECTION_COMPARISON_V3.md), [companions](CREATURE_COMPANION_SYSTEM_V3.md), [gameplay](GAMEPLAY_V3_PROPOSAL.md), [sim audit](ECONOMY_SIMULATION_AUDIT_V3.md), [monetization](MONETIZATION_REVIEW_V3.md), [IP](IP_DISTINCTIVENESS_V3.md), [decisions](OWNER_DECISIONS_V3.md).
+>
 > **Independent review v2 (2026-12-10) proposes changes to several items below; none is approved yet.** Start with [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) and [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md). Headline proposals:
 > - Direction C, "Herds and Tracks": the migration stays the shared heartbeat, and Tracking in the existing biome wedges fills the gaps between herds ([comparison](GAME_DIRECTION_COMPARISON.md), [gameplay v2](GAMEPLAY_V2_PROPOSAL.md)).
 > - Migration: 10 fixed Followers + Straggler guarantee, 1.0 s contest window, grazing stops, Leader Trust, Grand at :00/:30.
@@ -34,7 +42,7 @@ See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007 an
 Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
 
 ## 5. Recent changes
-2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2 (proposals only). → [CHANGELOG](../../CHANGELOG.md)
+2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2 and V3 direction review (proposals only). → [CHANGELOG](../../CHANGELOG.md)
 
 ## 6. Open questions
 → [OPEN_QUESTIONS](OPEN_QUESTIONS.md) (title trademark risk, team/budget, Rojo, size class names).
@@ -47,7 +55,7 @@ Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. 
 5. **Art throughput**: 12 species + map is the longest MVP track.
 
 ## 8. Please review independently
-0. Review the **v2 proposals** first, especially direction C and the Leader Trust rule: are they the simplest fix?
+0. Review the **v3 direction** first: is D-scoped the right balance, and is "size gates access, never strength" enough to keep collectible value once creatures do things? Then the **v2 proposals**, especially direction C and the Leader Trust rule: are they the simplest fix?
 1. Is the **Follower + Leader** split the simplest exciting version of the migration? Would you cut anything?
 2. Are **three rarity axes** too many for 9-12 year olds? Is the "1 in N" score enough to make them legible?
 3. Is the **log-normal σ = 0.20** spread visually exciting enough? Would a fat-tailed mixture be better?

@@ -17,6 +17,7 @@ Owner answers needed. Ordered by how much they block. When answered, record the 
 
 ## Reviewer findings
 _ChatGPT and other reviewers: add findings here as `YYYY-MM-DD · reviewer · doc · finding · suggested change`._
+- 2026-12-10 · Claude (V3 direction review) · all · four directions compared; companions recommended, combat deferred; v2 sims corrected · see [GAME_DIRECTION_COMPARISON_V3](GAME_DIRECTION_COMPARISON_V3.md) and [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md)
 - 2026-12-10 · Claude (independent review v2) · all · 22 findings with severities and proposed fixes · see [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) and [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md)
 
 ## Resolved
