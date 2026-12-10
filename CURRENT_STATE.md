@@ -1,11 +1,24 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (V3.2.2 final technical consistency pass)_
+_Last updated: 2026-12-10 by Claude (V4.0 master design evolution)_
 
 ## Phase
 **Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)) and the **V3.1 final audit** ([OWNER_FINAL_DECISIONS](docs/08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md), which supersedes V3 where IDs overlap). V3.1 recommends Scope B (team of 3 companions, species signatures, size-gate tiers, no combat) with the Balanced budget; v3 recommended companions with size-gated field skills and no combat at launch. **None of this is approved:** D-001 (creatures are collectibles, not fighters or workers) and D-005 (no combat or survival) remain in force, and the owner has not approved companions, field skills or combat. Next build step after sign-off: the first playable prototype (greybox).
 
-**V3.2.2 (newest, final consistency pass):** [FINAL_CONSISTENCY_REPORT](docs/08_HANDOFF/V3_2_2/FINAL_CONSISTENCY_REPORT.md).
+**V4.0 (newest): combat, capture and mobile-first prototype.** The owner approved the direction; it's logged as D-026 and D-027 in the decision log. 18 PROPOSED docs live in [docs/10_GAMEPLAY_V4/](docs/10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md):
+- temperaments;
+- visible and hidden traits with a threat model;
+- size roles with capped formulas;
+- Wildbind Relics with an odds-form capture formula;
+- mobile and PC combat;
+- bosses with a fair capture window;
+- trading, sanctuary links and monetisation;
+- the map ([MAP_TOPDOWN_V4.png](diagrams/MAP_TOPDOWN_V4.png));
+- the prototype, architecture, budgets A/B/C and owner decisions V4-01…V4-13.
+
+Sims: `tools/sim/v4/v4_balance.py` (ran; self-checks passed). The prototype is not built: it needs V4-01 (฿291.5k) and V4-02 (an IP check on the capture deployment).
+
+**V3.2.2 (final consistency pass):** [FINAL_CONSISTENCY_REPORT](docs/08_HANDOFF/V3_2_2/FINAL_CONSISTENCY_REPORT.md).
 - Mint odds now include P(Normal size); the population number is renamed to the attribute rarity index.
 - Real herd provenance (Normal/Grand, pledgers, actual table) feeds a frozen, checksummed mint record.
 - The team is chosen from creatures on display, at no income cost.

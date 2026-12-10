@@ -1,0 +1,33 @@
+# Owner decisions V4
+
+**Already approved by the owner (V4.0 brief, 2026-12-10):**
+- **D-026:** creatures may accompany the player and fight alongside them.
+- **D-027:** combat, capture with consumable relics, and relic crafting are allowed.
+
+These resolve consolidated-sheet items **A-01** (amend D-001) and **A-02** (confirm no combat, now superseded) and replace **A-03** (scope). **A-05** (Stage 0.5 spend) is superseded by V4-01.
+
+**Everything below is PROPOSED.** Answer with **Approve**, **Change: …** or **Reject**. Each approval becomes a decision-log entry (D-028 onward).
+
+## Answer now (these block the prototype)
+| ID | Decision | Recommendation | Why | Blocks |
+|---|---|---|---|---|
+| **V4-01** | Budget for the combat-and-capture micro prototype | **Approve ฿291,500** (~฿364k with contingency), 69 person-days, ~6-7 weeks | Tests the whole new loop on real phones before the ~฿1.2M vertical slice ([roadmap A](PRODUCTION_ROADMAP_V4.md#a-combat-and-capture-micro-prototype)) | Everything |
+| **V4-02** | Capture deployment method | **Planted** relic for the prototype; commission an IP freedom-to-operate review before any thrown version | A thrown capture item is the mechanic in Nintendo's JP 7545191 (IP-04) ([capture §7](WILDBIND_CAPTURE_SYSTEM_V4.md#7-ip-and-originality)) | Capture build |
+| **V4-03** | Size perk formula | **C: class steps** (Normal 1.00; Small/Large 1.08; Tiny/Huge 1.18; Pocket/Colossal 1.25; Microscopic/Titanic 1.30). Includes A-04 (size model) | Formula A gives a muddy +4% to most creatures, and its headline values are 1-in-10M rolls ([size §1](SIZE_AND_ABILITY_SCALING_V4.md#1-the-perk-value-m-one-number-per-creature-from-its-stored-z)) | Combat tuning |
+| **V4-04** | Trait slots | **Visible slot** (Night Glow) + **hidden slot** (Thrifty, Herdmate, Keen, Swift, Resilient, Fortunate; 11.6%), rolled independently; hidden traits dormant in the wild | Your rule: some visible, rare ones hidden and unexploitable ([traits](HIDDEN_TRAIT_SECURITY_V4.md)) | Generation |
+| **V4-05** | Migration's role (D-003 is still APPROVED) | **Keep:** herds carry Docile/Curious creatures, and each player may calm-capture one per herd at +50% odds | Keeps the signature social hook alongside wild capture ([bosses §4](BOSS_AND_WORLD_EVENTS_V4.md#4-migration-events-d-003-approved-kept)) | Vertical slice |
+
+## Answer before the vertical slice
+| ID | Decision | Recommendation |
+|---|---|---|
+| V4-06 | Capture formula | Odds form with caps 95% / 60% / 35%, health factor 1 + 2(1−h)^1.5, condition cap ×2.0 |
+| V4-07 | Guardian capture rule | B: a 20 s window, one attempt per eligible player, first success wins, guaranteed chests for everyone |
+| V4-08 | Relics and Robux | No relic sold for Robux; cosmetic capture effects only |
+| V4-09 | Combat caps and tiers | Tier stat 1.00-1.20; caps of damage ×1.5, DR 30%, CDR 35%, evasion 25% |
+| V4-10 | Growth affects combat | Young 0.8 / Adult 1.0 / Elder 1.1; no XP levels |
+| V4-11 | Capture priority tag | 30 s for the first damager or the calm approacher, shared with their party |
+| V4-12 | Sealed trading | Allow trading uninspected creatures, with a server-guaranteed "Sealed" label |
+| V4-13 | Temperament catalogue | The table in [CREATURE_TEMPERAMENT_V4 §2](CREATURE_TEMPERAMENT_V4.md#2-distribution-per-species-mvp-catalogue-assumption) |
+
+## Still open from the consolidated sheet
+A-06…A-30 in [CONSOLIDATED_OWNER_APPROVALS](../08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) (rarity display, offline rate, storage, monetisation, legal) keep their status. V4 doesn't change them, except where the V4 docs name a replacement.

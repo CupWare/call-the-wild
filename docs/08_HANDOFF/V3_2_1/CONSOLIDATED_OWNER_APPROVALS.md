@@ -1,6 +1,6 @@
 # Consolidated owner approvals (V3.2.1, updated V3.2.2)
 
-**This is the owner's only active decision interface.** Answer A-01…A-05 now; the rest wait for Stage 0.5.
+> **V4.0 update:** the owner approved the V4 direction (D-026, D-027). That resolves A-01 and A-02 and replaces A-03. A-05 is superseded by V4-01, and A-04 is folded into V4-03. The immediate decisions are now V4-01…V4-05 in [OWNER_DECISIONS_V4](../../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md). A-06…A-30 remain open here.
 
 **One sheet for every open owner decision.** It replaces reading the D, OD (v2), OD3 (v3), F (V3.1) and B (V3.2) lists one by one. Those lists stay in place as history; each row here names the IDs it merges.
 - **Nothing on this sheet is approved.**

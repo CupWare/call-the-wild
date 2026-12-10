@@ -15,7 +15,12 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V3.2.2 final consistency pass (2026-12-10, newest): read this first.** [FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md) corrects the V3.2.1 rarity event, provenance, mint record, team selection, donation guard, filter and archive behaviour, and compares offline rates. The [approval sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) is the owner's only decision interface; only A-01…A-05 are needed now.
+> **V4.0 (2026-12-10, newest): read this first.** The owner approved a new direction: creature collection + action adventure + combat + capture + sanctuary economy + trading. It's logged as D-026 and D-027.
+> - Start at [MASTER_GAME_DESIGN_V4](../10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md); the owner's open decisions are [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md).
+> - Every V4 system and number is PROPOSED.
+> - Key risks: the capture-throw patent area (IP-04), mobile combat feel, and the cost increase (launch ~1,520 person-days).
+>
+> **V3.2.2 final consistency pass (2026-12-10):** [FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md) corrects the V3.2.1 rarity event, provenance, mint record, team selection, donation guard, filter and archive behaviour, and compares offline rates. The [approval sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) is the owner's only decision interface; only A-01…A-05 are needed now.
 >
 > **V3.2.1 correction pass (2026-12-10):** All files are in [V3_2_1/](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md):
 > - [CONSOLIDATED_OWNER_APPROVALS](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md): every open owner decision on one sheet (A-01…A-30); the five core ones come first.

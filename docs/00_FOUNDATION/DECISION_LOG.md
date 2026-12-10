@@ -28,7 +28,9 @@ To change an APPROVED decision: problem → alternative → pros/cons → owner 
 | D-020 | MVP content: 3 habitats × 4 species = 12 species on 3 base rigs | PROPOSED | Smallest set that shows variety and tests the pipeline |
 | D-021 | Target Roblox Select eligibility (Moderate or lower maturity, verified creator, 2SV) | PROPOSED | Core 9-15 audience must be able to find the game ([S08]) |
 | D-025 | Art style: **low poly, flat-shaded**. Faceted creatures; **blocky, chunky map** (stepped cliffs, angular rocks, geometric trees) in the spirit of blocky-terrain Roblox games the owner named (e.g. Deepwoken); keep our warm habitat palettes | APPROVED | Owner, 2026-12-10. Replaces the PROPOSED "storybook" soft look. Also cheaper to model and lighter to render on phones. [VISUAL_IDENTITY](../04_UX_AND_ART/VISUAL_IDENTITY.md) |
-| D-022 | Combat/battling | REJECTED | Owner D-001/D-005 |
+| D-026 | **Amends D-001.** Creatures are still collectibles first, but they may now **accompany the player and fight alongside them** as AI companions: 1 active + 2 passive support. They're never directly controlled playable characters and never workers. | APPROVED | Owner V4.0 brief, 2026-12-10 ("Creature Collection + Action Adventure + Combat + Capture + Sanctuary Economy + Trading"). Details PROPOSED in [MASTER_GAME_DESIGN_V4](../10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md) |
+| D-027 | **Supersedes D-005 and D-022.** Mobile-first action combat against wildlife and bosses, capture of wild creatures with consumable devices (Wildbind Relics), and relic crafting from gathered materials are allowed. Still excluded: survival needs (hunger, temperature), base-building, deep crafting trees, creature workers, PvP. | APPROVED (direction); every system and number PROPOSED | Owner V4.0 brief. **IP:** a thrown capture item sits in the patent area of IP-04; the deployment method needs a lawyer's freedom-to-operate check before it's built ([WILDBIND_CAPTURE_SYSTEM_V4](../10_GAMEPLAY_V4/WILDBIND_CAPTURE_SYSTEM_V4.md)) |
+| D-022 | Combat/battling | REJECTED, **superseded by D-027** | Owner D-001/D-005 at the time |
 | D-023 | Uniform random size | REJECTED | Makes extremes common; see D-008 |
 | D-024 | Coin packs for Robux at launch | REJECTED (for now) | See D-016 |
 
@@ -37,7 +39,7 @@ These are recommendations from Claude's reviews. They change nothing above until
 
 | Proposal | Would change | Status | Where |
 |---|---|---|---|
-| Creatures may accompany the player and use field skills (companions); still never playable characters, fighters or workers | **D-001** (APPROVED, in force) | PROPOSED, not approved | [OWNER_DECISIONS_V3](../08_HANDOFF/OWNER_DECISIONS_V3.md) OD3-01, [V3.1](../08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md) |
-| Any combat, including optional co-op tactical encounters | **D-005** (APPROVED, in force) | PROPOSED for evaluation only; v3 and V3.1 recommend **no combat at launch** | OD3-02, V3.1 |
+| Creatures may accompany the player and use field skills (companions); still never playable characters, fighters or workers | **D-001** (APPROVED, amended by D-026 on 2026-12-10) | Overtaken by D-026, which also allows fighting alongside the player | [OWNER_DECISIONS_V3](../08_HANDOFF/OWNER_DECISIONS_V3.md) OD3-01, [V3.1](../08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md) |
+| Any combat, including optional co-op tactical encounters | **D-005** (APPROVED, superseded by D-027 on 2026-12-10) | Overtaken by the owner's V4.0 direction; v3 and V3.1 had recommended no combat at launch | OD3-02, V3.1 |
 | Review proposals v2 (OD-01…OD-14), v3 (OD3-01…OD3-14), V3.1 (F-01…) | D-008…D-021 (PROPOSED) and new entries | Awaiting owner | [handoff folder](../08_HANDOFF/) |
 

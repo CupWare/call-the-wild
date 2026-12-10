@@ -8,11 +8,11 @@ You are working on **Call the Wild** (working title), a commercial Roblox creatu
 - After any major design or tech change, update [HANDOFF_FOR_CHATGPT.md](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md), [CURRENT_STATE.md](CURRENT_STATE.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Non-negotiables (APPROVED by owner)
-1. Creatures are **collectibles**, not playable characters, fighters or workers.
+1. Creatures are **collectibles first**. Since D-026 (owner, 2026-12-10) they may accompany the player and fight alongside them as AI companions (1 active + 2 support). They're never directly controlled playable characters and never workers.
 2. Every creature has a **server-rolled, permanent, immutable size roll**. Growth/maturity is separate and never changes the roll.
 3. **Shared migration** events are the signature acquisition hook.
 4. **Original IP only**: no copied creature designs, silhouettes, names, music or UI. Never claim legal clearance.
-5. No Palworld-style survival: no combat, weapons, crafting trees or creature workers.
+5. Since D-027 (owner, 2026-12-10), mobile-first action combat, capture with consumable Wildbind Relics and relic crafting are allowed. Still excluded: survival needs, base-building, deep crafting trees, creature workers and PvP. Nothing that copies Palworld or Pokémon expression; the capture deployment needs an IP freedom-to-operate check.
 6. Server-authoritative everything: randomness, ownership, currency, trades.
 
 ## Working rules

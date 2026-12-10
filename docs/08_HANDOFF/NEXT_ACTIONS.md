@@ -1,13 +1,18 @@
 # Next actions
 
-_Updated 2026-12-10 (V3.2.2)._
+_Updated 2026-12-10 (V4.0)._
 
-> Nothing in the v2, v3, V3.1, V3.2, V3.2.1 or V3.2.2 reviews is approved, and no balance number is approved. D-001 and D-005 remain in force: the owner has not approved companions, field skills or combat.
+> **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4 system and number is PROPOSED. No game code exists yet.
 
 ## For the owner: the only decisions needed now
-**Use one sheet: [CONSOLIDATED_OWNER_APPROVALS](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md).** It is the active decision interface and replaces the separate D, OD, OD3, F and B lists.
+**Answer V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)** (~20 minutes): prototype budget, capture deployment method (IP), size perk formula, visible and hidden trait slots, and migration's role.
 
-Answer only these five now (~20 minutes; details in [§1 of the sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md#1-core-direction-answer-these-five-first-20-minutes)):
+The V4 approvals resolve or supersede A-01, A-02, A-03 and A-05 below. A-04 is folded into V4-03.
+
+### Previous immediate list (V3.2.2), kept for reference
+[CONSOLIDATED_OWNER_APPROVALS](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) stays the interface for A-06…A-30.
+
+These were the five immediate decisions before V4 (details in [§1 of the sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md#1-core-direction-answer-these-five-first-20-minutes)):
 
 | ID | Decision |
 |---|---|
@@ -17,12 +22,12 @@ Answer only these five now (~20 minutes; details in [§1 of the sheet](V3_2_1/CO
 | A-04 | Size model: one σ 0.20, store the raw z, directional "Among the largest/smallest X%" text |
 | A-05 | Fund the Stage 0.5 Micro Greybox only (14 person-days, ~฿61.5k; ~฿77k with contingency) |
 
-Approving A-05 releases only Stage 0.5. Everything else on the sheet (A-06…A-30) waits for the Stage 0.5 results. The latest corrections are in [V3_2_2/FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md).
+Superseded by V4 (see above). The latest corrections are in [V3_2_2/FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md).
 
-## After A-01…A-05: the Stage 0.5 checklist
-See [FINAL_CONSISTENCY_REPORT §10](V3_2_2/FINAL_CONSISTENCY_REPORT.md#10-stage-05-implementation-checklist).
+## After V4-01…V4-05: the combat-and-capture micro prototype
+See [PROTOTYPE_SCOPE_V4](../10_GAMEPLAY_V4/PROTOTYPE_SCOPE_V4.md). The V3.2.2 Stage 0.5 checklist ([§10](V3_2_2/FINAL_CONSISTENCY_REPORT.md#10-stage-05-implementation-checklist)) is superseded; it's kept as history.
 
-## Other owner items (not blocking Stage 0.5)
+## Other owner items (not blocking the prototype)
 1. **CTW-0012**: tell us team size, hours per week and budget.
 2. **CTW-0007**: start a trademark search for the title (and alternatives) and the 12 creature names.
 3. Optional: share the [handoff](HANDOFF_FOR_CHATGPT.md) with ChatGPT for an independent review.

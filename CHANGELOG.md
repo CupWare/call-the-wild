@@ -2,6 +2,23 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V4.0 master design evolution (direction APPROVED by owner; all systems PROPOSED)
+- Decision log:
+  - **D-026** amends D-001: companions fight alongside the player.
+  - **D-027** supersedes D-005 and D-022: combat, capture with Wildbind Relics, and relic crafting.
+  - CLAUDE.md non-negotiables updated to match.
+- New `docs/10_GAMEPLAY_V4/`, 18 docs:
+  - master design, loop, temperament;
+  - visible and hidden traits with a threat model;
+  - size roles, capture system, mobile and PC combat, battle balance;
+  - bosses, trading, sanctuary integration, monetisation, map;
+  - prototype, architecture, roadmap/budget, owner decisions.
+- `docs/09_GAMEPLAY/CREATURE_TEMPERAMENT_SYSTEM.md` is a pointer to the V4 temperament doc.
+- New sim `tools/sim/v4/v4_balance.py`: size perk formulas, capture tables, a combat duel model, relic supply and boss-capture fairness. It ran and its self-checks passed.
+- New map `diagrams/MAP_TOPDOWN_V4.png`, drawn by `tools/map/draw_map_v4.py`.
+- Updated: NEXT_ACTIONS (V4-01…V4-05 immediate), CURRENT_STATE, HANDOFF, README, the approval sheet header and IP-04.
+- No game code.
+
 ## 2026-12-10 · Claude · V3.2.2 final technical consistency pass (PROPOSED, nothing approved)
 - New: `docs/08_HANDOFF/V3_2_2/FINAL_CONSISTENCY_REPORT.md`.
 - New code in `tools/sim/v3_2_2/`:
