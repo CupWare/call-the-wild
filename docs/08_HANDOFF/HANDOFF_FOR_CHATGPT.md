@@ -8,14 +8,16 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 > **Status key (corrected 2026-12-10, V3.1 audit):**
 > 1. **Owner-approved decisions (in force):** D-001…D-007 and D-025 in the [decision log](../00_FOUNDATION/DECISION_LOG.md). D-001 still reads "creatures are collectibles, not playable characters, fighters or workers"; D-005 still forbids survival, combat, crafting and workers.
 > 2. **Proposed amendments (NOT approved):** letting creatures accompany players and use field skills (would amend D-001); any combat (would amend D-005).
-> 3. **New recommendations (NOT approved):** everything in the v2, v3, V3.1, V3.2 and V3.2.1 review docs, including every balance number.
+> 3. **New recommendations (NOT approved):** everything in the v2, v3, V3.1, V3.2, V3.2.1 and V3.2.2 review docs, including every balance number.
 > 4. **Awaiting owner decision:** [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md), [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md), [V3.1 final decisions](V3_1/OWNER_FINAL_DECISIONS.md), [V3.2 decisions B-01…B-10](V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32), all merged into the [consolidated sheet A-01…A-30](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md). The owner has approved **none** of them, and has not approved companions, field skills or combat.
 
 ## 1. Vision (APPROVED direction)
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V3.2.1 correction pass (2026-12-10, newest): read this first.** All files are in [V3_2_1/](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md):
+> **V3.2.2 final consistency pass (2026-12-10, newest): read this first.** [FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md) corrects the V3.2.1 rarity event, provenance, mint record, team selection, donation guard, filter and archive behaviour, and compares offline rates. The [approval sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) is the owner's only decision interface; only A-01…A-05 are needed now.
+>
+> **V3.2.1 correction pass (2026-12-10):** All files are in [V3_2_1/](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md):
 > - [CONSOLIDATED_OWNER_APPROVALS](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md): every open owner decision on one sheet (A-01…A-30); the five core ones come first.
 > - [SIZE_RARITY_CORRECTIONS](V3_2_1/SIZE_RARITY_CORRECTIONS.md), [COMPANION_ECONOMY_MODEL](V3_2_1/COMPANION_ECONOMY_MODEL.md), [CREATURE_SINK_AND_STORAGE](V3_2_1/CREATURE_SINK_AND_STORAGE.md), [OFFLINE_INCOME_MODEL](V3_2_1/OFFLINE_INCOME_MODEL.md), [GROWTH_PROGRESSION_REVIEW](V3_2_1/GROWTH_PROGRESSION_REVIEW.md), [PROTOTYPE_SCOPE_REVIEW](V3_2_1/PROTOTYPE_SCOPE_REVIEW.md).
 > - Code: `tools/sim/v3_2_1/` (shared `rarity.py`; the economy extends V3.2's unchanged model).

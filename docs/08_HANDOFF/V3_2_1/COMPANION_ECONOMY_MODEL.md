@@ -1,5 +1,7 @@
 # Companion economy model (V3.2.1)
 
+> **Corrected in V3.2.2** ([FINAL_CONSISTENCY_REPORT](../V3_2_2/FINAL_CONSISTENCY_REPORT.md)): this model auto-picked the 3 rarest creatures from the whole collection and forced them onto display. V3.2.2 picks the team from creatures already on display, pins it until the player changes it, and compares four selection strategies. The text below is kept as the V3.2.1 record.
+
 **Status: PROPOSED.** Companions need the D-001 amendment ([A-01](CONSOLIDATED_OWNER_APPROVALS.md)). V3.2 simulated only the old V3 rule (the team leaves its spots and earns nothing). This doc models the intended D-plus rule, **Out Exploring** (V3.1 rule R1).
 - Code: `Player.place / advance / check` in [economy.py](../../../tools/sim/v3_2_1/economy.py).
 - Output: [economy_output.txt](../../../tools/sim/v3_2_1/economy_output.txt), freshly generated with 100 paired runs per style.

@@ -1,5 +1,7 @@
 # Creature sink and storage (V3.2.1)
 
+> **Corrected in V3.2.2** ([FINAL_CONSISTENCY_REPORT](../V3_2_2/FINAL_CONSISTENCY_REPORT.md)): this simulation turned the auto-release filter on by default, let the filter path skip the species-best check, and used an unlimited archive. V3.2.2 makes the filter opt-in, puts every protection in one donation guard, and simulates the proposed 5,000 cap, including what happens when it fills. The text below is kept as the V3.2.1 record.
+
 **Status: PROPOSED.**
 - Code: `Player.acquire / donate / give` in [economy.py](../../../tools/sim/v3_2_1/economy.py).
 - Output: [economy_output.txt](../../../tools/sim/v3_2_1/economy_output.txt), freshly generated with 100 paired runs per style.

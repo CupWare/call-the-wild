@@ -1,5 +1,7 @@
 # Offline income model (V3.2.1)
 
+> **Corrected in V3.2.2** ([FINAL_CONSISTENCY_REPORT](../V3_2_2/FINAL_CONSISTENCY_REPORT.md)): the 30% rate here was not compared with alternatives. V3.2.2 compares 10%, 20% and 30%, reporting active and offline coins separately. The text below is kept as the V3.2.1 record.
+
 **Status: PROPOSED.** It resolves the 8 h vs 12 h conflict (OD3-09 vs B-05) and the vault questions (OD3-08, F-06), as decisions A-14 and A-15.
 - Code: `offline_paid()` and `Player.credit` in [economy.py](../../../tools/sim/v3_2_1/economy.py).
 - Output: [economy_output.txt](../../../tools/sim/v3_2_1/economy_output.txt), freshly generated.

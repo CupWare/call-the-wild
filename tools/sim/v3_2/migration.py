@@ -72,6 +72,7 @@ def leader_table(grand, pledgers, cfg, fix=True):
 class Server:
     def __init__(self, seed, cfg=CFG, beh=None):
         self.R = random.Random(seed)
+        self.seed = seed
         self.cfg, self.B = cfg, {**BEHAVIOUR, **(beh or {})}
         self.W = cfg["windows"]
         self.n_est = {False: 1.0, True: 2.0}          # players' running estimate of rivals pledging
@@ -109,6 +110,8 @@ class Server:
                            "bond": bonds[min(bisect(list(accumulate(bw)), R.random()), len(bonds) - 1)],
                            "unaware": R.random() < B["unaware"]})
         rewards = {a["id"]: [] for a in agents}
+        self.prov = {a["id"]: [] for a in agents}      # V3.2.2: actual provenance per reward (consumes no randomness)
+        self.leader_herds = {}
         herds = []
         for k in range(math.ceil(-W["visible"][0] / cyc), math.floor((t_end - W["visible"][1]) / cyc)):
             herds.append(self.herd(k, agents, rewards))
@@ -143,9 +146,11 @@ class Server:
         assert len(claimers) <= nf
         for a in claimers:
             rewards[a["id"]].append((followers.pop(0), "follower"))
+            self.prov[a["id"]].append([rewards[a["id"]][-1][0], "follower", f"{self.seed}:{k}", grand])
             got.add(a["id"])
             rec["follower"] += 1
         live = [p for p in pledgers if p[2] > W["draw"]]
+        losers = set()
         rec["live"] = len(live)
         if live:
             tot = sum(p[0]["bond"] for p in live)
@@ -158,6 +163,11 @@ class Server:
             tier = self.pick(leader_table(grand, len(live), cfg))
             assert win[0]["id"] not in got
             rewards[win[0]["id"]].append((tier, "leader"))
+            self.prov[win[0]["id"]].append([tier, "leader_grand" if grand else "leader_normal", f"{self.seed}:{k}", grand])
+            self.leader_herds[f"{self.seed}:{k}"] = {
+                "grand": grand, "pledgers_at_draw": len(live),
+                "lowpop_f": min(1.0, len(live) / cfg["leader_lowpop"]["full_at_pledgers"]),
+                "table": leader_table(grand, len(live), cfg)}
             got.add(win[0]["id"])
             win[0]["bond"] = cfg["bond"]["start"]
             rec["leader"], rec["leader_tier"] = 1, tier
@@ -165,6 +175,7 @@ class Server:
                 if p is not win:
                     p[0]["bond"] = min(cfg["bond"]["max"], p[0]["bond"] + cfg["bond"]["step"])
                     straggle.append(p[0])
+                    losers.add(p[0]["id"])
         R.shuffle(straggle)
         followers.reverse()                            # lowest value first
         for a in straggle:
@@ -172,6 +183,8 @@ class Server:
                 break
             assert a["id"] not in got, "two rewards in one herd"
             rewards[a["id"]].append((followers.pop(0), "straggler"))
+            self.prov[a["id"]].append([rewards[a["id"]][-1][0], "leftover" if a["id"] in losers else "straggler",
+                                       f"{self.seed}:{k}", grand])
             got.add(a["id"])
             rec["straggler"] += 1
         rec["unclaimed"] = len(followers) + (1 - rec["leader"])
@@ -184,9 +197,12 @@ def one_seed(args):
     s = Server(seed, beh=beh)
     herds, rewards, agents = s.run(hours)
     bags = {st: [] for st in STYLES}
+    bags["_prov"] = {st: [] for st in STYLES}
     for a in agents:
         if a["join"] >= 1800 and a["leave"] <= hours * 3600 - 1800:
             bags[a["style"]].append(rewards[a["id"]])
+            bags["_prov"][a["style"]].append(s.prov[a["id"]])
+    bags["_herds"] = s.leader_herds
     keys = ("follower", "straggler", "leader", "unclaimed", "present", "pledgers", "live")
     agg = {g: {k: 0 for k in keys} | {"n": 0} for g in (False, True)}
     tiers = {}
@@ -292,6 +308,14 @@ if __name__ == "__main__":
             f"{1 - a[False]['leader'] / a[False]['n']:.0%} / {1 - a[True]['leader'] / a[True]['n']:.0%} | {reg:.2f} |")
     with open(os.path.join(HERE, "supply_bags.json"), "w") as f:
         json.dump({k: v for k, v in bags.items()}, f)
+    # V3.2.2: same sessions, same order, with actual provenance (herd id, Grand flag, source; Leader herds keep the
+    # pledgers at the draw, the low-population factor and the exact tier table used)
+    prov = {st: [x for r in res for x in r[0]["_prov"][st]] for st in STYLES}
+    herd_meta = {h: m for r in res for h, m in r[0]["_herds"].items()}
+    for st in STYLES:
+        assert [[t for t, *_ in sess] for sess in prov[st]] == [[t for t, _ in sess] for sess in bags[st]], "provenance mismatch"
+    with open(os.path.join(HERE, "supply_bags_prov.json"), "w") as f:
+        json.dump({"follower_table": CFG["follower_tiers"], "herds": herd_meta, "sessions": prov}, f)
     say("\nself-check passed (conservation, one reward per player per herd, <=1 Leader, Grand share 20%, low-pop cap)")
     path = os.path.join(HERE, "migration_output.txt")
     open(path, "w", encoding="utf8").write("\n".join(L) + "\n")

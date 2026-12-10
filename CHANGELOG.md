@@ -2,6 +2,16 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V3.2.2 final technical consistency pass (PROPOSED, nothing approved)
+- New: `docs/08_HANDOFF/V3_2_2/FINAL_CONSISTENCY_REPORT.md`.
+- New code in `tools/sim/v3_2_2/`:
+  - `rarity.py`: an exact mint event that includes P(Normal) = 0.70, the attribute rarity index, and a frozen, checksummed mint record;
+  - `economy.py`: a team drawn from displayed creatures and pinned, one guarded `give()`, an explicit filter state, archive cap 5,000 with a storage decision, active and offline coins tracked separately, offline at 10/20/30%, and unit tests.
+- `tools/sim/v3_2/migration.py` also writes `supply_bags_prov.json` (herd id, Grand flag, source, pledgers at the draw, low-population factor, actual table). The existing outputs are byte-identical.
+- NEXT_ACTIONS now uses the consolidated sheet only (A-01…A-05 immediate; older lists kept as history).
+- Sheet rows A-06, A-10, A-14 (now 20%) and A-16 updated.
+- The V3.2.1 docs got correction pointers.
+
 ## 2026-12-10 · Claude · V3.2.1 consistency and gameplay audit (PROPOSED, no approved decision changed)
 - New folder `docs/08_HANDOFF/V3_2_1/` with 7 docs:
   - SIZE_RARITY_CORRECTIONS, COMPANION_ECONOMY_MODEL, CREATURE_SINK_AND_STORAGE, OFFLINE_INCOME_MODEL, GROWTH_PROGRESSION_REVIEW, PROTOTYPE_SCOPE_REVIEW;

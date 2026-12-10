@@ -4,7 +4,7 @@ An original Roblox creature-collection game. Players collect creatures as **coll
 
 > Status: **Phase 0/1: research and design proposal.** No game code yet. Everything marked PROPOSED needs owner approval. See [CURRENT_STATE.md](CURRENT_STATE.md).
 >
-> The description above is the **approved** direction (D-001, D-005). Review proposals in `docs/08_HANDOFF/` (v2, v3, V3.1, V3.2, V3.2.1; start with the [consolidated approval sheet](docs/08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md)) suggest companions with field skills; the owner has **not** approved them. See the [status key](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md#0-what-is-approved-and-what-is-not-read-first).
+> The description above is the **approved** direction (D-001, D-005). Review proposals in `docs/08_HANDOFF/` (v2, v3, V3.1, V3.2, V3.2.1, V3.2.2; start with the [consolidated approval sheet](docs/08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md)) suggest companions with field skills; the owner has **not** approved them. See the [status key](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md#0-what-is-approved-and-what-is-not-read-first).
 
 ## Start here
 | If you want to… | Read |

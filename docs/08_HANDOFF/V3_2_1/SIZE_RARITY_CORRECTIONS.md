@@ -1,5 +1,7 @@
 # Size and rarity corrections (V3.2.1)
 
+> **Corrected in V3.2.2** ([FINAL_CONSISTENCY_REPORT](../V3_2_2/FINAL_CONSISTENCY_REPORT.md)): the mint-odds formula below multiplied Normal-size creatures by 1, so it was not the probability of a whole generation event. V3.2.2 includes P(Normal class) = 0.70, renames the population-weighted number to **attribute rarity index**, and records each Leader's real spawn table. The text below is kept as the V3.2.1 record.
+
 **Status: PROPOSED.** This replaces the rarity score in [SIZE_RARITY_FINAL §5](../V3_2/SIZE_RARITY_FINAL.md) and the "1 in N" on the v1 card. The size model itself is unchanged (σ 0.20, stored z, class from percentile).
 - Code: [rarity.py](../../../tools/sim/v3_2_1/rarity.py), the one shared rarity module. The V3.2.1 economy imports it.
 - Output: [rarity_output.txt](../../../tools/sim/v3_2_1/rarity_output.txt). It was freshly generated, and every self-test passed.

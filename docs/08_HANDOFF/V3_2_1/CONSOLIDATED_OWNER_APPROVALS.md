@@ -1,4 +1,6 @@
-# Consolidated owner approvals (V3.2.1)
+# Consolidated owner approvals (V3.2.1, updated V3.2.2)
+
+**This is the owner's only active decision interface.** Answer A-01…A-05 now; the rest wait for Stage 0.5.
 
 **One sheet for every open owner decision.** It replaces reading the D, OD (v2), OD3 (v3), F (V3.1) and B (V3.2) lists one by one. Those lists stay in place as history; each row here names the IDs it merges.
 - **Nothing on this sheet is approved.**
@@ -20,11 +22,11 @@ These unblock Stage 0.5 (the Micro Greybox, ~฿61.5k). Everything else can wait
 ## 2. Gameplay (answer before Stage 1)
 | ID | Question | Approved today | Proposed change | Recommendation | Depends on | Merges | Blocks |
 |---|---|---|---|---|---|---|---|
-| **A-06** | Rarity display: per-attribute exact odds; **mint odds with the source named**; collectible index for ranking only; frozen **mint record** (source, generation, species, z, coat, trait, spawn table) | D-010 PROPOSED (3 rarity axes) | [SIZE_RARITY_CORRECTIONS](SIZE_RARITY_CORRECTIONS.md) | **Approve** | A-04 | OD-07, OD-08, B-02, D-009, D-010 | Stage 1 card |
+| **A-06** | Rarity display: per-attribute exact odds; **mint odds with the source named**, including P(Normal class) for typical sizes; **attribute rarity index** for ranking only; frozen, checksummed **mint record** built from the actual generation event ([V3.2.2 §1-3](../V3_2_2/FINAL_CONSISTENCY_REPORT.md#1-rarity-methodology)) | D-010 PROPOSED (3 rarity axes) | [SIZE_RARITY_CORRECTIONS](SIZE_RARITY_CORRECTIONS.md) + V3.2.2 | **Approve** | A-04 | OD-07, OD-08, B-02, D-009, D-010 | Stage 1 card |
 | **A-07** | Migration: 10 fixed Followers + Straggler guarantee; UTC 6-min slots, Grand every 5th; contest window 1.0 s | D-012/D-013 PROPOSED | V3 schedule | **Approve** | — | OD-02, OD-03, OD-04, OD3-05, OD3-06, D-012, D-013 | Stage 1 |
 | **A-08** | Leader **Pledge** with the low-population rule (scaled by pledgers, full at 3); the consolation for losing pledgers tested as an A/B | None (Trust withdrawn) | Pledge | **Approve for the prototype**; decide consolation after the A/B | A-07 | OD-05 (withdrawn), OD3-04, F-07, B-04 | Stage 1 |
 | **A-09** | Expedition **team of 3** (1 lead + 2 pack), 12 signatures, 3 size-gate tiers, Assist; **Sniff universal**, Sniff species get Sniff+ | None | [V3.2 trading doc §1](../V3_2/CREATURE_COLLECTION_AND_TRADING.md#1-the-12-species-does-each-one-earn-its-place) | **Approve for the prototype** | A-01, A-03 | F-10, OD3-12, B-06, OD-09 (Pocket Pal folded in) | Stage 1 |
-| **A-10** | **Out Exploring:** team members keep their sanctuary spots and keep earning; growth while out = [see COMPANION_ECONOMY_MODEL](COMPANION_ECONOMY_MODEL.md) | None | Rule R1 + growth choice | **Approve R1; companions keep growing while out** (2-3% income cost; growth options don't differ economically) | A-09 | F-06 (part), OD3-13 (Kinship cosmetic only) | Stage 1 |
+| **A-10** | **Out Exploring:** team members keep their sanctuary spots and keep earning; growth while out = [see COMPANION_ECONOMY_MODEL](COMPANION_ECONOMY_MODEL.md) | None | Rule R1 + growth choice | **Approve R1; companions keep growing while out.** The team is chosen from creatures already on display, so it costs no income ([V3.2.2 §4](../V3_2_2/FINAL_CONSISTENCY_REPORT.md#4-companion-team-corrected)) | A-09 | F-06 (part), OD3-13 (Kinship cosmetic only) | Stage 1 |
 | **A-11** | Welcome Stray on first join (a plain Common gift; shown as provenance, never with odds) | None | Yes | **Approve** | — | OD-14 | Stage 1 |
 | **A-12** | Size class names (Huge/Titanic overlap with another game's tiers) | v1 names | Rename after a trademark check | **Decide with legal (A-24)** | A-24 | OD-12, Q-07 | Launch |
 
@@ -32,9 +34,9 @@ These unblock Stage 0.5 (the Micro Greybox, ~฿61.5k). Everything else can wait
 | ID | Question | Approved today | Proposed change | Recommendation | Merges | Blocks |
 |---|---|---|---|---|---|---|
 | **A-13** | Adopt the V3.2 balance table as canonical (tier 1/2/5/12/30, coat 1/1.5/2.5/5, size up to 2.5×, Tracking 720 s / 1 banked / 1 free) with the V3.2.1 corrections | No number approved | [BALANCE_CONFIGURATION_V3_2](../V3_2/BALANCE_CONFIGURATION_V3_2.md) | **Approve as the alpha baseline** | B-01, F-09, OD-10, OD3-07 | Stage 2 |
-| **A-14** | Offline income: rate, hours and **which 8 h** | SANCTUARY v1: 8 h + paid Long Rest | [OFFLINE_INCOME_MODEL](OFFLINE_INCOME_MODEL.md) | **30% for 8 h per UTC day** (not per gap); no Long Rest pass | OD3-09, B-05 | Stage 2 |
+| **A-14** | Offline income: rate, hours and **which 8 h** | SANCTUARY v1: 8 h + paid Long Rest | [OFFLINE_INCOME_MODEL](OFFLINE_INCOME_MODEL.md) | **20% for 8 h per UTC day** (not per gap); no Long Rest pass. V3.2.2 compared 10/20/30% ([§7](../V3_2_2/FINAL_CONSISTENCY_REPORT.md#7-offline-income-10--20--30)) | OD3-09, B-05 | Stage 2 |
 | **A-15** | Vault: wallet cap vs time cap only | None | [OFFLINE_INCOME_MODEL](OFFLINE_INCOME_MODEL.md) | **Drop the coin vault**; the time cap is the limit, shown as a claimable "While you were away" reward | OD3-08, F-06 (vault) | Stage 2 |
-| **A-16** | Storage and collection: filter, upgrades, archive, donation | v1: hard block | [CREATURE_SINK_AND_STORAGE](CREATURE_SINK_AND_STORAGE.md) | **Option E:** archive (cap 5,000) + voluntary Sanctuary Research (flat 20 per rank, 10 ranks per species; protected creatures locked) + opt-in filter | B-07, B-08 | Stage 2 |
+| **A-16** | Storage and collection: filter, upgrades, archive, donation | v1: hard block | [CREATURE_SINK_AND_STORAGE](CREATURE_SINK_AND_STORAGE.md) | **Option E:** archive (cap 5,000; a storage decision when full) + voluntary Sanctuary Research (flat 20 per rank, 10 ranks per species; one guarded donation path) + opt-in filter, off by default ([V3.2.2 §5-6](../V3_2_2/FINAL_CONSISTENCY_REPORT.md#6-archive-and-filter)) | B-07, B-08 | Stage 2 |
 | **A-17** | Endgame coin sink: Journal Mastery (only when other upgrades are maxed); zones as content | None | F-08 (a)+(c) | **Approve** | F-08 | Stage 2 |
 | **A-18** | Growth duration | D-011 PROPOSED (v1 durations) | [GROWTH_PROGRESSION_REVIEW](GROWTH_PROGRESSION_REVIEW.md) | **×3 durations** + a cosmetic "Venerable" stage after 30 days on display; rolled size = adult potential | D-011 | Stage 2 |
 | **A-19** | Sanctuary 44 spots (352 displayed creatures per server) | v1: 6-30 + pass | 24 + 5 zones × 4 | **Hold until the Stage 2 performance test** | F-05, B-10, D-015 | Stage 2 |
