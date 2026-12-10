@@ -3,11 +3,12 @@
 _Updated 2026-12-10._
 
 ## For the owner (this week)
+0. **Independent review v2**: answer OD-01…OD-14 in [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md) (start with OD-01, direction). Read [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) first (~30 min). The v2 answers replace parts of D-008…D-021, so do this together with CTW-0010.
 1. **CTW-0010**: review the [decision log](../00_FOUNDATION/DECISION_LOG.md) D-008…D-021: approve, change or reject each. (~1 h; read [GDD](../02_GAME_DESIGN/GAME_DESIGN_DOCUMENT.md) first.)
 2. **CTW-0012**: tell us team size, hours per week and budget.
 3. **CTW-0007**: start a trademark search for the title (and alternatives) and the 12 creature names.
 4. Answer the other [open questions](OPEN_QUESTIONS.md) when convenient.
-5. **CTW-0081**: in Codex, say: *"Generate every image in docs/04_UX_AND_ART/CONCEPT_GALLERY.md and save each at its path."* Then open the gallery to see them all.
+5. **CTW-0081**: review the 29 concept images in the [gallery](../04_UX_AND_ART/CONCEPT_GALLERY.md) (done; see known issues there).
 6. Optional: share the [handoff](HANDOFF_FOR_CHATGPT.md) with ChatGPT for an independent review.
 
 ## Next up once design is approved (parallel)
@@ -22,5 +23,8 @@ _Updated 2026-12-10._
 ## Then (Phase 2 start)
 CTW-0020 Rojo + CI → CTW-0021/0022/0024/0025 in parallel → CTW-0026 CreatureService.
 
-## First 10 development tasks
+## After the v2 decisions
+The first 10 tasks are T-01…T-10 in [OWNER_DECISIONS_V2 §3](OWNER_DECISIONS_V2.md#3-first-10-tasks-after-approval). They get CTW IDs (from CTW-0082) once approved. The list below is the v1 plan and will be re-ordered then.
+
+## First 10 development tasks (v1 plan)
 CTW-0010, 0012, 0013, 0016, 0020, 0021, 0022, 0024, 0025, 0026. Details in [TASK_BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md).

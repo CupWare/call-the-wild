@@ -8,6 +8,14 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
+> **Independent review v2 (2026-12-10) proposes changes to several items below; none is approved yet.** Start with [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) and [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md). Headline proposals:
+> - Direction C, "Herds and Tracks": the migration stays the shared heartbeat, and Tracking in the existing biome wedges fills the gaps between herds ([comparison](GAME_DIRECTION_COMPARISON.md), [gameplay v2](GAMEPLAY_V2_PROPOSAL.md)).
+> - Migration: 10 fixed Followers + Straggler guarantee, 1.0 s contest window, grazing stops, Leader Trust, Grand at :00/:30.
+> - Size: one σ 0.20 for every launch species; store the raw roll `z`; exact "1 in N"; Pocket Pal for tiny creatures.
+> - Economy: flatter income and polynomial costs, with renewable sinks ([economy v2](ECONOMY_REVIEW_V2.md)).
+> - Monetization: no capacity, offline-rate or growth sales; Stampede Horn replaced by a non-random Festival Horn ([monetization v2](MONETIZATION_V2.md)).
+> - Doc number mismatches are listed in the [audit](TECHNICAL_CONSISTENCY_AUDIT.md).
+
 - **Size:** log-normal, median 1.00×, σ by species variance (0.15/0.20/0.25), clamp 0.25-4.0×; 9 percentile classes from Microscopic (1/10,000) to Titanic (1/10,000); stored with percentile and distribution version; immutable. 10M-roll simulation verified. → [SIZE](../02_GAME_DESIGN/SIZE_RANDOMIZATION.md)
 - **Rarity axes:** species tier (5) + size class + coat (Standard/Dusk 1:40/Gilded 1:400/Aurora 1:4,000) + trait (~10%, 4 traits). One "1 in N" rarity score. → [CREATURE](../02_GAME_DESIGN/CREATURE_SYSTEM.md), [PERKS](../02_GAME_DESIGN/PERKS_AND_MUTATIONS.md)
 - **Migration:** every 5 min. 6-10 visible Followers (each player claims one with a 3 s hold) + 1 Leader (Rare+) won by weighted draw in the Calling Circle; Bond pity 1.0-3.0×; every 8th is a Grand Migration; Leader tier odds scale with server population to stop private-server farming; Robux never affects Leader odds. → [MIGRATION](../02_GAME_DESIGN/MIGRATION_EVENTS.md)
@@ -20,13 +28,13 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 - **Monetization:** passes (spots, storage, offline), subscription, cosmetics, Stampede Horn (server event with odds disclosure), private servers, rewarded video. → [MONETIZATION](../05_BUSINESS/MONETIZATION.md)
 
 ## 3. Important decisions
-See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007. PROPOSED: D-008…D-021.
+See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007 and D-025 (low-poly art). PROPOSED: D-008…D-021.
 
 ## 4. Roadmap status
 Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
 
 ## 5. Recent changes
-2026-12-10: Project created; full documentation and simulations. → [CHANGELOG](../../CHANGELOG.md)
+2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2 (proposals only). → [CHANGELOG](../../CHANGELOG.md)
 
 ## 6. Open questions
 → [OPEN_QUESTIONS](OPEN_QUESTIONS.md) (title trademark risk, team/budget, Rojo, size class names).
@@ -39,6 +47,7 @@ Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. 
 5. **Art throughput**: 12 species + map is the longest MVP track.
 
 ## 8. Please review independently
+0. Review the **v2 proposals** first, especially direction C and the Leader Trust rule: are they the simplest fix?
 1. Is the **Follower + Leader** split the simplest exciting version of the migration? Would you cut anything?
 2. Are **three rarity axes** too many for 9-12 year olds? Is the "1 in N" score enough to make them legible?
 3. Is the **log-normal σ = 0.20** spread visually exciting enough? Would a fat-tailed mixture be better?

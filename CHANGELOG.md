@@ -2,6 +2,12 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · Independent review v2 (PROPOSED, no approved doc changed)
+- Second-pass design review at the owner's request. New docs in `docs/08_HANDOFF/`: INDEPENDENT_REVIEW_V2 (22 findings), GAME_DIRECTION_COMPARISON (recommends C "Herds and Tracks"), GAMEPLAY_V2_PROPOSAL, ECONOMY_REVIEW_V2, MONETIZATION_V2, TECHNICAL_CONSISTENCY_AUDIT, OWNER_DECISIONS_V2 (14 decisions, docs to update, first 10 tasks).
+- New analysis scripts `tools/sim/size_review_v2.py` and `tools/sim/economy_review_v2.py` with saved outputs; v1 scripts unchanged.
+- Key corrections found: the 2.0× rarity is one tail (both tails 1 in 1,891); the 6-decimal percentile can't represent finds rarer than ~1 in 2M; species variance is assigned backwards; Follower count can fall short of players; v1 balances reach billions of coins by day 90.
+- Sources S39-S45 added (Roblox paid random items policy, discovery changes, current top games).
+
 ## 2026-12-10 · Claude · D-025 / CTW-0081
 - Owner set the art style: low poly, flat-shaded creatures, blocky chunky map (D-025, APPROVED). Updated VISUAL_IDENTITY, CREATURE_ART_GUIDELINES, PERFORMANCE (≤ 1,500 tris), DESIGN_REFERENCES, IP register (IP-13).
 - Creature sheets now use the traced-pets kit's reference format (front / side facing left / back / 3/4 / face on one ground line, white background, flat colours).

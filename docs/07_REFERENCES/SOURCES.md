@@ -43,6 +43,13 @@ Cite as `[S##]` in other docs. Add new sources at the end; never renumber.
 | S36 | Roblox fuels high-fidelity games, increases qualifying DevEx rate 42% (Roblox Newsroom, Apr 2026) | https://about.roblox.com/newsroom/2026/04/roblox-fuels-high-fidelity-games-over-18-players-increases-qualifying-devex-rate-42 | Official | 18+ US spend pays more; base rate $0.0038/Robux |
 | S37 | U.S. 18+ exchange rate (Roblox Creator Docs) | https://create.roblox.com/docs/en-us/production/monetization/18-plus-devex-rate | Official | Qualifying rate details |
 | S38 | Roblox launches regional pricing for in-experience items (Roblox Newsroom, Apr 2025) | https://about.roblox.com/newsroom/2025/04/roblox-launches-regional-pricing-for-in-experience-items | Official | Pricing localization |
+| S39 | Paid random items policy guidelines (Roblox Creator Docs; page shows last update 2026-10-15) | https://create.roblox.com/docs/production/monetization/paid-random-items | Official | Scope incl. luck boosts and indirect purchases; odds as % summing to 100; `ArePaidRandomItemsRestricted` users can't interact |
+| S40 | Optimizing discovery so great games reach millions of players (Roblox Newsroom, Jun 2026) | https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox | Official | Recommendations moved from a 7-day to a 28-day retention view; play-through split into finer signals |
+| S41 | Discovery (Roblox Creator Docs) | https://create.roblox.com/docs/en-us/discovery | Official | Qualified play, play-through rate, first-play bounce as a negative signal |
+| S42 | Roblox in October 2026: top 100 games, genres and player trends (Bloxodes) | https://bloxodes.com/stats/reports/roblox-october-2026 | Third-party stats | "Steal an egg" #1 by average players; three "Steal" games in top 50 averaged 1.54M (not verified against Roblox data) |
+| S43 | Most played Roblox games right now, December 2026 (livecounts.nl) | https://livecounts.nl/roblox-charts/ | Third-party live chart | Snapshot only; top spots change daily |
+| S44 | Steal an Egg beginner guide: biomes, speed and pets (allthings.how) | https://allthings.how/steal-an-egg-beginner-guide-biomes-speed-and-pets-explained/ | Fan guide | Mechanics: eggs from biomes, passive-income pets, stealing; per-server egg sizes and mutations (VERIFY in game) |
+| S45 | Grow a Garden hits 21.3M concurrent users (PocketGamer.biz, Jun 2025) | https://www.pocketgamer.biz/robloxs-grow-a-garden-hits-industry-record-213m-concurrent-users-surpassing-pubg-fortnite-and-more | Press | 2025 PEAK, not current performance |
 
 ## Gaps (not yet researched; don't treat as known)
 - Live CCU for each competitor today (use Roblox charts / RoMonitor directly and record snapshots here).
