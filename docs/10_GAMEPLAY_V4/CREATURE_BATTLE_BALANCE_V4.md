@@ -15,6 +15,8 @@
 | Growth stage | Young 0.80 / Adult 1.00 / Elder 1.10 | |
 
 ## 2. Caps (asserted in the simulation)
+> **V4.2 proposed change:** within a stat, bonuses now **add** and pass through a **soft cap**, `cap × (1 − e^(−raw/cap))`. Also proposed: one control per special, a 4 s control DR window, and bosses resisting 75% of control. See [TRAIT_RARITY_VALIDATION_V4_2 §6](TRAIT_RARITY_VALIDATION_V4_2.md#6-combined-attribute-stacking). The caps themselves are unchanged.
+
 | Quantity | Cap | Sources that stack into it |
 |---|---|---|
 | Damage factor | ×1.50 | Tier × size power × growth × support bonus |

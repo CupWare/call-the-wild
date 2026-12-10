@@ -1,10 +1,12 @@
 # CALL THE WILD (working title)
 
-An original Roblox creature-collection game. Players collect creatures as **collectibles** (not companions or fighters). Every creature has a **permanent, server-rolled size**. Players claim new creatures from **shared migrations** that cross their server, show them off in their **sanctuary**, earn passive income and **trade**.
+An original Roblox creature-collection game. Players explore, meet wild creatures with their own temperaments, fight alongside AI companions, and capture creatures with crafted **Wildbind Relics**. Every creature is a **collectible** with a **permanent, server-rolled size**, a coat, visual and hidden traits, and a provenance record. **Shared migrations** cross every server. Players show creatures off in their **sanctuary**, earn passive income and **trade**.
 
-> Status: **Phase 0/1: research and design proposal.** No game code yet. Everything marked PROPOSED needs owner approval. See [CURRENT_STATE.md](CURRENT_STATE.md).
+> Status: **Phase 1: V4 design proposed.** No game code yet. Everything marked PROPOSED needs owner approval. See [CURRENT_STATE.md](CURRENT_STATE.md).
 >
-> The description above is the **approved** direction (D-001, D-005). Review proposals in `docs/08_HANDOFF/` (v2, v3, V3.1, V3.2, V3.2.1, V3.2.2; **V4.0 design in `docs/10_GAMEPLAY_V4/`**, [owner decisions](docs/10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md); start with the [consolidated approval sheet](docs/08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md)) suggest companions with field skills; the owner has **not** approved them. See the [status key](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md#0-what-is-approved-and-what-is-not-read-first).
+> **Approved:** the broad direction, creature collection + action adventure + combat + capture + sanctuary economy + trading (D-026, D-027, 2026-12-10), plus D-002…D-004.
+> **Proposed:** all details, including probabilities, trait effects, size formula, capture deployment and budgets.
+> Start at the [V4 master design](docs/10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md) and the [owner decisions](docs/10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md). Earlier reviews (v2…V3.2.2) are in `docs/08_HANDOFF/` as history. See the [status key](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md#0-what-is-approved-and-what-is-not-read-first).
 
 ## Start here
 | If you want to… | Read |

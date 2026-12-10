@@ -32,7 +32,7 @@ Catches per day per 1,000 daily players: 3,850 (Casual 1.3, Regular 4, Dedicated
 | Legendary | 18.4 | 11% | 3,318 | 1,106 | 67% | 97% | 100% |
 | Mythical | 2.1 | 12% | 373 | 124 | 12% | 31% | 68% |
 
-Reading (B): by day 180 a Regular player owns at least one Legendary trait with chance 100% and a Mythical with 53%; Casual 89% / 22%. Each Mythical trait has ~245 copies per 1,000 daily players after 180 days. Hoarding sealed creatures for events gains nothing: the table is stamped at capture.
+Reading (C, recommended): by day 180 a Regular player owns at least one Legendary trait with chance 97% and a Mythical with 31%; Casual 67% / 12%. Each Mythical trait has ~124 copies per 1,000 daily players after 180 days. Hoarding sealed creatures for events gains nothing: the table is stamped at capture.
 
 ## 2. Visual traits: species-independent vs species-specific pools
 | Trait | Tier | Chance per spawn | Pool (specific) | Species able, independent / specific | Copies per species after 180 d (independent / specific) |
@@ -43,6 +43,7 @@ Reading (B): by day 180 a Regular player owns at least one Legendary trait with 
 | Ironhide | Rare | 1.000% | Quad-L rigs | 12 / 4 | 577 / 1,732 |
 | Aurum | Legendary | 0.050% | all | 12 / 12 | 29 / 29 |
 | Astral | Mythical | 0.005% | all | 12 / 12 | 3 / 3 |
+V4.2 correction: the per-species column above splits copies evenly over eligible species, and the ~7.6% total ignores eligibility. tools/sim/v4_2/trait_validation.py has the spawn-weighted figures (4.7% with Ironhide at 4%).
 Reading: species-specific pools create 'impossible combos' (no Frostbound Sunstag) that give each biome its own trait identity and make cross-biome trades meaningful; Aurum and Astral stay universal so every species can carry a crown jewel. Total visual-trait chance ~7.6% per wild spawn.
 
 ## 3. Power balance across six jobs (effect in %; capped by the V4 combat caps)
@@ -68,4 +69,4 @@ Checks passed: in every job the best Legendary/Mythical is at most 1.25x the bes
 | Provenance | Wild capture, Copper Relic, 22% HP, attempt 2, Pine Ridge | - |
 The collectible index (ranking only) may combine dimensions; the card labels it 'Collectible rank', never 'odds'.
 
-self-checks passed: tier tables sum to 1 (base, event, boss); power-balance asserts (section 3); sampler matches table B (400,000 draws)
+self-checks passed: tier tables sum to 1 (base, event, boss); power-balance asserts (section 3); sampler matches table C (400,000 draws)

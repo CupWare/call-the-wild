@@ -1,11 +1,30 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (V4.1 trait rarity system)_
+_Last updated: 2026-12-10 by Claude (V4.2 trait validation and status sync)_
 
 ## Phase
-**Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)) and the **V3.1 final audit** ([OWNER_FINAL_DECISIONS](docs/08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md), which supersedes V3 where IDs overlap). V3.1 recommends Scope B (team of 3 companions, species signatures, size-gate tiers, no combat) with the Balanced budget; v3 recommended companions with size-gated field skills and no combat at launch. **None of this is approved:** D-001 (creatures are collectibles, not fighters or workers) and D-005 (no combat or survival) remain in force, and the owner has not approved companions, field skills or combat. Next build step after sign-off: the first playable prototype (greybox).
+**Phase 1 (Game design): the V4 design is proposed and waiting for owner decisions V4-01…V4-05.** No implementation has started. Earlier phases (research, v2…V3.2.2 reviews) are history below. Their statements that D-001 and D-005 forbid combat or companions are superseded by D-026 and D-027.
 
-**V4.1 (newest): trait rarity system.** [TRAIT_RARITY_SYSTEM_V4_1](docs/10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md), PROPOSED:
+**Status at a glance (V4.2, 2026-12-10):**
+- **APPROVED by the owner:**
+  - the broad combat-and-capture direction: **D-026** (companions fight alongside the player; amends D-001) and **D-027** (combat, capture with Wildbind Relics, relic crafting; supersedes D-005 and D-022);
+  - D-002…D-004 and the other entries marked APPROVED in the decision log.
+- **PROPOSED (not approved):**
+  - every V4, V4.1 and V4.2 detail: trait probabilities and effects (table C), the size perk formula, capture odds and caps, the capture deployment method (IP check pending), stacking rules, bosses, monetisation;
+  - the prototype budget (฿291.5k) and budgets B and C.
+- **Not started:** Roblox implementation. No game code exists.
+- **Decisions needed now:** V4-01…V4-05 in [OWNER_DECISIONS_V4](docs/10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md).
+
+**V4.2 (newest): trait validation.** [TRAIT_RARITY_VALIDATION_V4_2](docs/10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md):
+- table C results at 30/90/180 days, plus a partial-inspection scenario;
+- spawn-weighted visual odds (4.7%, not 7.6%);
+- mechanical sims of Herdcaller, Echo, Kindred and Wildheart, which found and fixed four over-powered rules;
+- add + soft-cap stacking;
+- a body/owner rule for visual traits in the wild.
+
+Sim `tools/sim/v4_2/trait_validation.py` ran; self-checks passed.
+
+**V4.1: trait rarity system.** [TRAIT_RARITY_SYSTEM_V4_1](docs/10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md), PROPOSED:
 - visual traits rolled at spawn; hidden traits generated at the first owner inspection, then permanent;
 - six tiers, Common to Mythical; 20 hidden and 6 visual traits;
 - tier table stamped at capture; save-then-show.

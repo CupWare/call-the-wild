@@ -87,11 +87,11 @@ def part1():
             own = {s: 1 - (1 - p_one) ** (c * 180) for s, (_, c) in STYLE.items()}
             say(f"| {t} | {per_day[i]:,.1f} | {(ev + bo) / per_day[i]:.0%} | {per_day[i] * 180:,.0f} | "
                 f"{per_day[i] * 180 / n_traits[t]:,.0f} | {own['Casual']:.0%} | {own['Regular']:.0%} | {own['Dedicated']:.0%} |")
-        if name.startswith("B"):
+        if name.startswith("C"):  # the recommended table (V4.2 fix: was B)
             keep = (own_by := {s: [1 - (1 - ((1 - EVENT_SHARE) * d[i] + EVENT_SHARE * e[i])) ** (c * 180)
                                    for i in range(6)] for s, (_, c) in STYLE.items()}, per_day)
     own_by, per_day_b = keep
-    say(f"\nReading (B): by day 180 a Regular player owns at least one Legendary trait with chance "
+    say(f"\nReading (C, recommended): by day 180 a Regular player owns at least one Legendary trait with chance "
         f"{own_by['Regular'][4]:.0%} and a Mythical with {own_by['Regular'][5]:.0%}; Casual {own_by['Casual'][4]:.0%} / "
         f"{own_by['Casual'][5]:.0%}. Each Mythical trait has ~{per_day_b[5] * 180 / 3:,.0f} copies per 1,000 daily "
         f"players after 180 days. Hoarding sealed creatures for events gains nothing: the table is stamped at capture.")
@@ -113,6 +113,8 @@ def part2():
             k = sum(hab[h.strip()] for h in pool.split(","))
         # specific pools keep the same overall chance among eligible species (so the trait is denser there)
         say(f"| {name} | {tier} | {p:.3%} | {pool} | 12 / {k} | {catches * p / 12:,.0f} / {catches * p / k:,.0f} |")
+    say("V4.2 correction: the per-species column above splits copies evenly over eligible species, and the ~7.6% total "
+        "ignores eligibility. tools/sim/v4_2/trait_validation.py has the spawn-weighted figures (4.7% with Ironhide at 4%).")
     say("Reading: species-specific pools create 'impossible combos' (no Frostbound Sunstag) that give each biome "
         "its own trait identity and make cross-biome trades meaningful; Aurum and Astral stay universal so every "
         "species can carry a crown jewel. Total visual-trait chance ~7.6% per wild spawn.")
@@ -166,7 +168,7 @@ if __name__ == "__main__":
     assert abs(sum(BOSS_TABLE) - 1) < 1e-9
     # inspection-time generation from the table stamped at capture: sampled tiers match the table
     R = random.Random(1)
-    d = DIST["B steep"]
+    d = DIST["C very steep"]
     counts = [0] * 6
     N = 400000
     for _ in range(N):
@@ -174,7 +176,7 @@ if __name__ == "__main__":
     for i in range(4):  # common tiers: sampling error well under 0.5 points
         assert abs(counts[i] / N - d[i]) < 0.005, (TIERS[i], counts[i] / N)
     say(f"\nself-checks passed: tier tables sum to 1 (base, event, boss); power-balance asserts (section 3); "
-        f"sampler matches table B ({N:,} draws)")
+        f"sampler matches table C ({N:,} draws)")
     out = os.path.join(HERE, "trait_rarity_output.txt")
     open(out, "w", encoding="utf8").write("\n".join(L) + "\n")
     print("\n".join(L))

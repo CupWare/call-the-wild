@@ -28,8 +28,10 @@ These resolve consolidated-sheet items **A-01** (amend D-001) and **A-02** (conf
 | V4-11 | Capture priority tag | 30 s for the first damager or the calm approacher, shared with their party |
 | V4-12 | Sealed trading | Allow trading uninspected creatures, with a server-guaranteed "Sealed" label |
 | V4-13 | Temperament catalogue | The table in [CREATURE_TEMPERAMENT_V4 §2](CREATURE_TEMPERAMENT_V4.md#2-distribution-per-species-mvp-catalogue-assumption) |
-| V4-14 | Trait catalogue and effects | The 20 hidden and 6 visual traits in [V4.1 §2-3](TRAIT_RARITY_SYSTEM_V4_1.md#2-hidden-trait-catalogue-proposed) |
+| V4-14 | Trait catalogue and effects | The 20 hidden and 6 visual traits in [V4.1 §2-3](TRAIT_RARITY_SYSTEM_V4_1.md#2-hidden-trait-catalogue-proposed), with the [V4.2 changes](TRAIT_RARITY_VALIDATION_V4_2.md#9-final-proposed-trait-catalogue-v42) |
 | V4-15 | Event and Guardian tier tables | Event: Epic+ ×2; Guardian: Rare floor, Mythical 2%; no boss-exclusive traits |
+| V4-16 | Stacking rules (V4.2) | Add + soft caps; traits from the lead only; one control per special; 4 s control DR; bosses resist 75% ([V4.2 §6](TRAIT_RARITY_VALIDATION_V4_2.md#6-combined-attribute-stacking)) |
+| V4-17 | Visual traits in the wild (V4.2) | Body effects in the wild, owner effects only when owned, no effect on capture odds ([V4.2 §7](TRAIT_RARITY_VALIDATION_V4_2.md#7-visual-traits-in-the-wild-one-consistent-rule)) |
 
 ## Still open from the consolidated sheet
 A-06…A-30 in [CONSOLIDATED_OWNER_APPROVALS](../08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) (rarity display, offline rate, storage, monetisation, legal) keep their status. V4 doesn't change them, except where the V4 docs name a replacement.

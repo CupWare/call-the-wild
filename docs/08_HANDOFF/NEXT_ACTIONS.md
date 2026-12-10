@@ -1,8 +1,8 @@
 # Next actions
 
-_Updated 2026-12-10 (V4.1)._
+_Updated 2026-12-10 (V4.2)._
 
-> **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4 system and number is PROPOSED. No game code exists yet.
+> **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4, V4.1 and V4.2 system and number is PROPOSED, including the trait probabilities, size formula, capture deployment and budgets. No game code exists yet. V4.2 trait validation: [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md).
 
 ## For the owner: the only decisions needed now
 **Answer V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)** (~20 minutes): prototype budget, capture deployment method (IP), size perk formula, the trait system (V4.1: visual and hidden traits, six tiers, table C), and migration's role.
@@ -16,8 +16,8 @@ These were the five immediate decisions before V4 (details in [§1 of the sheet]
 
 | ID | Decision |
 |---|---|
-| A-01 | Amend D-001 so creatures can accompany the player as non-controlled companions: never playable, fighting or working |
-| A-02 | Confirm D-005: no combat for launch |
+| A-01 | Amend D-001 so creatures can accompany the player as non-controlled companions: never playable, fighting or working (*resolved by D-026, which also allows fighting*) |
+| A-02 | Confirm D-005: no combat for launch (*superseded: the owner approved combat, D-027*) |
 | A-03 | Choose the product scope to prototype (recommended: B, D-plus) |
 | A-04 | Size model: one σ 0.20, store the raw z, directional "Among the largest/smallest X%" text |
 | A-05 | Fund the Stage 0.5 Micro Greybox only (14 person-days, ~฿61.5k; ~฿77k with contingency) |

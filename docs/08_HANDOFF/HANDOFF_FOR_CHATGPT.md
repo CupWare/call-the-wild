@@ -5,17 +5,21 @@ _Last updated 2026-12-10 by Claude. Update whenever a major design or technical 
 You are reviewing **Call the Wild** (working title), a commercial Roblox creature-collection game. You can't talk to Claude; this repo is the shared source of truth. Please read [AGENTS.md](../../AGENTS.md) first.
 
 ## 0. What is approved and what is not (read first)
-> **Status key (corrected 2026-12-10, V3.1 audit):**
-> 1. **Owner-approved decisions (in force):** D-001…D-007 and D-025 in the [decision log](../00_FOUNDATION/DECISION_LOG.md). D-001 still reads "creatures are collectibles, not playable characters, fighters or workers"; D-005 still forbids survival, combat, crafting and workers.
-> 2. **Proposed amendments (NOT approved):** letting creatures accompany players and use field skills (would amend D-001); any combat (would amend D-005).
-> 3. **New recommendations (NOT approved):** everything in the v2, v3, V3.1, V3.2, V3.2.1 and V3.2.2 review docs, including every balance number.
-> 4. **Awaiting owner decision:** [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md), [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md), [V3.1 final decisions](V3_1/OWNER_FINAL_DECISIONS.md), [V3.2 decisions B-01…B-10](V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32), all merged into the [consolidated sheet A-01…A-30](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md). The owner has approved **none** of them, and has not approved companions, field skills or combat.
+> **Status key (corrected 2026-12-10, V4.2):**
+> 1. **Owner-approved (in force):** the broad combat-and-capture direction, **D-026** (amends D-001: companions fight alongside the player, never controlled, never workers) and **D-027** (supersedes D-005 and D-022: combat, capture with Wildbind Relics, relic crafting; still no survival needs, base-building, deep crafting, workers or PvP). Also D-002…D-004 and the other APPROVED rows in the [decision log](../00_FOUNDATION/DECISION_LOG.md).
+> 2. **Proposed (NOT approved):** every V4, V4.1 and V4.2 detail: trait probabilities and effects, the size formula, capture odds, the capture deployment method (IP review pending), stacking rules, prototype budget A and budgets B/C.
+> 3. **Awaiting owner decision now:** V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md). A-06…A-30 in the [consolidated sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) stay open where V4 doesn't replace them.
+> 4. **Not started:** Roblox implementation.
+>
+> History: until 2026-12-10 the key said D-001 and D-005 forbade combat and companions. That's superseded; the v2…V3.2.2 blocks below keep their original wording as history.
 
 ## 1. Vision (APPROVED direction)
-"Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
+"Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles first** that may fight alongside the player as AI companions (D-026), never controlled and never workers. Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Mobile-first combat and capture with Wildbind Relics are allowed (D-027). Original IP only; no survival needs, base-building, deep crafting, workers or PvP, and nothing that copies Palworld or Pokémon expression.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V4.1 (2026-12-10, newest):** a tiered trait system in [TRAIT_RARITY_SYSTEM_V4_1](../10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md). Hidden traits are generated at the first owner inspection, from a table stamped at capture; all values PROPOSED.
+> **V4.2 (2026-12-10, newest):** [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md) validates the V4.1 traits. It uses table C throughout, spawn-weighted visual odds, mechanic sims and soft-cap stacking, and found and fixed four over-powered rules. All values PROPOSED.
+>
+> **V4.1 (2026-12-10):** a tiered trait system in [TRAIT_RARITY_SYSTEM_V4_1](../10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md). Hidden traits are generated at the first owner inspection, from a table stamped at capture; all values PROPOSED.
 >
 > **V4.0 (2026-12-10): read this first.** The owner approved a new direction: creature collection + action adventure + combat + capture + sanctuary economy + trading. It's logged as D-026 and D-027.
 > - Start at [MASTER_GAME_DESIGN_V4](../10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md); the owner's open decisions are [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md).
@@ -42,7 +46,7 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 > - 12 species signature abilities;
 > - 3 size-gate tiers;
 > - Wild Trials and Ancient Visits;
-> - **no combat at launch** (D-005 kept).
+> - **no combat at launch** (D-005 kept; *superseded by D-027 on 2026-12-10*).
 > 
 > Corrected numbers:
 > - Supply is **15.3 creatures per DAU per day** (V3 double-counted Leaders).
@@ -55,7 +59,7 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 > **V3 product direction review (2026-12-10, superseded by V3.1 where they differ).** The owner asked to reach Pokémon/Palworld players while keeping the collectible economy. v3 compares four directions and recommends **D-scoped**:
 > - One companion follows you and has one field verb (Sniff/Dig/Shove/Glow).
 > - **Size gates access** (Pocket-only burrows, Colossal-only boulders), never strength.
-> - Co-op non-combat Wild Trials; **no combat at launch**.
+> - Co-op non-combat Wild Trials; **no combat at launch** (*superseded by D-027*).
 > - Leader Trust replaced by **Pledge**; a 24 h Sanctuary Vault; Long Rest removed (12 h offline for all).
 >
 > This needs D-001 amended (owner decision). Docs: [comparison](GAME_DIRECTION_COMPARISON_V3.md), [companions](CREATURE_COMPANION_SYSTEM_V3.md), [gameplay](GAMEPLAY_V3_PROPOSAL.md), [sim audit](ECONOMY_SIMULATION_AUDIT_V3.md), [monetization](MONETIZATION_REVIEW_V3.md), [IP](IP_DISTINCTIVENESS_V3.md), [decisions](OWNER_DECISIONS_V3.md).

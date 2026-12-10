@@ -2,6 +2,27 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V4.2 trait validation and status sync (all values PROPOSED)
+- New `docs/10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md`:
+  - table C results at 30/90/180 days per play style, plus a partial-inspection scenario;
+  - spawn-weighted visual odds (4.7%, not 7.6%) and per-species supply;
+  - mechanical sims of Herdcaller, Echo, Kindred and Wildheart;
+  - combined stacking; the body/owner rule for visual traits; catalogue review; risks; decisions V4-16 and V4-17.
+- New sim `tools/sim/v4_2/trait_validation.py`. It ran, and its self-checks passed. Its first runs found:
+  - Herdcaller +73% catches;
+  - Echo wiping swarms;
+  - Kindred winning 3 of 4 fights;
+  - Wildheart +67%;
+  - an 8 s control DR that punished cooldown reduction.
+
+  All were fixed by rule changes; no traits were added or removed.
+- Catalogue changes: Gentle Hands (relic refund instead of an overlapping capture bonus), Echo (primary target only), Kindred (40-power strikes, no extra control), Herdcaller (one per hour of active play), Wildheart (once per 30 min), Ironhide 1% → 4%. Stacking is now add + soft caps.
+- `tools/sim/v4_1/trait_rarity.py`: the reading and sampler use table C (they quoted table B before), plus a note on the uneven visual-trait split.
+- Status sync:
+  - README, CURRENT_STATE, HANDOFF, NEXT_ACTIONS and DECISION_LOG now say D-026 and D-027 approve the broad direction and every detail is PROPOSED;
+  - outdated "D-001/D-005 forbid combat" statements are marked superseded and kept as history.
+- No game code.
+
 ## 2026-12-10 · Claude · V4.1 trait rarity system (all values PROPOSED)
 - New `docs/10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md`:
   - visual traits (spawn, visible) vs hidden traits (generated at the first owner inspection, write-once reveal record, save-then-show);

@@ -4,13 +4,15 @@ Status: **APPROVED** = owner decided (in the master instruction of 2026-12-10, o
 
 To change an APPROVED decision: problem → alternative → pros/cons → owner approval → new entry that supersedes the old one.
 
+**Scope of D-026 and D-027 (clarified 2026-12-10, V4.2):** they approve the *broad* combat-and-capture direction only. The detailed V4, V4.1 and V4.2 design is **PROPOSED** until the owner approves it item by item (V4-01…V4-17 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)): trait probabilities and effects, the size perk formula, capture odds, the capture deployment method, stacking rules and the prototype budget. D-001 and D-005 are kept below as history, with their amending entries.
+
 | ID | Decision | Status | Reasoning / source |
 |---|---|---|---|
-| D-001 | Creatures are collectibles, not playable characters, fighters or workers | APPROVED | Owner master instruction §2 |
+| D-001 | Creatures are collectibles, not playable characters, fighters or workers | APPROVED, **amended by D-026** (may fight alongside the player) | Owner master instruction §2 |
 | D-002 | Every creature gets a random, server-generated, permanent size; growth is separate | APPROVED | Owner §2 |
 | D-003 | Shared migration is the signature acquisition hook | APPROVED | Owner §3 |
 | D-004 | Original IP only; IP risks tracked; no legal-clearance claims | APPROVED | Owner §5 |
-| D-005 | No Palworld-style survival, combat, crafting trees or worker management | APPROVED | Owner §4 |
+| D-005 | No Palworld-style survival, combat, crafting trees or worker management | APPROVED, **superseded by D-027** for combat and relic crafting (survival, deep crafting trees and workers stay excluded) | Owner §4 |
 | D-006 | Built in Roblox Studio with Luau | APPROVED | Owner §11 |
 | D-007 | Docs in this repo are the source of truth; ChatGPT reviews via the handoff file | APPROVED | Owner §18 |
 | D-008 | Size uses a **log-normal** distribution (median 1.00×, σ = 0.20 default, clamp 0.25-4.0×) with **percentile-based size classes** shared by all species | PROPOSED | Simulation shows uniform rolls make "rare" sizes common (2.85× would be 1 in 17). Log-normal is symmetric in feel (2× as rare as 0.5×). [SIZE_RANDOMIZATION](../02_GAME_DESIGN/SIZE_RANDOMIZATION.md) |

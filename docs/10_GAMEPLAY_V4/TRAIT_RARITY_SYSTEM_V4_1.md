@@ -1,5 +1,7 @@
 # Trait rarity system V4.1 (PROPOSED; every probability and effect value awaits owner approval)
 
+> **V4.2 validation:** [TRAIT_RARITY_VALIDATION_V4_2](TRAIT_RARITY_VALIDATION_V4_2.md) corrects the numbers and rules below. The changes are marked **V4.2**: spawn-weighted visual odds, Ironhide 4%, and new rules for Gentle Hands, Echo, Kindred, Herdcaller and Wildheart. It also adds stacking rules and the wild/owned rule for visual traits. Every value is still PROPOSED.
+
 V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SECURITY_V4.md)) into one trait architecture with **two categories** and **six rarity tiers**. It replaces the V4 trait list; there's no second trait system.
 
 **Simulation:** [trait_rarity.py](../../tools/sim/v4_1/trait_rarity.py), output in [trait_rarity_output.txt](../../tools/sim/v4_1/trait_rarity_output.txt). It ran in V4.1 and its self-checks passed. The first catalogue draft *failed* the power-balance check (a Mythical trait was 1.5× the best Rare/Epic at skirmishing) and was retuned.
@@ -11,7 +13,7 @@ V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SEC
 | When generated | Server, at **wild spawn** | Server, at the **first valid owner inspection**. Not at spawn, not at capture |
 | Visible before capture | Yes | No: neither identity nor tier exists yet |
 | Stored in | The mint record (immutable) | A write-once **reveal record** beside the mint record |
-| How many per creature | 0 or 1 (~7.6% have one) | Exactly 1 once inspected (every creature gets one; Common tier is mild) |
+| How many per creature | 0 or 1 (**V4.2:** 4.7% of wild spawns have one, weighted by species eligibility; V4.1 said ~7.6%) | Exactly 1 once inspected (every creature gets one; Common tier is mild) |
 | Tiers used | Uncommon to Mythical | Common to Mythical |
 
 **The tier says how rare a trait is, not which category it's in:** a Rare visual trait and a Rare hidden trait are equally rare in their own category.
@@ -36,16 +38,18 @@ V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SEC
 | Rare | **Thrifty** | +20% own sanctuary income | **Income (best)** |
 | Rare | **Iron Will** | −14% damage taken while below 50% health | Brutes |
 | Rare | **Pathfinder** | Shows hidden burrows and material caches within 60 studs | **Exploring (best)** |
-| Rare | **Gentle Hands** | Bait lasts twice as long; full-health captures get condition ×1.12 (inside the ×2.0 condition cap) | Capture |
+| Rare | **Gentle Hands** | Bait lasts twice as long; **V4.2:** a failed capture keeps the relic 25% of the time (was: condition ×1.12, which overlapped Tamer's Calm under the ×2.0 cap) | Relic efficiency |
 | Epic | **Fortune Keeper** | +1 extra *material* roll on Elite and boss chests; +8% gathering | Exploring |
 | Epic | **Pack Leader** | Support-creature bonuses +25% (still inside the +30% support cap) | Swarms |
 | Epic | **Second Wind** | Once per fight, at 25% health: heals 20% and clears status | **Brutes (best)** |
 | Legendary | **Eternal Bond** | Grows with time spent as your lead: up to +9% all combat stats after 10 h in total. Never decays; no daily streak | Even, all fights |
-| Legendary | **Echo** | Its special repeats 1 s later at 40% power | **Swarms (best)** |
+| Legendary | **Echo** | Its special repeats 1 s later at 40% power, **on the primary target only (V4.2)** | **Swarms (best)** |
 | Legendary | **Tamer's Calm** | Docile, Curious and Skittish creatures within 20 studs don't flee; peaceful-capture condition ×1.15 | **Capture (best)** |
-| Mythical | **Wildheart** | Once per biome visit, the server points to the nearest *visible* rare spawn (size or visual trait) that exists anyway | Exploring |
-| Mythical | **Kindred** | When its special lands, each support creature adds its verb effect (Shove stagger, Glow daze, Dig debris, Sniff mark) | Team synergy |
-| Mythical | **Herdcaller** | May calm-capture 2 creatures per migration herd instead of 1 | Migration |
+| Mythical | **Wildheart** | **Once per 30 min of play (V4.2; was once per biome visit)**, the server points to the nearest existing notable creature (size or visual trait; never announced species spawns) | Exploring |
+| Mythical | **Kindred** | When its special lands, each support strikes the primary target for 40 power; Glow and Sniff supports also mark it (+10% damage taken for 4 s). **Never adds a second control (V4.2)** | Team synergy |
+| Mythical | **Herdcaller** | **One extra calm capture per hour of active play (V4.2; 2 per herd gave +73% catches)** | Migration |
+
+**Stacking (V4.2):** bonuses add within a stat, then pass through a soft cap. Traits act from the lead only; supports give only their verb bonus. Full rules in [V4.2 §6](TRAIT_RARITY_VALIDATION_V4_2.md#6-combined-attribute-stacking).
 
 **Rules that stop snowballing:**
 - No trait changes the odds of traits, sizes or coats.
@@ -60,13 +64,18 @@ V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SEC
 | Uncommon | **Verdant** | Leaf and moss clusters (one attachment kit per rig) | Skittish creatures detect you at −25% range while it's your lead; +12% fibre and sap | 3.0% | Meadow and Pine Ridge species |
 | Uncommon | **Luminous** | Emissive marking decals (replaces Night Glow) | Lights dark caves and Glow mechanics; +8% income averaged (night bonus) | 2.5% | Meadow and Wetland species |
 | Rare | **Frostbound** | Frost-crystal attachments plus a pale tint | Basic hits apply Slow for 1 s | 1.0% | Pine Ridge and Wetland species |
-| Rare | **Ironhide** | Armour-plate attachments | −12% damage from charges and area hits | 1.0% | Four-legged large rigs |
+| Rare | **Ironhide** | Armour-plate attachments | −12% damage from charges and area hits | **4.0% (V4.2; 1% made it nearly Legendary-rare)** | Four-legged large rigs |
 | Legendary | **Aurum** | Golden crystal growths (one material swap on a shared crystal kit) | +15% own income; its trophies shimmer on display | 1 in 2,000 | Every species |
 | Mythical | **Astral** | Star-field coat overlay + one light particle trail (the only VFX) | Reveals rare material nodes at night; its special leaves a 3 s star trail | 1 in 20,000 | Every species |
 
 **Cost control:** four attachment kits × two rigs, plus decals, tints and one shared crystal kit, cover every visual trait. Rarity is shown by the card and the tier colour, not by expensive effects.
 
-**Visual traits in combat:** they **do** act in the wild, because they're visible, so nothing leaks. A Frostbound wild creature slows you, which teaches players what the trait does before they own one.
+**Visual traits in the wild (V4.2 rule):**
+- **Body effects** apply in the wild exactly as when owned. A Frostbound wild creature slows you; an Ironhide one shrugs off charges.
+- **Owner effects** (income, gathering, node reveals, the player's stealth) apply only when owned.
+- No visual trait changes capture odds.
+
+The per-trait table is in [V4.2 §7](TRAIT_RARITY_VALIDATION_V4_2.md#7-visual-traits-in-the-wild-one-consistent-rule).
 
 ## 4. Probabilities: three tier tables compared (hidden traits, from the sim)
 Assumption: 1,000 daily players catch 3,850 creatures a day (Casual 1.3, Regular 4, Dedicated 12 per player, from the V4 relic sim).
@@ -81,7 +90,7 @@ Within a tier, each trait is equally likely.
 
 **Finding:** players catch a lot (a Regular makes ~720 catches in 180 days), so a 1% tier isn't rare to an active player. Under A or B almost every Regular owns a Mythical-tier trait within six months.
 
-**Recommendation: C.**
+**Recommendation: C.** Full table C results for 30, 90 and 180 days, and the partial-inspection scenario, are in [V4.2 §1 and §4](TRAIT_RARITY_VALIDATION_V4_2.md#1-corrected-table-c-results-all-captured-creatures-inspected).
 - Mythical stays a story ("about one in three Regulars has found one").
 - Legendary is common enough that most players get to use one.
 - **Trade value comes from combinations:** the right trait on the right species and size (e.g. an Echo Titanic) is far rarer than the tier alone.
