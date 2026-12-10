@@ -14,7 +14,7 @@ Status: **PROPOSED** targets. Validate on real devices in alpha (CTW-0062).
 ## Budgets
 | Item | Budget |
 |---|---|
-| Creature mesh | ≤ 2,500 tris (LOD1 ≤ 600 beyond 150 studs) |
+| Creature mesh | ≤ 1,500 tris, low poly (D-025) (LOD1 ≤ 400 beyond 150 studs) |
 | Creature textures | One 512² atlas per species; coats via material/color, not new textures |
 | Bones per rig | ≤ 24 |
 | Animated creatures on screen | ≤ 40 full animation; the rest idle-only or frozen pose beyond 150 studs |

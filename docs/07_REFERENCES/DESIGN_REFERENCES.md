@@ -13,4 +13,4 @@ Principles we draw on (genre conventions, not protected expression). Use these f
 | Passive income base | Steal a Brainrot, tycoons | Non-destructive; no theft | [SANCTUARY](../02_GAME_DESIGN/SANCTUARY_SYSTEM.md) |
 | "1 in N" odds display | RNG games | Combined across all rarity axes | [CREATURE](../02_GAME_DESIGN/CREATURE_SYSTEM.md#5-rarity-score) |
 
-Visual mood references to collect (owner/artist): nature documentaries, botanical illustration, field-guide layouts, golden-hour landscape photography. Store links and screenshots in `assets/moodboard/` with sources.
+Visual style references (owner, D-025): low-poly art and blocky-terrain Roblox games such as Deepwoken (shape language only). Mood references to collect: field-guide layouts, golden-hour landscape photography. Store links and screenshots in `assets/moodboard/` with sources.

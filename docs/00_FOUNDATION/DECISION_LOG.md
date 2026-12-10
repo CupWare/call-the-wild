@@ -27,6 +27,7 @@ To change an APPROVED decision: problem → alternative → pros/cons → owner 
 | D-019 | Rojo + Git for code; ProfileStore for player data | PROPOSED | Git is our source of truth and two AIs need to read code; ProfileStore gives session locking. [ARCHITECTURE](../03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) |
 | D-020 | MVP content: 3 habitats × 4 species = 12 species on 3 base rigs | PROPOSED | Smallest set that shows variety and tests the pipeline |
 | D-021 | Target Roblox Select eligibility (Moderate or lower maturity, verified creator, 2SV) | PROPOSED | Core 9-15 audience must be able to find the game ([S08]) |
+| D-025 | Art style: **low poly, flat-shaded**. Faceted creatures; **blocky, chunky map** (stepped cliffs, angular rocks, geometric trees) in the spirit of blocky-terrain Roblox games the owner named (e.g. Deepwoken); keep our warm habitat palettes | APPROVED | Owner, 2026-12-10. Replaces the PROPOSED "storybook" soft look. Also cheaper to model and lighter to render on phones. [VISUAL_IDENTITY](../04_UX_AND_ART/VISUAL_IDENTITY.md) |
 | D-022 | Combat/battling | REJECTED | Owner D-001/D-005 |
 | D-023 | Uniform random size | REJECTED | Makes extremes common; see D-008 |
 | D-024 | Coin packs for Robux at launch | REJECTED (for now) | See D-016 |
