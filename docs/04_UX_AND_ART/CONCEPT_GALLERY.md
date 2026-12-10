@@ -161,12 +161,12 @@ Common UI prompt add-on: *Mobile game UI mockup, landscape phone screen 812×375
 ### ART-26 Trade screen
 **Path:** `assets/concepts/ui/ART-26_trade.png` · **Size:** 1536×712
 ![ART-26](../../assets/concepts/ui/ART-26_trade.png)
-> Trade screen with two side-by-side panels "YOU GIVE" and "YOU GET", each with creature cards (small 3D creature portraits with tier color bands), coin amount, rarity total, a green READY checkmark. Bottom: a yellow warning strip "Lopsided trade: hold to confirm", buttons Cancel and "Confirm (5)".
+> Trade screen with two side-by-side panels "YOU GIVE" and "YOU GET", each with creature cards (small 3D creature portraits with tier color bands), coin amount, rarity total, a green READY checkmark. Bottom: a yellow warning strip "Lopsided trade: hold to confirm", buttons Cancel and "Confirm (5)". Use only these creature names, no others: Clovertail, Bumbleboar, Dandelynx, Sunstag, Reedwhistle, Lilypaw, Mossmoose, Tidewing, Pinecub, Barkbeak, Ridgehorn, Grovehorn.
 
 ### ART-27 Collection grid
 **Path:** `assets/concepts/ui/ART-27_collection.png` · **Size:** 1536×712
 ![ART-27](../../assets/concepts/ui/ART-27_collection.png)
-> Collection screen: grid of creature cards (portrait, name, size class badge such as LARGE or HUGE, coat icon, tier color band), sort dropdown "Rarity", filter chips for Meadow / Wetland / Pine Ridge, storage counter "86 / 150".
+> Collection screen: grid of creature cards (portrait, name, size class badge such as LARGE or HUGE, coat icon, tier color band), sort dropdown "Rarity", filter chips for Meadow / Wetland / Pine Ridge, storage counter "86 / 150". Use only these creature names, no others: Clovertail, Bumbleboar, Dandelynx, Sunstag, Reedwhistle, Lilypaw, Mossmoose, Tidewing, Pinecub, Barkbeak, Ridgehorn, Grovehorn.
 
 ## F. Marketing
 
@@ -181,4 +181,9 @@ Common UI prompt add-on: *Mobile game UI mockup, landscape phone screen 812×375
 > Game thumbnail: a migration herd on a trail with one enormous golden Grovehorn elk (tree antlers, see ART-13) towering over smaller creatures, excited blocky Roblox-style avatars pointing at it, golden-hour light, high contrast. Leave the top third clear for a title to be added later. No text.
 
 ---
-**Status:** prompts written 2026-12-10. **0 of 29 images generated.** Update this line as images land.
+**Status:** 29 of 29 images generated 2026-12-10 with Codex's built-in image generator via [`tools/gen_concepts.py`](../../tools/gen_concepts.py) (re-run it with IDs, e.g. `python tools/gen_concepts.py ART-05`, to regenerate one). Overview of all 29: [CONTACT_SHEET.png](../../assets/concepts/CONTACT_SHEET.png) (`python tools/contact_sheet.py`).
+
+**Known issues (owner review, CTW-0081):**
+- Several creature sheets (ART-04, 09, 10, 11, 16) and world scenes (ART-18, 19) contain titles or sign text even though the rules say no text. Fine for concept reference; regenerate if you want clean versions.
+- UI mockups ART-26/27 use our species names, but some tier labels and creature looks don't match the design (e.g. Sunstag shown as Legendary, Tidewing as a ray). Read them for layout only.
+- Designs differ between images (e.g. Clovertail in ART-02 vs ART-14/28). The creature sheets ART-02..13 are the reference.

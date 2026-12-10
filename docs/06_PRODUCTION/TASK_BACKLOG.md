@@ -29,7 +29,7 @@ Tasks with no unmet dependency can run in parallel. Graph: [DEVELOPMENT_DEPENDEN
 | CTW-0016 | Visual target | Style frame + concept sheets for Clovertail, Mossmoose, Grovehorn with originality checklist | P0 | PROPOSED | Art | 5d | 0010 | Owner approves look; checklists filled | [ART](../04_UX_AND_ART/CREATURE_ART_GUIDELINES.md) |
 | CTW-0017 | Tutorial script | Step-by-step tutorial copy and triggers | P1 | PROPOSED | Claude | 1d | 0010 | ≤ 5 steps, ≤ 12 words per prompt | [UI/UX](../04_UX_AND_ART/UI_UX_DESIGN.md) |
 | CTW-0018 | UI wireframes (clickable) | HUD, inspection card, Circle, trade, collection at phone size | P1 | PROPOSED | Claude | 3d | 0010 | Owner reviews on a phone-size frame | [UI/UX](../04_UX_AND_ART/UI_UX_DESIGN.md) |
-| CTW-0081 | Generate concept images | Codex generates all 29 images in the concept gallery and saves them at the listed paths | P1 | PROPOSED | Codex/Owner | 0.5d | 0002 | All 29 PNGs exist; each passes the gallery rules; owner reviews them | [GALLERY](../04_UX_AND_ART/CONCEPT_GALLERY.md) |
+| CTW-0081 | Generate concept images | Codex generates all 29 images in the concept gallery and saves them at the listed paths | P1 | REVIEW | Codex/Owner | 0.5d | 0002 | All 29 PNGs exist; each passes the gallery rules; owner reviews them | [GALLERY](../04_UX_AND_ART/CONCEPT_GALLERY.md) |
 | CTW-0019 | GDD v1.0 sign-off | Fold approvals and test results into docs | P0 | PROPOSED | Owner | 0.2d | 0010, 0013, 0015, 0016 | GDD marked v1.0 APPROVED | [GDD](../02_GAME_DESIGN/GAME_DESIGN_DOCUMENT.md) |
 
 ## Phase 2: Technical foundation
