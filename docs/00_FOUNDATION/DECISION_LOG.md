@@ -31,3 +31,13 @@ To change an APPROVED decision: problem → alternative → pros/cons → owner 
 | D-022 | Combat/battling | REJECTED | Owner D-001/D-005 |
 | D-023 | Uniform random size | REJECTED | Makes extremes common; see D-008 |
 | D-024 | Coin packs for Robux at launch | REJECTED (for now) | See D-016 |
+
+## Proposed amendments awaiting the owner (NOT approved)
+These are recommendations from Claude's reviews. They change nothing above until the owner approves them and a new D-entry supersedes the old one.
+
+| Proposal | Would change | Status | Where |
+|---|---|---|---|
+| Creatures may accompany the player and use field skills (companions); still never playable characters, fighters or workers | **D-001** (APPROVED, in force) | PROPOSED, not approved | [OWNER_DECISIONS_V3](../08_HANDOFF/OWNER_DECISIONS_V3.md) OD3-01, [V3.1](../08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md) |
+| Any combat, including optional co-op tactical encounters | **D-005** (APPROVED, in force) | PROPOSED for evaluation only; v3 and V3.1 recommend **no combat at launch** | OD3-02, V3.1 |
+| Review proposals v2 (OD-01…OD-14), v3 (OD3-01…OD3-14), V3.1 (F-01…) | D-008…D-021 (PROPOSED) and new entries | Awaiting owner | [handoff folder](../08_HANDOFF/) |
+

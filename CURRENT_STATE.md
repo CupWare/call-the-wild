@@ -1,9 +1,9 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (V3 product direction review)_
+_Last updated: 2026-12-10 by Claude (V3.1 final design audit)_
 
 ## Phase
-**Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) and the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)). v3 recommends companions with size-gated field skills (needs D-001 amended) and no combat at launch. Next build step after sign-off: the first playable prototype (greybox).
+**Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)) and the **V3.1 final audit** ([OWNER_FINAL_DECISIONS](docs/08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md), which supersedes V3 where IDs overlap). V3.1 recommends Scope B (team of 3 companions, species signatures, size-gate tiers, no combat) with the Balanced budget; v3 recommended companions with size-gated field skills and no combat at launch. **None of this is approved:** D-001 (creatures are collectibles, not fighters or workers) and D-005 (no combat or survival) remain in force, and the owner has not approved companions, field skills or combat. Next build step after sign-off: the first playable prototype (greybox).
 
 ## What exists
 | Area | State |

@@ -4,11 +4,33 @@ _Last updated 2026-12-10 by Claude. Update whenever a major design or technical 
 
 You are reviewing **Call the Wild** (working title), a commercial Roblox creature-collection game. You can't talk to Claude; this repo is the shared source of truth. Please read [AGENTS.md](../../AGENTS.md) first.
 
+## 0. What is approved and what is not (read first)
+> **Status key (corrected 2026-12-10, V3.1 audit):**
+> 1. **Owner-approved decisions (in force):** D-001…D-007 and D-025 in the [decision log](../00_FOUNDATION/DECISION_LOG.md). D-001 still reads "creatures are collectibles, not playable characters, fighters or workers"; D-005 still forbids survival, combat, crafting and workers.
+> 2. **Proposed amendments (NOT approved):** letting creatures accompany players and use field skills (would amend D-001); any combat (would amend D-005).
+> 3. **New recommendations (NOT approved):** everything in the v2, v3 and V3.1 review docs.
+> 4. **Awaiting owner decision:** [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md), [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md), [V3.1 final decisions](V3_1/OWNER_FINAL_DECISIONS.md). The owner has approved **none** of them, and has not approved companions, field skills or combat.
+
 ## 1. Vision (APPROVED direction)
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V3 product direction review (2026-12-10, newest): read this first.** The owner asked to reach Pokémon/Palworld players while keeping the collectible economy. v3 compares four directions and recommends **D-scoped**:
+> **V3.1 final design audit (2026-12-10, newest): read this first.** It corrects V3 and recommends **Scope B "D-plus"** with the **Balanced** budget:
+> - an expedition team of 3 (1 visible lead + 2 pack);
+> - 12 species signature abilities;
+> - 3 size-gate tiers;
+> - Wild Trials and Ancient Visits;
+> - **no combat at launch** (D-005 kept).
+> 
+> Corrected numbers:
+> - Supply is **15.3 creatures per DAU per day** (V3 double-counted Leaders).
+> - Tracking yields 0.72 creatures per charge.
+> - The 0.41× creature is Microscopic.
+> - Companions keep earning ("Out exploring").
+> 
+> Nothing is approved. The owner's list is [V3_1/OWNER_FINAL_DECISIONS](V3_1/OWNER_FINAL_DECISIONS.md) (F-01…F-13). All V3.1 docs are in [V3_1/](V3_1/OWNER_FINAL_DECISIONS.md). The V3 block below is history.
+
+> **V3 product direction review (2026-12-10, superseded by V3.1 where they differ).** The owner asked to reach Pokémon/Palworld players while keeping the collectible economy. v3 compares four directions and recommends **D-scoped**:
 > - One companion follows you and has one field verb (Sniff/Dig/Shove/Glow).
 > - **Size gates access** (Pocket-only burrows, Colossal-only boulders), never strength.
 > - Co-op non-combat Wild Trials; **no combat at launch**.
@@ -42,7 +64,7 @@ See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007 an
 Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
 
 ## 5. Recent changes
-2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2 and V3 direction review (proposals only). → [CHANGELOG](../../CHANGELOG.md)
+2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2, V3 direction review and V3.1 final audit (proposals only). → [CHANGELOG](../../CHANGELOG.md)
 
 ## 6. Open questions
 → [OPEN_QUESTIONS](OPEN_QUESTIONS.md) (title trademark risk, team/budget, Rojo, size class names).

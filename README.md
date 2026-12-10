@@ -3,6 +3,8 @@
 An original Roblox creature-collection game. Players collect creatures as **collectibles** (not companions or fighters). Every creature has a **permanent, server-rolled size**. Players claim new creatures from **shared migrations** that cross their server, show them off in their **sanctuary**, earn passive income and **trade**.
 
 > Status: **Phase 0/1: research and design proposal.** No game code yet. Everything marked PROPOSED needs owner approval. See [CURRENT_STATE.md](CURRENT_STATE.md).
+>
+> The description above is the **approved** direction (D-001, D-005). Review proposals in `docs/08_HANDOFF/` (v2, v3, V3.1) suggest companions with field skills; the owner has **not** approved them. See the [status key](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md#0-what-is-approved-and-what-is-not-read-first).
 
 ## Start here
 | If you want to… | Read |

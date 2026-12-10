@@ -2,7 +2,10 @@
 
 _Updated 2026-12-10._
 
+> Nothing in the v2, v3 or V3.1 reviews is approved. D-001 and D-005 remain in force: the owner has not approved companions, field skills or combat.
+
 ## For the owner (this week)
+000. **V3.1 final audit**: answer F-01…F-13 in [OWNER_FINAL_DECISIONS](V3_1/OWNER_FINAL_DECISIONS.md), starting with F-01 (amend D-001), F-02 (keep D-005) and F-03 (scope). It replaces OD3-01…OD3-14 where they overlap.
 00. **V3 direction review**: answer OD3-01…OD3-14 in [OWNER_DECISIONS_V3](OWNER_DECISIONS_V3.md). Start with OD3-01 (amend D-001 so creatures can accompany players) and OD3-03 (direction). v3 supersedes v2 OD-01, OD-05 and OD-10 ([mapping](OWNER_DECISIONS_V3.md#3-effect-on-the-open-v2-questions)).
 0. **Independent review v2**: answer OD-01…OD-14 in [OWNER_DECISIONS_V2](OWNER_DECISIONS_V2.md) (start with OD-01, direction). Read [INDEPENDENT_REVIEW_V2](INDEPENDENT_REVIEW_V2.md) first (~30 min). The v2 answers replace parts of D-008…D-021, so do this together with CTW-0010.
 1. **CTW-0010**: review the [decision log](../00_FOUNDATION/DECISION_LOG.md) D-008…D-021: approve, change or reject each. (~1 h; read [GDD](../02_GAME_DESIGN/GAME_DESIGN_DOCUMENT.md) first.)

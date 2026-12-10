@@ -1,5 +1,7 @@
 # Gameplay v3 proposal: "walk with your one-of-a-kind creature"
 
+> **V3.1 corrections (2026-12-10):** the session below uses timestamps that aren't on the 6-minute UTC schedule, and its "Pocket Bumbleboar (0.41×)" is **Microscopic**. The corrected session is in [CORE_GAMEPLAY_V3_1](V3_1/CORE_GAMEPLAY_V3_1.md). Kept unchanged otherwise as the record.
+
 **Status: PROPOSED** (direction D-scoped in [GAME_DIRECTION_COMPARISON_V3](GAME_DIRECTION_COMPARISON_V3.md)). This builds on [GAMEPLAY_V2_PROPOSAL](GAMEPLAY_V2_PROPOSAL.md), which stays as the record. It also corrects three v2 rules: the schedule, the contest window and Leader Trust. It needs D-001 amended (OD3-01). No game code.
 
 ## 1. Core loop

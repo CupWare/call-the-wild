@@ -1,0 +1,65 @@
+# V3.1 final economy (PROPOSED). Median of 8 paired runs per style. Supply from migration_model.py.
+zone prices: 17,780,688, 26,312,550, 27,627,869, 28,488,499, 31,743,446
+
+## A. Recommended model (R1 'Out exploring', 24 h vault, no cosmetics)
+| Style | Day | Spots | Habitat | Income/s | Earned (cum.) | Upgrades spent | Banked | Banked (h) | Vault-lost | Claimed/day | Released/day | Storage full |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Casual | 1 | 9 | 2 | 22 | 99,616 | 56,533 | 34,077 | 0.4 | 0 | 6.5 | 0.0 | 0% |
+| Casual | 7 | 17 | 5 | 115 | 5,454,283 | 4,483,510 | 428,476 | 1.1 | 0 | 6.1 | 0.0 | 18% |
+| Casual | 30 | 26 | 12 | 411 | 91,264,980 | 84,932,674 | 9,522,786 | 5.3 | 0 | 6.1 | 0.4 | 98% |
+| Casual | 90 | 36 | 17 | 956 | 394,830,556 | 348,581,604 | 46,248,952 | 13.5 | 248,727,729 | 6.1 | 4.1 | 97% |
+| Casual | 180 | 44 | 20 | 1,769 | 833,973,913 | 682,060,230 | 151,913,684 | 24.0 | 1,643,605,205 | 6.1 | 5.0 | 100% |
+|  | maxed spots+habitat day 122; storage first full day 28 |
+| Regular | 1 | 11 | 2 | 54 | 251,666 | 198,283 | 65,778 | 0.4 | 0 | 16.5 | 0.0 | 4% |
+| Regular | 7 | 20 | 7 | 249 | 15,489,275 | 13,389,794 | 1,503,953 | 1.6 | 0 | 15.9 | 0.0 | 61% |
+| Regular | 30 | 28 | 15 | 695 | 182,080,632 | 176,602,475 | 17,552,532 | 6.7 | 0 | 16.2 | 10.4 | 97% |
+| Regular | 90 | 36 | 20 | 1,608 | 717,298,986 | 621,828,284 | 95,470,702 | 16.8 | 609,269,074 | 16.1 | 14.0 | 97% |
+| Regular | 180 | 44 | 20 | 2,332 | 881,296,659 | 682,060,230 | 199,236,429 | 24.0 | 3,392,355,707 | 16.0 | 15.0 | 100% |
+|  | maxed spots+habitat day 64; storage first full day 11 |
+| Dedicated | 1 | 11 | 3 | 69 | 394,265 | 315,724 | 86,373 | 0.4 | 0 | 43.0 | 0.0 | 22% |
+| Dedicated | 7 | 23 | 8 | 374 | 28,945,765 | 26,689,291 | 2,256,474 | 1.7 | 0 | 43.7 | 19.3 | 99% |
+| Dedicated | 30 | 28 | 18 | 1,183 | 434,881,773 | 368,971,084 | 65,910,689 | 15.7 | 15,525,872 | 44.1 | 38.4 | 97% |
+| Dedicated | 90 | 36 | 20 | 2,103 | 755,031,747 | 621,828,284 | 133,203,463 | 17.6 | 1,891,706,462 | 44.2 | 42.1 | 97% |
+| Dedicated | 180 | 44 | 20 | 3,311 | 968,159,236 | 682,060,230 | 286,099,006 | 24.0 | 7,563,672,771 | 44.1 | 43.1 | 100% |
+|  | maxed spots+habitat day 38; storage first full day 4 |
+
+## B. Same, without the vault (inflation check), banked hours of income
+| Style | d1 | d7 | d30 | d90 | d180 |
+|---|---|---|---|---|---|
+| Casual | 0.4 h | 1.1 h | 5.3 h | 18.0 h | 281.6 h |
+| Regular | 0.4 h | 1.6 h | 6.7 h | 123.0 h | 435.8 h |
+| Dedicated | 0.4 h | 1.7 h | 8.0 h | 271.8 h | 669.0 h |
+
+## C. Cosmetic spending scenarios (with vault): banked hours | cosmetics spent (cum.)
+| Scenario | Style | d30 | d90 | d180 |
+|---|---|---|---|---|
+| none | Casual | 5.3 h · 0 | 13.5 h · 0 | 24.0 h · 0 |
+| none | Regular | 6.7 h · 0 | 16.8 h · 0 | 24.0 h · 0 |
+| none | Dedicated | 15.7 h · 0 | 17.6 h · 0 | 24.0 h · 0 |
+| low | Casual | 3.5 h · 4,577,598 | 12.5 h · 179,921,050 | 21.9 h · 1,017,824,166 |
+| low | Regular | 5.6 h · 13,208,827 | 15.2 h · 361,685,921 | 21.9 h · 1,686,145,510 |
+| low | Dedicated | 11.5 h · 36,314,742 | 16.1 h · 675,061,074 | 21.9 h · 2,538,286,054 |
+| moderate | Casual | 6.6 h · 16,064,851 | 4.8 h · 352,077,870 | 11.8 h · 1,671,740,002 |
+| moderate | Regular | 4.4 h · 42,143,801 | 8.7 h · 749,426,718 | 13.7 h · 3,356,060,905 |
+| moderate | Dedicated | 9.3 h · 109,100,753 | 13.2 h · 1,854,997,856 | 17.7 h · 7,369,276,144 |
+| high | Casual | 5.4 h · 33,751,136 | 5.6 h · 388,674,201 | 5.6 h · 1,416,088,716 |
+| high | Regular | 1.0 h · 78,356,829 | 3.3 h · 867,235,460 | 6.1 h · 3,257,149,790 |
+| high | Dedicated | 4.6 h · 226,156,185 | 5.2 h · 1,960,472,372 | 7.4 h · 7,510,328,213 |
+
+## D. Companion opportunity cost under the v3 rule (R0: team of 3 earns nothing), income vs R1
+| Team choice | Style | d7 | d30 | d90 | d180 |
+|---|---|---|---|---|---|
+| high | Casual | -28.4% | -22.3% | -13.2% | -10.6% |
+| high | Regular | -28.2% | -14.9% | -13.8% | -6.1% |
+| high | Dedicated | -22.5% | -11.3% | -6.0% | -5.2% |
+| low | Casual | -4.1% | -6.1% | -0.8% | -0.3% |
+| low | Regular | -7.4% | -5.1% | -4.3% | +0.0% |
+| low | Dedicated | -2.1% | -0.6% | +0.0% | -0.5% |
+| storage | Casual | -2.2% | -1.3% | +0.4% | +0.0% |
+| storage | Regular | -0.1% | +0.0% | -3.0% | +0.0% |
+| storage | Dedicated | +0.8% | -0.6% | +0.0% | +0.0% |
+| utility | Casual | -2.5% | -3.1% | -2.3% | +0.0% |
+| utility | Regular | -3.7% | -5.2% | +0.0% | +0.0% |
+| utility | Dedicated | +0.0% | +0.0% | -0.5% | -0.4% |
+
+self-check passed

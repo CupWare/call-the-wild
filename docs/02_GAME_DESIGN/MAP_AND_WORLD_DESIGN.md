@@ -105,3 +105,9 @@ Old ranger signposts naming each herd lane; worn trail ruts show the migration h
 - **Dunes** wedge (W) opens with update 1: new gate, 4 species.
 - **Wild Reaches** ring beyond r = 540 for a tracking side activity (later, if data shows players want exploration).
 - **Sanctuary Tier 2**: bigger plots via plot upgrade (same footprint, vertical terraces) to avoid moving the ring.
+
+## 10. V3.1 proposed revision (PROPOSED, not approved)
+The owner asked for a map that supports companions and exploration. A proposed overlay places 45 skill nodes (20% size-gated), 2 Legend sites, 18 dens, 6 trailheads, 3 Wild Trial sites and exploration paths. It extends the open biomes from r 540 to r 610 and keeps everything in §1-§9 unchanged.
+- Details and coordinates: [V3_1/MAP_REVISION](../08_HANDOFF/V3_1/MAP_REVISION.md).
+- The original map is preserved as [MAP_TOPDOWN_V1.svg](../../diagrams/MAP_TOPDOWN_V1.svg); [MAP_TOPDOWN.svg](../../diagrams/MAP_TOPDOWN.svg) shows the original plus the labelled overlay.
+

@@ -1,5 +1,7 @@
 # Economy and simulation audit v3
 
+> **V3.1 corrections (2026-12-10):** this audit double-counted Leaders, assumed one creature per Tracking charge, included training in the recommended run, and its size output file was committed empty. Corrected figures: [SIZE_AND_SUPPLY_AUDIT](V3_1/SIZE_AND_SUPPLY_AUDIT.md), [ECONOMY_FINAL_AUDIT](V3_1/ECONOMY_FINAL_AUDIT.md). Kept unchanged otherwise as the record.
+
 **Status: PROPOSED.** The v2 scripts and [ECONOMY_REVIEW_V2](ECONOMY_REVIEW_V2.md) are kept as the record. The v3 corrections live in new scripts, so the v2 numbers stay reproducible:
 - [size_review_v3.py](../../tools/sim/size_review_v3.py) ([output](../../tools/sim/size_review_v3_output.txt))
 - [economy_review_v3.py](../../tools/sim/economy_review_v3.py) ([output](../../tools/sim/economy_review_v3_output.txt))

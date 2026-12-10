@@ -1,6 +1,8 @@
 # Creature companion system v3
 
 **Status: PROPOSED.** This needs the owner to amend **D-001** (APPROVED: "creatures are collectibles, not playable characters, fighters or workers") before any of it can be built. The proposal keeps the spirit of D-001:
+
+> **V3.1 corrections (2026-12-10):** three tiers in this doc's ability table are wrong (Bumbleboar is Uncommon; Reedwhistle and Pinecub are Common), and "Pocket Bumbleboar 0.41×" is **Microscopic**. The corrected, complete 12-species mapping is in [COMPANION_SYSTEM_V3_1](V3_1/COMPANION_SYSTEM_V3_1.md). This doc is kept unchanged otherwise as the record.
 - Creatures are **never playable characters** (the player never controls one).
 - They are **never workers** (no production chains).
 - They **do not fight** at launch.

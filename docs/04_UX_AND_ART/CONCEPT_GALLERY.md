@@ -114,6 +114,8 @@ Format: traced-pets kit, see [CREATURE_ART_GUIDELINES](CREATURE_ART_GUIDELINES.m
 ### ART-17 Illustrated top-down map
 **Path:** `assets/concepts/ART-17_map_topdown.png` · **Size:** 1536×1536
 ![ART-17](../../assets/concepts/ART-17_map_topdown.png)
+
+> V3.1 note (PROPOSED, not approved): a companion and exploration overlay with placed skill nodes, gates, dens and Wild Trial sites is in [MAP_REVISION](../08_HANDOFF/V3_1/MAP_REVISION.md). ART-17 stays the reference for the core map; regenerate only after the owner approves the revision.
 > Top-down view of a low-poly game map with blocky, stepped terrain, following this exact layout: a round central plaza hub with a standing stone in the middle; a circular dirt trail ring around the hub; eight square fenced sanctuary plots evenly spaced on an outer ring with gates facing the trail; four straight paths from the hub north, east, south and west to gates at the edge; outer biome wedges: sunny flower meadow (north), teal wetland with a waterfall (east), pine forest with a big rock (south), sandy desert behind a closed gate (west, slightly faded). Clean and readable. Layout reference: `diagrams/MAP_TOPDOWN.svg`.
 
 ### ART-18 The Crossroads hub and Calling Circle
