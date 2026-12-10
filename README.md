@@ -5,7 +5,8 @@ An original Roblox creature-collection game. Players explore, meet wild creature
 > Status: **Phase 1: V4 design proposed.** No game code yet. Everything marked PROPOSED needs owner approval. See [CURRENT_STATE.md](CURRENT_STATE.md).
 >
 > **Approved:** the broad direction, creature collection + action adventure + combat + capture + sanctuary economy + trading (D-026, D-027, 2026-12-10), plus D-002…D-004.
-> **Proposed:** all details, including probabilities, trait effects, size formula, capture deployment and budgets.
+> **Proposed:** all details, including probabilities, trait effects, size formula, capture deployment and budgets (latest corrections: [V4.2.1](docs/10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md)).
+> **Next milestone:** the first playable Roblox build, [V4 first playable tasks CTW-0082…0100](docs/06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype), after the owner answers V4-01 and V4-02.
 > Start at the [V4 master design](docs/10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md) and the [owner decisions](docs/10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md). Earlier reviews (v2…V3.2.2) are in `docs/08_HANDOFF/` as history. See the [status key](docs/08_HANDOFF/HANDOFF_FOR_CHATGPT.md#0-what-is-approved-and-what-is-not-read-first).
 
 ## Start here

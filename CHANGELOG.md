@@ -2,6 +2,24 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V4.2.1 final simulation corrections (all values PROPOSED)
+- New `docs/10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md`, covering:
+  - the single-slot weighted visual draw (`roll_visual`); P(none) per species; 4.69% per spawn, 4.83% per capture; tests on all 12 species;
+  - per-target Kindred marks;
+  - Herdcaller as "one additional calm capture attempt per active hour", with eligibility, active time, cap 4 a day, 1 banked, and rejoin/AFK tests;
+  - a matched-baseline, paired-seed build comparison with CIs and a Pareto front;
+  - an economy check.
+- `tools/sim/v4_2/trait_validation.py` rewritten for the above. V4.2's two Shove supports adding +30% damage were removed (no support verb adds damage), so the damage stack is +69%.
+- New `tools/sim/v4_2/economy_v4_2_1.py` (ran). Findings:
+  - the upgrade ladder is short on V3.2 prices;
+  - one maxed Legendary would earn 70% of income but is ~3e-16 per capture;
+  - coin-priced bench tiers wouldn't gate anything.
+
+  Recommendations are in V4-18; none are applied.
+- Docs fixed: V4.2 report (4.5% → 4.69%, Herdcaller wording, build table superseded), V4.1 trait doc, OWNER_DECISIONS (7.6% → 4.69%, V4-18), MASTER, status docs.
+- `docs/06_PRODUCTION/TASK_BACKLOG.md`: V4 first playable tasks CTW-0082…CTW-0100 (PROPOSED, gated by V4-01/V4-02).
+- Design documentation stops here. No game code.
+
 ## 2026-12-10 · Claude · V4.2 trait validation and status sync (all values PROPOSED)
 - New `docs/10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md`:
   - table C results at 30/90/180 days per play style, plus a partial-inspection scenario;

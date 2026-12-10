@@ -5,11 +5,11 @@ _Last updated 2026-12-10 by Claude. Update whenever a major design or technical 
 You are reviewing **Call the Wild** (working title), a commercial Roblox creature-collection game. You can't talk to Claude; this repo is the shared source of truth. Please read [AGENTS.md](../../AGENTS.md) first.
 
 ## 0. What is approved and what is not (read first)
-> **Status key (corrected 2026-12-10, V4.2):**
+> **Status key (corrected 2026-12-10, V4.2.1):**
 > 1. **Owner-approved (in force):** the broad combat-and-capture direction, **D-026** (amends D-001: companions fight alongside the player, never controlled, never workers) and **D-027** (supersedes D-005 and D-022: combat, capture with Wildbind Relics, relic crafting; still no survival needs, base-building, deep crafting, workers or PvP). Also D-002…D-004 and the other APPROVED rows in the [decision log](../00_FOUNDATION/DECISION_LOG.md).
 > 2. **Proposed (NOT approved):** every V4, V4.1 and V4.2 detail: trait probabilities and effects, the size formula, capture odds, the capture deployment method (IP review pending), stacking rules, prototype budget A and budgets B/C.
 > 3. **Awaiting owner decision now:** V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md). A-06…A-30 in the [consolidated sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) stay open where V4 doesn't replace them.
-> 4. **Not started:** Roblox implementation.
+> 4. **Not started:** Roblox implementation. Next milestone: [first playable tasks CTW-0082…0100](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype). Budget A is still PROPOSED.
 >
 > History: until 2026-12-10 the key said D-001 and D-005 forbade combat and companions. That's superseded; the v2…V3.2.2 blocks below keep their original wording as history.
 
@@ -17,7 +17,15 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles first** that may fight alongside the player as AI companions (D-026), never controlled and never workers. Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Mobile-first combat and capture with Wildbind Relics are allowed (D-027). Original IP only; no survival needs, base-building, deep crafting, workers or PvP, and nothing that copies Palworld or Pokémon expression.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V4.2 (2026-12-10, newest):** [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md) validates the V4.1 traits. It uses table C throughout, spawn-weighted visual odds, mechanic sims and soft-cap stacking, and found and fixed four over-powered rules. All values PROPOSED.
+> **V4.2.1 (2026-12-10, newest):** [TRAIT_VALIDATION_V4_2_1](../10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md) is the final simulation correction pass. It covers:
+> - the single-slot visual draw (4.69% / 95.31% none);
+> - per-target marks and Herdcaller attempts;
+> - a paired build comparison;
+> - the economy check and the first-playable task list.
+>
+> Design documentation stops here.
+>
+> **V4.2 (2026-12-10):** [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md) validates the V4.1 traits. It uses table C throughout, spawn-weighted visual odds, mechanic sims and soft-cap stacking, and found and fixed four over-powered rules. All values PROPOSED.
 >
 > **V4.1 (2026-12-10):** a tiered trait system in [TRAIT_RARITY_SYSTEM_V4_1](../10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md). Hidden traits are generated at the first owner inspection, from a table stamped at capture; all values PROPOSED.
 >

@@ -1,21 +1,30 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (V4.2 trait validation and status sync)_
+_Last updated: 2026-12-10 by Claude (V4.2.1 final simulation corrections)_
 
 ## Phase
 **Phase 1 (Game design): the V4 design is proposed and waiting for owner decisions V4-01…V4-05.** No implementation has started. Earlier phases (research, v2…V3.2.2 reviews) are history below. Their statements that D-001 and D-005 forbid combat or companions are superseded by D-026 and D-027.
 
-**Status at a glance (V4.2, 2026-12-10):**
+**Status at a glance (V4.2.1, 2026-12-10):**
 - **APPROVED by the owner:**
   - the broad combat-and-capture direction: **D-026** (companions fight alongside the player; amends D-001) and **D-027** (combat, capture with Wildbind Relics, relic crafting; supersedes D-005 and D-022);
   - D-002…D-004 and the other entries marked APPROVED in the decision log.
 - **PROPOSED (not approved):**
   - every V4, V4.1 and V4.2 detail: trait probabilities and effects (table C), the size perk formula, capture odds and caps, the capture deployment method (IP check pending), stacking rules, bosses, monetisation;
   - the prototype budget (฿291.5k) and budgets B and C.
-- **Not started:** Roblox implementation. No game code exists.
+- **Not started:** Roblox implementation. No game code exists. Design documentation is complete for the first playable; the next milestone is a working Roblox experience: [V4 first playable tasks CTW-0082…0100](docs/06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype).
 - **Decisions needed now:** V4-01…V4-05 in [OWNER_DECISIONS_V4](docs/10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md).
 
-**V4.2 (newest): trait validation.** [TRAIT_RARITY_VALIDATION_V4_2](docs/10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md):
+**V4.2.1 (newest): final simulation corrections.** [TRAIT_VALIDATION_V4_2_1](docs/10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md):
+- single-slot weighted visual draw: 4.69% of spawns per spawn, 4.83% per capture, 95.31% none; tested on all 12 species;
+- per-target Kindred marks;
+- Herdcaller as an attempt with active-time, cap and rejoin tests;
+- matched-baseline paired build comparison with a Pareto front; it corrects V4.2's support damage;
+- an economy check: the upgrade ladder is short on V3.2 prices, and one maxed Legendary would earn 70% of income but is a natural-odds impossibility.
+
+Sims ran; self-checks passed. Python tests don't test Roblox multiplayer security.
+
+**V4.2: trait validation.** [TRAIT_RARITY_VALIDATION_V4_2](docs/10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md):
 - table C results at 30/90/180 days, plus a partial-inspection scenario;
 - spawn-weighted visual odds (4.7%, not 7.6%);
 - mechanical sims of Herdcaller, Echo, Kindred and Wildheart, which found and fixed four over-powered rules;

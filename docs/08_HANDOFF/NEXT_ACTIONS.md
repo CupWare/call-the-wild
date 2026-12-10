@@ -1,8 +1,8 @@
 # Next actions
 
-_Updated 2026-12-10 (V4.2)._
+_Updated 2026-12-10 (V4.2.1)._
 
-> **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4, V4.1 and V4.2 system and number is PROPOSED, including the trait probabilities, size formula, capture deployment and budgets. No game code exists yet. V4.2 trait validation: [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md).
+> **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4, V4.1 and V4.2 system and number is PROPOSED, including the trait probabilities, size formula, capture deployment and budgets. No game code exists yet. V4.2 trait validation: [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md); final corrections: [TRAIT_VALIDATION_V4_2_1](../10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md). **Design documentation stops here.**
 
 ## For the owner: the only decisions needed now
 **Answer V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)** (~20 minutes): prototype budget, capture deployment method (IP), size perk formula, the trait system (V4.1: visual and hidden traits, six tiers, table C), and migration's role.
@@ -25,7 +25,7 @@ These were the five immediate decisions before V4 (details in [§1 of the sheet]
 Superseded by V4 (see above). The latest corrections are in [V3_2_2/FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md).
 
 ## After V4-01…V4-05: the combat-and-capture micro prototype
-See [PROTOTYPE_SCOPE_V4](../10_GAMEPLAY_V4/PROTOTYPE_SCOPE_V4.md). The V3.2.2 Stage 0.5 checklist ([§10](V3_2_2/FINAL_CONSISTENCY_REPORT.md#10-stage-05-implementation-checklist)) is superseded; it's kept as history.
+See [PROTOTYPE_SCOPE_V4](../10_GAMEPLAY_V4/PROTOTYPE_SCOPE_V4.md). The exact build tasks are [CTW-0082…CTW-0100](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype) in four milestones: walk and fight, capture and inspect, home and boss, test. V4-01 gates all of them; V4-02 gates capture (CTW-0091). The V3.2.2 Stage 0.5 checklist ([§10](V3_2_2/FINAL_CONSISTENCY_REPORT.md#10-stage-05-implementation-checklist)) is superseded; it's kept as history.
 
 ## Other owner items (not blocking the prototype)
 1. **CTW-0012**: tell us team size, hours per week and budget.

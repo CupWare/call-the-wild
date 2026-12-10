@@ -54,10 +54,12 @@ Older docs remain the record. Where they conflict with this table, the V4 doc is
 | 17 | [PRODUCTION_ROADMAP_V4](PRODUCTION_ROADMAP_V4.md) | Budgets A/B/C and stages |
 | 18 | [OWNER_DECISIONS_V4](OWNER_DECISIONS_V4.md) | What the owner must decide |
 | V4.1 | [TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md) | Trait categories, six tiers, catalogue, probabilities, inspection reveal |
+| V4.2.1 | [TRAIT_VALIDATION_V4_2_1](TRAIT_VALIDATION_V4_2_1.md) | Final simulation corrections: single-slot visual draw, per-target marks, Herdcaller attempts, paired build comparison, economy check, first-playable tasks |
 | V4.2 | [TRAIT_RARITY_VALIDATION_V4_2](TRAIT_RARITY_VALIDATION_V4_2.md) | Table C results, spawn-weighted visual odds, mechanic sims, stacking rules, catalogue fixes |
 
 **Simulations:**
 - [v4_balance.py](../../tools/sim/v4/v4_balance.py), output in [v4_balance_output.txt](../../tools/sim/v4/v4_balance_output.txt). It ran in V4, and every self-check passed.
 - [trait_rarity.py](../../tools/sim/v4_1/trait_rarity.py), output in [trait_rarity_output.txt](../../tools/sim/v4_1/trait_rarity_output.txt). It ran in V4.1, and every self-check passed.
 - [trait_validation.py](../../tools/sim/v4_2/trait_validation.py), output in [trait_validation_output.txt](../../tools/sim/v4_2/trait_validation_output.txt). It ran in V4.2, and every self-check passed.
+- [economy_v4_2_1.py](../../tools/sim/v4_2/economy_v4_2_1.py), output in [economy_v4_2_1_output.txt](../../tools/sim/v4_2/economy_v4_2_1_output.txt). It ran in V4.2.1, and its self-checks passed.
 - [draw_map_v4.py](../../tools/map/draw_map_v4.py) draws [MAP_TOPDOWN_V4.png](../../diagrams/MAP_TOPDOWN_V4.png).

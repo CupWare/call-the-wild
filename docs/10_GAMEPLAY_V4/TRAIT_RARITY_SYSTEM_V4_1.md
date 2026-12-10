@@ -13,7 +13,7 @@ V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SEC
 | When generated | Server, at **wild spawn** | Server, at the **first valid owner inspection**. Not at spawn, not at capture |
 | Visible before capture | Yes | No: neither identity nor tier exists yet |
 | Stored in | The mint record (immutable) | A write-once **reveal record** beside the mint record |
-| How many per creature | 0 or 1 (**V4.2:** 4.7% of wild spawns have one, weighted by species eligibility; V4.1 said ~7.6%) | Exactly 1 once inspected (every creature gets one; Common tier is mild) |
+| How many per creature | 0 or 1: **one weighted draw** over the species' eligible traits plus "none" (V4.2.1). **4.69% of wild spawns have one, 95.31% none** (4.83% of captures); V4.1 said ~7.6% | Exactly 1 once inspected (every creature gets one; Common tier is mild) |
 | Tiers used | Uncommon to Mythical | Common to Mythical |
 
 **The tier says how rare a trait is, not which category it's in:** a Rare visual trait and a Rare hidden trait are equally rare in their own category.
@@ -46,8 +46,8 @@ V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SEC
 | Legendary | **Echo** | Its special repeats 1 s later at 40% power, **on the primary target only (V4.2)** | **Swarms (best)** |
 | Legendary | **Tamer's Calm** | Docile, Curious and Skittish creatures within 20 studs don't flee; peaceful-capture condition ×1.15 | **Capture (best)** |
 | Mythical | **Wildheart** | **Once per 30 min of play (V4.2; was once per biome visit)**, the server points to the nearest existing notable creature (size or visual trait; never announced species spawns) | Exploring |
-| Mythical | **Kindred** | When its special lands, each support strikes the primary target for 40 power; Glow and Sniff supports also mark it (+10% damage taken for 4 s). **Never adds a second control (V4.2)** | Team synergy |
-| Mythical | **Herdcaller** | **One extra calm capture per hour of active play (V4.2; 2 per herd gave +73% catches)** | Migration |
+| Mythical | **Kindred** | When its special lands, each support strikes the primary target for 40 power; Glow and Sniff supports also mark that target only (+10% damage taken for 4 s, per-target, refreshes, never stacks; V4.2.1). **Never adds a second control (V4.2)** | Team synergy |
+| Mythical | **Herdcaller** | **One additional calm capture attempt per active hour** (V4.2.1 wording; an attempt at normal odds that uses a relic, max 4 a day, 1 banked; V4.1's 2 per herd gave +73% catches) | Migration |
 
 **Stacking (V4.2):** bonuses add within a stat, then pass through a soft cap. Traits act from the lead only; supports give only their verb bonus. Full rules in [V4.2 §6](TRAIT_RARITY_VALIDATION_V4_2.md#6-combined-attribute-stacking).
 

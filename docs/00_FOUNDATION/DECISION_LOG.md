@@ -4,7 +4,7 @@ Status: **APPROVED** = owner decided (in the master instruction of 2026-12-10, o
 
 To change an APPROVED decision: problem → alternative → pros/cons → owner approval → new entry that supersedes the old one.
 
-**Scope of D-026 and D-027 (clarified 2026-12-10, V4.2):** they approve the *broad* combat-and-capture direction only. The detailed V4, V4.1 and V4.2 design is **PROPOSED** until the owner approves it item by item (V4-01…V4-17 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)): trait probabilities and effects, the size perk formula, capture odds, the capture deployment method, stacking rules and the prototype budget. D-001 and D-005 are kept below as history, with their amending entries.
+**Scope of D-026 and D-027 (clarified 2026-12-10, V4.2):** they approve the *broad* combat-and-capture direction only. The detailed V4, V4.1 and V4.2 design is **PROPOSED** until the owner approves it item by item (V4-01…V4-18 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md); latest simulation corrections in [V4.2.1](../10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md); the prototype budget is not approved): trait probabilities and effects, the size perk formula, capture odds, the capture deployment method, stacking rules and the prototype budget. D-001 and D-005 are kept below as history, with their amending entries.
 
 | ID | Decision | Status | Reasoning / source |
 |---|---|---|---|

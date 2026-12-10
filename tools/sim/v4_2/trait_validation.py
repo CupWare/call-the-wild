@@ -1,4 +1,4 @@
-"""V4.2 trait validation (PROPOSED values; every number an ASSUMPTION until owner approval and playtests).
+"""V4.2 / V4.2.1 trait validation (PROPOSED values; every number an ASSUMPTION until owner approval and playtests).
 
 Replaces the V4.1 reading of tools/sim/v4_1/trait_rarity.py (which quoted table B) with table C throughout, and adds:
   1. Table C supply: tiers, copies, per-trait supply, ownership at 30/90/180 days per play style, with and
@@ -151,55 +151,207 @@ def p_odds(base, dev, h, cond=1.0, cap=0.95):
     return min(cap, odds / (1 + odds))
 
 
+# ------------------------------------------------------------ 2b. single-slot visual trait generation (V4.2.1)
+VISUAL_ORDER = ["Verdant", "Luminous", "Frostbound", "Ironhide", "Aurum", "Astral"]   # fixed order = test vectors
+
+
+def visual_weights(sp):
+    """Chance of each eligible visual trait for one species; the rest is 'none'. One categorical draw."""
+    w = [(v, VISUAL[v][1]) for v in VISUAL_ORDER if VISUAL[v][2](sp)]
+    none = 1 - sum(p for _, p in w)
+    assert none > 0.5, "eligible chances must leave room for 'none'"
+    return w, none
+
+
+def roll_visual(sp, u):
+    """Server generation at wild spawn. u = one uniform draw in [0,1) from the server Random, used once.
+    Returns one trait name or None. Same u -> same result, so a stored result can't be rerolled by re-calling."""
+    acc = 0.0
+    for v, p in visual_weights(sp)[0]:
+        acc += p
+        if u < acc:
+            return v
+    return None
+
+
+def part2b(glob, capt):
+    say("\n## 2b. Single-slot visual trait generation (V4.2.1)")
+    say("Rule: at wild spawn the server makes **one** categorical draw over the species' eligible traits plus "
+        "'none'. P(trait | species) = its chance if eligible, else 0; P(none | species) = 1 - sum of eligible "
+        "chances. At most one visual trait by construction; stored in the mint record, never rolled again. "
+        "Because the draw uses the same per-trait chances, the V4.2 global figures are unchanged.")
+    combos = {}
+    for s in SPECIES:
+        key = tuple(v for v, _ in visual_weights(s)[0])
+        combos.setdefault(key, []).append(s[0])
+    say(f"\n{len(combos)} eligibility combinations across the 12 species:")
+    say("| Eligible traits | Species | P(none) | " + " | ".join(VISUAL_ORDER) + " |")
+    say("|---|---|---|" + "---|" * len(VISUAL_ORDER))
+    for key, names in combos.items():
+        sp = next(s for s in SPECIES if s[0] == names[0])
+        w, none = visual_weights(sp)
+        d = dict(w)
+        say(f"| {', '.join(key)} | {', '.join(names)} | {none:.4%} | " +
+            " | ".join(f"{d[v]:.3%}" if v in d else "-" for v in VISUAL_ORDER) + " |")
+    # tests: every species, 400k draws each; frequencies match; never two traits; ineligible never appears
+    R = random.Random(2101)
+    N = 400000
+    worst = 0.0
+    for s in SPECIES:
+        w, none = visual_weights(s)
+        cnt = {}
+        for _ in range(N):
+            r = roll_visual(s, R.random())
+            cnt[r] = cnt.get(r, 0) + 1
+        allowed = {v for v, _ in w} | {None}
+        assert set(cnt) <= allowed, f"{s[0]} got an ineligible trait {set(cnt) - allowed}"
+        for v, p in w + [(None, none)]:
+            sd = math.sqrt(p * (1 - p) / N)
+            z = abs(cnt.get(v, 0) / N - p) / sd if sd else 0
+            worst = max(worst, z)
+            assert z < 5, (s[0], v, cnt.get(v, 0) / N, p)
+    for s in SPECIES:                                # boundaries: u just below/above each cumulative edge
+        acc = 0.0
+        for v, p in visual_weights(s)[0]:
+            assert roll_visual(s, acc) == v and roll_visual(s, acc + p - 1e-12) == v
+            acc += p
+        assert roll_visual(s, acc) is None and roll_visual(s, 0.999999) is None
+    tot_s = sum(glob[s[0]] * (1 - visual_weights(s)[1]) for s in SPECIES)
+    tot_c = sum(capt[s[0]] * (1 - visual_weights(s)[1]) for s in SPECIES)
+    say(f"\nTests passed: 12 species x {N:,} draws each; every frequency within 5 standard errors of its chance "
+        f"(worst {worst:.1f}); no ineligible trait ever drawn; exact boundary checks on every cumulative edge. "
+        f"Global chance of any visual trait: **{tot_s:.2%} per spawn, {tot_c:.2%} per capture** (same as V4.2), "
+        f"so **{1 - tot_s:.2%} of spawns have none**.")
+    return tot_s, tot_c
+
+
+# ------------------------------------------------------------ 3a. Herdcaller attempts (V4.2.1)
+HC = dict(minutes_per_token=60, bank_cap=1, daily_grants=4)
+
+
+def herdcaller_tokens(events, persist=True, hc=HC):
+    """events: list of (t_seconds, kind) with kind in {'act', 'join', 'leave', 'use'} for one UTC day.
+    A minute counts as active if the player acted (moved, attacked, gathered...) during it while online;
+    minutes with no action (AFK) never count.
+    Active minutes accrue in the server profile; tokens are granted every 60 active minutes, at most
+    4 grants per UTC day and at most 1 banked. 'use' spends a banked token. Returns (granted, used, banked).
+    persist=False models a naive per-session implementation (no profile counter, no caps) for the exploit test."""
+    if not persist:
+        hc = dict(hc, daily_grants=10**9, bank_cap=10**9)
+    active_min, granted, used, banked = 0, 0, 0, 0
+    online, last_min = False, None
+    for t, kind in sorted(events):
+        if kind == "join":
+            online = True
+            if not persist:
+                active_min = 59                              # naive: "first hour" counter starts nearly full
+        elif kind == "leave":
+            online = False
+        elif kind == "act" and online:
+            m = int(t // 60)
+            if m != last_min:
+                active_min += 1
+                last_min = m
+            if active_min >= hc["minutes_per_token"]:
+                active_min -= hc["minutes_per_token"]
+                if granted < hc["daily_grants"] and banked < hc["bank_cap"]:
+                    granted += 1
+                    banked += 1
+        elif kind == "use" and online and banked:
+            banked -= 1
+            used += 1
+    return granted, used, banked
+
+
 def herdcaller():
-    say("\n### 3a. Herdcaller: a second calm capture per migration herd")
-    say("Model: a herd passes every 6 min; players join 60% of herds while online (ASSUMPTION); calm capture of a "
-        "Follower (tiers 62/30/8% Common/Uncommon/Rare) with a Field Relic at full health, herd bonus x1.5. "
-        "Herdcaller adds one more attempt on another Follower in the same herd; it can never target the Leader.")
+    say("\n### 3a. Herdcaller: one additional calm capture **attempt** per active hour (V4.2.1 wording)")
     f_tiers = {"Common": (0.62, .45), "Uncommon": (0.30, .32), "Rare": (0.08, .20)}
     p_catch = sum(w * p_odds(b, 1.0, 1.0, 1.5) for w, b in f_tiers.values())
-    say("| Style | Herds joined/day | Herd catches/day | V4.1 rule: extra per herd | Increase | "
-        "Proposed: 1 extra per hour of play | Increase |")
-    say("|---|---|---|---|---|---|---|")
+    say("Rules (PROPOSED):")
+    say("- **Eligibility:** Herdcaller creature is the active lead; the player is inside a herd's calm-capture "
+        "window, has already used that herd's normal calm attempt, and targets a Follower (never the Leader).")
+    say("- **Active time:** a minute counts only if the player moved or acted during it; counted on the "
+        "server and stored in the profile, so leaving and rejoining neither resets nor speeds it up.")
+    say("- **Grant:** one attempt per 60 active minutes; **at most 4 per UTC day**; **at most 1 banked**. A banked "
+        "attempt doesn't expire, but no more accrue while one is banked.")
+    say(f"- **Cost and odds:** consumes one relic; normal calm-capture odds (Field Relic, herd bonus: {p_catch:.0%} "
+        "on average). A failed attempt is spent. Not a guaranteed capture.")
+    # tests on event traces
+    def trace(minutes_active, idle_after=0, rejoin_every=None, use_each=True):
+        ev, t = [(0, "join")], 0
+        for m in range(minutes_active):
+            t = m * 60 + 30
+            ev.append((t, "act"))
+            if rejoin_every and m % rejoin_every == rejoin_every - 1:
+                ev += [(t + 1, "leave"), (t + 2, "join")]
+            if use_each and m % 60 == 59:
+                ev.append((t + 5, "use"))
+        ev.append((t + 60 * idle_after + 10, "leave"))
+        return ev
+    tests = [("Plays 3 h actively, uses each attempt", trace(180), (3, 3)),
+             ("Plays 30 min, then idles 8 h online (AFK)", trace(30, idle_after=480), (0, 0)),
+             ("Plays 2 h, never uses attempts", trace(120, use_each=False), (1, 0)),
+             ("Plays 10 h actively", trace(600), (4, 4)),
+             ("Plays 2 h, rejoins every 5 min", trace(120, rejoin_every=5), (2, 2))]
+    say("\n| Test trace | Granted | Used | Expected | Result |")
+    say("|---|---|---|---|---|")
+    for name, ev, exp in tests:
+        g, u, b = herdcaller_tokens(ev)
+        ok = (g, u) == exp
+        assert ok, (name, g, u, exp)
+        say(f"| {name} | {g} | {u} | {exp[0]} granted, {exp[1]} used | pass |")
+    g_naive = herdcaller_tokens(trace(120, rejoin_every=5), persist=False)[0]
+    say(f"| Same rejoin trace, naive per-session counter (what not to build) | {g_naive} | - | must exceed 2 to show "
+        f"the exploit | {'exploit reproduced' if g_naive > 2 else 'no exploit'} |")
+    assert g_naive > 2
+    say("\n| Style | Active h/day (ASSUMPTION) | Attempts/day | Extra catches/day | Base catches | Increase |")
+    say("|---|---|---|---|---|---|")
     inc = {}
     for k, (_, c, h) in STYLE.items():
-        herds = h * 10 * 0.6
-        extra_v41, extra_new = herds * p_catch, h * p_catch
-        inc[k] = (extra_v41 / c, extra_new / c)
-        say(f"| {k} | {herds:.1f} | {herds * p_catch:.1f} | +{extra_v41:.1f} (+{herds:.0f} relics) | +{extra_v41 / c:.0%} | "
-            f"+{extra_new:.2f} (+{h:.1f} relics) | +{extra_new / c:.0%} |")
-    say(f"Calm-capture chance per attempt: {p_catch:.0%}. **Finding:** the V4.1 rule (a second capture in every herd) "
-        f"adds about +{inc['Regular'][0]:.0%} catches for anyone who joins migrations: far above any stat trait and "
-        "directly inflating supply. **Proposed fix:** one extra calm capture per hour of play (any herd), about "
-        f"+{inc['Regular'][1]:.0%} catches for every play style. Still the best economic trait, but bounded.")
+        att = min(HC["daily_grants"], h)              # expected attempts with the cap
+        inc[k] = att * p_catch / c
+        say(f"| {k} | {h} | {att:.2f} | {att * p_catch:.2f} | {c} | +{inc[k]:.0%} |")
+    say("Python tests check the counting rule only. Whether a Roblox server enforces it (profile writes, "
+        "server hops, clock handling) can only be tested in Roblox.")
     return inc
 
 
+# ------------------------------------------------------------ 3b/3c. combat with per-target marks (V4.2.1)
 SPECIALS = {"Burrow Rush (dash + daze 2 s)": dict(dmg=200, control=2.0, aoe=1),
             "Tusk Sweep (arc, stagger 1.5 s, 3 targets)": dict(dmg=200, control=1.5, aoe=3)}
 ENEMY = {"Brute": dict(hp=1400, every=2.6, dmg=120, dodge=0.9, n=1, res=0.0, eva=0.0),
          "Swarm of 3": dict(hp=260, every=1.4, dmg=22, dodge=0.3, n=3, res=0.0, eva=0.05),
          "Skirmisher": dict(hp=700, every=1.8, dmg=45, dodge=0.5, n=1, res=0.0, eva=0.35),
-         "Boss (Elder Bumbleboar)": dict(hp=6000, every=2.2, dmg=140, dodge=0.85, n=1, res=0.75, eva=0.0)}
+         # solo share of a 4-player boss: a quarter of its health, it turns to you every 4th attack
+         "Boss share (Elder Bumbleboar, 1 of 4 players)": dict(hp=1500, every=8.8, dmg=140, dodge=0.85, n=1,
+                                                               res=0.75, eva=0.0)}
+MARK = dict(bonus=0.10, dur=4.0)
 
 
-def fight(enemy, special, echo=None, kindred=(), cdr=0.0, dmg=1.0, prec=0.0, aoe_basic=1, R=R0):
-    """Proposed V4.2 rules:
-    - one control per special: a special and everything it triggers (Echo, Kindred) apply at most one control
-    - control DR: a control landing within 4 s of the previous one on the same enemy lasts 50%, a third is ignored
-    - bosses resist `res` of every control duration
-    echo: None | "all" (V4.1: repeats on every target) | "primary" (proposed: repeats on the primary target only)
-    kindred: support verbs; each support strikes the primary target for 40 x dmg; Glow/Sniff also mark
-    (+10% damage taken for 4 s). Supports never add a second control. (A first pass with 60 on every target
-    made Kindred the best trait in 3 of 4 fights.)
-    aoe_basic: targets of each auto-attack (size role); specials keep their own target count."""
+def fight(enemy, special, echo=None, kindred=(), cdr=0.0, dmg=1.0, prec=0.0, aoe_basic=1, dr=0.0, eva=0.0,
+          comp_hp=700.0, R=R0, log=None):
+    """One fight. Rules (PROPOSED): one control per special; control DR 4 s; bosses resist `res` of control;
+    Echo repeats on the primary target only; Kindred supports strike the primary target for 40 power each;
+    a Glow or Sniff support **marks the primary target only** (+10% damage taken, 4 s, refreshes, never stacks).
+    Enemy hits go to player (500 HP) or companion (comp_hp) at random; the fight is lost if either reaches 0.
+    Returns (duration, damage received, won, damage dealt)."""
     e = ENEMY[enemy]
     hp = [e["hp"]] * e["n"]
     disabled = [0.0] * e["n"]
     recent = [[] for _ in range(e["n"])]
-    mark_until = 0.0
-    t, t_hit, t_spec, t_att, taken, ctl = 0.0, 0.0, 1.0, 1.5, 0.0, 0.0
+    mark = [-1.0] * e["n"]                    # per-target mark expiry time
+    t, t_hit, t_spec, t_att, taken, dealt = 0.0, 0.0, 1.0, 1.5, 0.0, 0.0
+    hp_p, hp_c = 500.0, comp_hp
     queue = []
+
+    def hurt(i, amount):
+        nonlocal dealt
+        full = amount * (1 + MARK["bonus"] if t < mark[i] else 1.0)
+        a = min(full, hp[i])                      # overkill isn't counted as damage output
+        hp[i] -= a
+        dealt += a
+        if log is not None:
+            log.append((t, i, full, t < mark[i]))
 
     def control(i, dur, now):
         recent[i][:] = [x for x in recent[i] if now - x < 4.0]
@@ -208,81 +360,116 @@ def fight(enemy, special, echo=None, kindred=(), cdr=0.0, dmg=1.0, prec=0.0, aoe
         recent[i].append(now)
         disabled[i] = max(disabled[i], now + dur * f * (1 - e["res"]))
 
-    def mk():
-        return 1.10 if t < mark_until else 1.0
-
-    def special_hit(now):
-        nonlocal mark_until
-        alive = [i for i, x in enumerate(hp) if x > 0][:special["aoe"]]
-        for i in alive:
-            hp[i] -= special["dmg"] * dmg * mk()
-            control(i, special["control"], now)
-        for verb in kindred:
-            if alive:
-                hp[alive[0]] -= 40 * dmg * mk()
-            if verb in ("Glow", "Sniff"):
-                mark_until = now + 4.0
-        return alive[:1] if echo == "primary" else alive
-
     while t < 300 and any(x > 0 for x in hp):
         t = round(t + 0.1, 1)
         if t >= t_hit:
             t_hit = t + 1.2
             for i in [i for i, x in enumerate(hp) if x > 0][:aoe_basic]:
                 if R.random() >= e["eva"] * (1 - prec):
-                    hp[i] -= 45 * dmg * mk()
+                    hurt(i, 45 * dmg)
         if t >= t_spec:
             t_spec = t + 10 * (1 - cdr)
-            targets = special_hit(t)
-            if echo:
-                queue.append((t + 1.0, targets))
+            alive = [i for i, x in enumerate(hp) if x > 0][:special["aoe"]]
+            for i in alive:
+                hurt(i, special["dmg"] * dmg)
+                control(i, special["control"], t)
+            if alive:
+                p = alive[0]
+                for verb in kindred:
+                    if hp[p] > 0:
+                        hurt(p, 40 * dmg)
+                    if verb in ("Glow", "Sniff"):
+                        mark[p] = t + MARK["dur"]        # refresh, not stack
+                if echo:
+                    queue.append((t + 1.0, p))
         for q in [q for q in queue if q[0] <= t]:
             queue.remove(q)
-            for i in q[1]:
-                hp[i] -= special["dmg"] * 0.4 * dmg * mk()
-        for i in range(e["n"]):
-            if hp[i] > 0 and t < disabled[i]:
-                ctl += 0.1 / e["n"]
+            if hp[q[1]] > 0:
+                hurt(q[1], special["dmg"] * 0.4 * dmg)
         if t >= t_att:
             t_att = t + e["every"]
             for i in range(e["n"]):
-                if hp[i] > 0 and t >= disabled[i] and not (R.random() < e["dodge"] * 0.75):
-                    taken += e["dmg"]
-    return t, taken, ctl / t
+                if hp[i] > 0 and t >= disabled[i] and not (R.random() < e["dodge"] * 0.75) and R.random() >= eva:
+                    d = e["dmg"] * (1 - dr)
+                    taken += d
+                    if R.random() < 0.5:
+                        hp_p -= d
+                    else:
+                        hp_c -= d
+                    if hp_p <= 0 or hp_c <= 0:
+                        return t, taken, False, dealt
+    return t, taken, all(x <= 0 for x in hp), dealt
 
 
-def avg_fight(n=300, **kw):
-    r = [fight(**kw) for _ in range(n)]
-    return sum(x[0] for x in r) / n, sum(x[1] for x in r) / n, sum(x[2] for x in r) / n
+def paired(n=400, **kw):
+    """Paired seeds: fight k of every build uses Random(10_000 + k)."""
+    rows = [fight(R=random.Random(10_000 + k), **kw) for k in range(n)]
+    def ci(xs):
+        m = sum(xs) / len(xs)
+        sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1)) if len(xs) > 1 else 0
+        return m, 1.96 * sd / math.sqrt(len(xs))
+    dur, taken = ci([r[0] for r in rows]), ci([r[1] for r in rows])
+    win = sum(r[2] for r in rows) / n
+    dps = ci([r[3] / r[0] for r in rows])
+    return dict(dur=dur, taken=taken, win=win, dps=dps, raw=rows)
+
+
+def mark_tests():
+    """Kindred marking: only the intended target, independent expiry, no stacking, correct support damage."""
+    ENEMY["_test trio"] = dict(hp=5000, every=99, dmg=0, dodge=0, n=3, res=0.0, eva=0.0)
+    ENEMY["_test single"] = dict(hp=5000, every=99, dmg=0, dodge=0, n=1, res=0.0, eva=0.0)
+    try:
+        sweep = SPECIALS["Tusk Sweep (arc, stagger 1.5 s, 3 targets)"]
+        rush = SPECIALS["Burrow Rush (dash + daze 2 s)"]
+        # 1. support damage: special 200, Glow strike 40 (mark is set after its own strike), Sniff strike 44 (marked)
+        log = []
+        fight("_test single", rush, kindred=("Glow", "Sniff"), R=random.Random(5), log=log)
+        at1 = [round(a, 1) for t, _, a, _ in log if abs(t - 1.0) < 1e-9]
+        assert at1 == [200.0, 40.0, 44.0], at1
+        # 2. only the primary target is marked: basic attacks hit all three during the mark window
+        log = []
+        fight("_test trio", sweep, kindred=("Glow",), aoe_basic=3, R=random.Random(6), log=log)
+        win = [x for x in log if 1.0 < x[0] < 5.0]
+        assert win and all(x[3] for x in win if x[1] == 0), "primary not marked"
+        assert not any(x[3] for x in win if x[1] != 0), "mark leaked to another target"
+        # 3. independent expiry: unmarked between expiry (5.0) and the next special (11.0)
+        assert not any(x[3] for x in log if 5.05 <= x[0] < 11.0), "mark did not expire"
+        # 4. no stacking: every marked hit is exactly 1.10x its unmarked amount
+        for _, _, amount, marked in log:
+            if marked:
+                assert any(abs(amount - base * 1.10) < 1e-6 for base in (45, 200, 40, 80)), amount
+        # 5. different targets can be in different mark states at the same moment
+        states = {}
+        for t, i, _, m in log:
+            states.setdefault(round(t, 1), {})[i] = m
+        assert any(len(set(v.values())) > 1 for v in states.values()), "never saw mixed mark states"
+    finally:
+        del ENEMY["_test trio"], ENEMY["_test single"]
+    return True
 
 
 def echo_kindred():
-    say("\n### 3b. Echo and 3c. Kindred: duel sim with real mechanics (not % scores)")
-    say("Model: auto-attack 45 every 1.2 s, special every 10 s x (1 - CDR), the enemy can't attack while controlled; "
-        "player dodges 75% of telegraphed hits. Proposed rules: **one control per special** (Echo and Kindred never "
-        "add a second stun), **control DR** (a control within 4 s of the previous one lasts 50%, a third is ignored), "
-        "bosses resist 75% of control duration. A first pass with an 8 s DR window made faster cooldowns *worse* "
-        "(a special's own daze got halved), so the window is 4 s, shorter than any cooldown. 300 fights per row. "
-        "Iron Will (Rare) is the comparison.")
-    rows = [("No trait", {}), ("Echo V4.1: repeats on every target", {"echo": "all"}),
-            ("Echo proposed: repeats on the primary target only", {"echo": "primary"}),
+    say("\n### 3b. Echo and 3c. Kindred (V4.2.1: per-target marks, paired seeds, 400 fights per row)")
+    mark_tests()
+    say("Mark tests passed: a Glow/Sniff mark lands on the primary target only, other targets in the same swarm "
+        "stay unmarked; the mark expires 4 s after its last refresh, independently per target; refreshing never "
+        "stacks above +10%; support strikes deal exactly 40 (44 on a marked target).")
+    rows = [("No trait", {}), ("Echo (primary target only)", {"echo": "primary"}),
             ("Kindred, supports Glow + Shove", {"kindred": ("Glow", "Shove")}),
             ("Kindred, supports Sniff + Dig", {"kindred": ("Sniff", "Dig")}),
             ("Kindred Glow+Shove + CDR 35%", {"kindred": ("Glow", "Shove"), "cdr": 0.35}),
             ("No trait + CDR 35% (reference)", {"cdr": 0.35})]
     res = {}
-    for enemy in ("Brute", "Swarm of 3", "Boss (Elder Bumbleboar)"):
+    for enemy in ("Brute", "Swarm of 3", "Boss share (Elder Bumbleboar, 1 of 4 players)"):
         sp = "Tusk Sweep (arc, stagger 1.5 s, 3 targets)" if enemy == "Swarm of 3" else "Burrow Rush (dash + daze 2 s)"
-        say(f"\n**{enemy}, special {sp}**")
-        say("| Trait | Time to win (s) | Damage taken | Enemy controlled |")
-        say("|---|---|---|---|")
-        base = None
+        say(f"\n**{enemy}, special {sp}** (Common Adult companion)")
+        say("| Trait | Duration (s) ± 95% CI | Damage received ± CI | Win rate | Damage output (per s) |")
+        say("|---|---|---|---|---|")
         for name, kw in rows:
-            tt, tk, cu = avg_fight(enemy=enemy, special=SPECIALS[sp], **kw)
-            base = base or (tt, tk)
-            res[(enemy, name)] = (tt, tk)
-            say(f"| {name} | {tt:.1f} | {tk:.0f} ({tk / base[1] - 1:+.0%}) | {cu:.0%} |")
-        say(f"| Iron Will (Rare), for comparison | {base[0]:.1f} | {base[1] * 0.86:.0f} (-14%) | - |")
+            r = paired(enemy=enemy, special=SPECIALS[sp], **kw)
+            res[(enemy, name)] = r
+            say(f"| {name} | {r['dur'][0]:.1f} ± {r['dur'][1]:.1f} | {r['taken'][0]:.0f} ± {r['taken'][1]:.0f} | "
+                f"{r['win']:.1%} | {r['dps'][0]:.0f} |")
     return res
 
 
@@ -332,7 +519,7 @@ def soft(raw, cap):
 
 SOURCES = {  # additive bonus sources per stat at their maximum (PROPOSED)
     "damage": [("tier Legendary", .20), ("size Titanic/Microscopic perk", .30), ("growth Elder", .10),
-               ("Eternal Bond (hidden L)", .09), ("support Shove x2 (cap +30%)", .30), ("habitat: none", 0.0)],
+               ("Eternal Bond (hidden L)", .09), ("support verbs: none add damage", 0.0)],
     "damage reduction": [("size Titanic body mass", .09), ("Ironhide (visual R, charges/area)", .12),
                          ("Iron Will (hidden R, <50% HP)", .14), ("support (none gives DR)", 0.0)],
     "cooldown reduction": [("size Microscopic", .45), ("Swift (hidden U)", .08), ("support: none", 0.0)],
@@ -382,84 +569,97 @@ def part4():
 
 
 def builds():
-    say("\n### 4b. Is any build best at everything? (duel sim, soft caps, Burrow Rush special)")
-    say("Every combat build is a **Legendary Elder with two Adult supports**, so only size, visual trait, hidden "
-        "trait and support verbs differ (comparing a maxed Legendary with a plain Common only shows that tier and "
-        "growth matter). The plain Common is listed as a reference. Size roles from SIZE_AND_ABILITY_SCALING_V4.")
-    LE = .20 + .10   # Legendary tier + Elder growth, shared chassis
-    B = {  # dmg, cdr, dr, eva, prec, aoe: summed raw bonuses before the soft cap
-        "Reference: plain Normal Common Adult": dict(dmg=0.0, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(), echo=None,
-                                                     gat=0, cap=1, inc=1),
-        "Titanic + Echo, Shove supports": dict(dmg=LE + .30 + .30, cdr=0, dr=.09, eva=0, prec=0, aoe=3, kin=(),
-                                               echo="primary", gat=0, cap=1, inc=2.5 * 1.25),
-        "Titanic, no hidden trait, Shove supports": dict(dmg=LE + .30 + .30, cdr=0, dr=.09, eva=0, prec=0, aoe=3,
-                                                         kin=(), echo=None, gat=0, cap=1, inc=2.5 * 1.25),
-        "Microscopic + Kindred, Glow+Sniff supports": dict(dmg=LE, cdr=.45, dr=0, eva=.36, prec=.75, aoe=1,
-                                                           kin=("Glow", "Sniff"), echo=None, gat=0, cap=1.2,
-                                                           inc=2.5 * 1.25),
-        "Microscopic, no hidden trait, Glow+Sniff supports": dict(dmg=LE, cdr=.45, dr=0, eva=.36, prec=.75, aoe=1,
-                                                                  kin=(), echo=None, gat=0, cap=1.2, inc=2.5 * 1.25),
-        "Microscopic + Echo, Glow+Sniff supports": dict(dmg=LE, cdr=.45, dr=0, eva=.36, prec=.75, aoe=1, kin=(),
-                                                        echo="primary", gat=0, cap=1.2, inc=2.5 * 1.25),
-        "Tiny + Swift, Glow supports": dict(dmg=LE, cdr=.27 + .08, dr=0, eva=.22, prec=.45, aoe=1, kin=(), echo=None,
-                                            gat=0, cap=1.2, inc=1.35 * 1.25),
+    say("\n### 4b. Combat builds: matched baseline, paired seeds, Pareto comparison (V4.2.1)")
+    say("Every build except the reference is a **Legendary Elder** (tier +20%, growth +10%) with **two Adult "
+        "supports**. Support verbs add no combat stats (Shove = +15% stagger, not modelled here; Glow/Sniff only "
+        "matter through Kindred). The **matched baseline** is that chassis at Normal size with no visual and no "
+        "hidden trait. The plain Common Adult is a separate reference. 400 fights per build per enemy, fight k "
+        "uses the same seed for every build. Companion HP 700 x tier x growth.")
+    LE = .20 + .10
+    B = {
+        "Reference: plain Normal Common Adult": dict(dmg=0, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(), echo=None, hp=700),
+        "Matched baseline: Legendary Elder, Normal, no traits": dict(dmg=LE, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(),
+                                                                     echo=None, hp=700 * 1.2 * 1.1),
+        "Titanic, no hidden trait": dict(dmg=LE + .30, cdr=0, dr=.09, eva=0, prec=0, aoe=3, kin=(), echo=None,
+                                         hp=700 * 1.2 * 1.1),
+        "Titanic + Echo": dict(dmg=LE + .30, cdr=0, dr=.09, eva=0, prec=0, aoe=3, kin=(), echo="primary",
+                               hp=700 * 1.2 * 1.1),
+        "Microscopic, no hidden trait": dict(dmg=LE, cdr=.45, dr=0, eva=.36, prec=.75, aoe=1, kin=(), echo=None,
+                                             hp=700 * 1.2 * 1.1),
+        "Microscopic + Kindred (Glow+Sniff supports)": dict(dmg=LE, cdr=.45, dr=0, eva=.36, prec=.75, aoe=1,
+                                                            kin=("Glow", "Sniff"), echo=None, hp=700 * 1.2 * 1.1),
+        "Tiny + Swift": dict(dmg=LE, cdr=.27 + .08, dr=0, eva=.22, prec=.45, aoe=1, kin=(), echo=None,
+                             hp=700 * 1.2 * 1.1),
         "Huge + Ironhide + Iron Will": dict(dmg=LE + .18, cdr=0, dr=.05 + .12 + .14, eva=0, prec=0, aoe=2, kin=(),
-                                            echo=None, gat=0, cap=1, inc=1.35 * 1.25),
-        "Normal + Verdant + Pathfinder, Dig supports": dict(dmg=LE, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(),
-                                                            echo=None, gat=.12 + .30, cap=1, inc=1.25),
-        "Colossal + Aurum + Thrifty, Aurora coat (display)": dict(dmg=LE + .25, cdr=0, dr=.08, eva=0, prec=0, aoe=3,
-                                                                  kin=(), echo=None, gat=0, cap=1,
-                                                                  inc=1.75 * 5 * 1.25 * (1 + soft(.35, .40))),
-        "Small + Tamer's Calm": dict(dmg=LE, cdr=.12, dr=0, eva=.10, prec=.20, aoe=1, kin=(), echo=None, gat=0,
-                                     cap=1.5 * 1.15, inc=1.1 * 1.25),
+                                            echo=None, hp=700 * 1.2 * 1.1),
+        "Normal + Eternal Bond (+9%)": dict(dmg=LE + .09, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(), echo=None,
+                                            hp=700 * 1.2 * 1.1 * 1.09),
     }
-    say("| Build | Brute: time / taken | Swarm | Skirmisher | Boss | Gathering | Capture (Rare, bait) | Income |")
-    say("|---|---|---|---|---|---|---|---|")
-    best = {}
     sp = SPECIALS["Burrow Rush (dash + daze 2 s)"]
-    for name, b in B.items():
+    out = {}
+    for enemy in ENEMY:
+        say(f"\n**{enemy}**")
+        say("| Build | Duration (s) ± 95% CI | Damage received ± CI | Win rate | Damage output (per s) ± CI | Pareto |")
+        say("|---|---|---|---|---|---|")
+        rs = {}
+        for name, b in B.items():
+            rs[name] = paired(enemy=enemy, special=sp, echo=b["echo"], kindred=b["kin"], cdr=soft(b["cdr"], .35),
+                              dmg=1 + soft(b["dmg"], .50), prec=min(.9, b["prec"]), aoe_basic=b["aoe"],
+                              dr=soft(b["dr"], .30), eva=soft(b["eva"], .25), comp_hp=b["hp"])
+        cand = {k: v for k, v in rs.items() if not k.startswith("Reference")}
+        def dominated(a):
+            A = cand[a]
+            return any(B_["dur"][0] <= A["dur"][0] and B_["taken"][0] <= A["taken"][0] and
+                       (B_["dur"][0] < A["dur"][0] or B_["taken"][0] < A["taken"][0]) for k, B_ in cand.items() if k != a)
+        front = [k for k in cand if not dominated(k)]
+        out[enemy] = (rs, front)
+        for name, r in rs.items():
+            tag = "front" if name in front else ("-" if name.startswith("Reference") else "dominated")
+            say(f"| {name} | {r['dur'][0]:.1f} ± {r['dur'][1]:.1f} | {r['taken'][0]:.0f} ± {r['taken'][1]:.0f} | "
+                f"{r['win']:.1%} | {r['dps'][0]:.0f} ± {r['dps'][1]:.0f} | {tag} |")
+        say("Pareto front (no other build is both faster and safer on average): " + "; ".join(front))
+    base = "Matched baseline: Legendary Elder, Normal, no traits"
+    say("\n**Paired differences vs the matched baseline** (mean of per-fight differences, 95% CI; negative = better):")
+    say("| Build | " + " | ".join(f"{e.split(' (')[0]}: duration / damage received" for e in ENEMY) + " |")
+    say("|---|" + "---|" * len(ENEMY))
+    for name in B:
+        if name in (base,) or name.startswith("Reference"):
+            continue
         cells = []
         for enemy in ENEMY:
-            tt, tk, _ = avg_fight(n=200, enemy=enemy, special=sp, echo=b["echo"], kindred=b["kin"],
-                                  cdr=soft(b["cdr"], .35), dmg=1 + soft(b["dmg"], .50), prec=min(.9, b["prec"]),
-                                  aoe_basic=b["aoe"])
-            tk *= (1 - soft(b["dr"], .30)) * (1 - soft(b["eva"], .25))
-            cells.append((tt, tk))
-            if not name.startswith("Reference"):
-                best.setdefault(enemy, []).append((tk, name))
-        gat = soft(b["gat"], .60)
-        capp = p_odds(.20, 1.0, 1.0, b["cap"] * 1.5)
-        for k, v in (("gathering", gat), ("capture", capp), ("income", b["inc"])):
-            if not name.startswith("Reference"):
-                best.setdefault(k, []).append((-v, name))
-        say(f"| {name} | " + " | ".join(f"{a:.0f} s / {c:.0f}" for a, c in cells) +
-            f" | +{gat:.0%} | {capp:.0%} | x{b['inc']:.2f} |")
-    winners = {k: min(v)[1] for k, v in best.items()}
-    say("\nBest build per job (least damage taken in fights): " + "; ".join(f"{k}: {v}" for k, v in winners.items()))
-    top = max(list(winners.values()).count(w) for w in winners.values())
-    fights = {winners[e] for e in ENEMY}
-    say(f"{len(set(winners.values()))} different builds win the {len(winners)} jobs; the most any build wins is {top}; "
-        f"{len(fights)} different builds win the {len(ENEMY)} fights.")
-    assert top <= len(winners) // 2, "one build wins more than half the jobs"
-    return winners
+            a, b = out[enemy][0][name]["raw"], out[enemy][0][base]["raw"]
+            dd = [x[0] - y[0] for x, y in zip(a, b)]
+            dt = [x[1] - y[1] for x, y in zip(a, b)]
+            def m_ci(xs):
+                m = sum(xs) / len(xs)
+                sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+                return m, 1.96 * sd / math.sqrt(len(xs))
+            (md, cd), (mt, ct) = m_ci(dd), m_ci(dt)
+            cells.append(f"{md:+.1f}±{cd:.1f} s / {mt:+.0f}±{ct:.0f}")
+        say(f"| {name} | " + " | ".join(cells) + " |")
+    say("Reading: a build on the Pareto front is a defensible choice for that enemy; dominated builds are not "
+        "useless (they may win other enemies or other jobs). No claim is made from counting winners.")
+    return out
 
 
 if __name__ == "__main__":
-    say("# Trait validation output (V4.2). Generated by tools/sim/v4_2/trait_validation.py. All values PROPOSED.")
+    say("# Trait validation output (V4.2.1). Generated by tools/sim/v4_2/trait_validation.py. All values PROPOSED.")
+    say("Python checks rules and numbers. It does not test Roblox networking, replication or multiplayer security.")
     p = part1()
-    part2()
+    glob, capt = part2()
+    tot = part2b(glob, capt)
     say("\n## 3. Unique trait mechanics (simulated mechanically, not converted to % scores)")
     herdcaller()
     echo_kindred()
     wildheart()
     part4()
-    w = builds()
-    # self-checks
+    builds()
     assert abs(sum(TABLE_C) - 1) < 1e-9 and abs(sum(p) - 1) < 1e-9 and abs(sum(BOSS_TABLE) - 1) < 1e-9
     assert all(soft(x, c) < c for x in (0.1, 1, 10) for c in (0.3, 0.5))
     assert p_odds(.20, 1.0, 1.0, 99) <= 0.95
-    say("\nself-checks passed: tables sum to 1; soft caps never exceed their caps; capture never exceeds 95%; "
-        "spawn and capture shares sum to 1; no build wins more than half the jobs")
+    say("\nself-checks passed: tables sum to 1; single-slot visual generation (12 species, frequencies, eligibility, "
+        "boundaries); Herdcaller token rules (5 traces + naive exploit reproduced); per-target mark tests; soft caps "
+        "below caps; capture below 95%")
     out = os.path.join(HERE, "trait_validation_output.txt")
     open(out, "w", encoding="utf8").write("\n".join(L) + "\n")
     print("\n".join(L))

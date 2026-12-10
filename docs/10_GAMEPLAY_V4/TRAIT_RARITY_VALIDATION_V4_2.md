@@ -1,5 +1,13 @@
 # Trait rarity validation V4.2 (PROPOSED; every probability and effect value awaits owner approval)
 
+> **V4.2.1 corrections:** [TRAIT_VALIDATION_V4_2_1](TRAIT_VALIDATION_V4_2_1.md) fixes this report's simulation details:
+> - the any-visual-trait figure is 4.69% per spawn (not 4.5%);
+> - Kindred marks are per target;
+> - Herdcaller is worded as an *attempt*;
+> - supports add no damage, so the damage stack is +69%, not +99%;
+> - the build comparison is redone with a matched baseline and paired seeds (the build table in §6 below is superseded);
+> - an economy check has been added.
+
 V4.2 validates the V4.1 trait system ([TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md)) without redesigning it. These stay as they were:
 - the two categories (visual traits rolled at spawn; hidden traits generated at the first owner inspection);
 - the six tiers;
@@ -16,9 +24,9 @@ The V4.1 sim [trait_rarity.py](../../tools/sim/v4_1/trait_rarity.py) was correct
 | Found | Fix proposed |
 |---|---|
 | The V4.1 sim's reading quoted table B while the doc recommended C | Reading and sampler now use C |
-| Visual trait chances ignored which species can carry each trait: "~7.6%" was really **4.5%** | Spawn-weighted model (§2) |
+| Visual trait chances ignored which species can carry each trait: "~7.6%" was really **4.69%** per spawn (4.83% per capture) | Spawn-weighted model (§2) |
 | Ironhide at 1% was 1 in 1,343 spawns, nearly as rare as Aurum (Legendary) | Ironhide 1% → **4%** of eligible spawns (1 in 336) |
-| Herdcaller (second capture in every herd): **+73% catches** | **One extra calm capture per hour of play:** +12% |
+| Herdcaller (second capture in every herd): **+73% catches** | **One additional calm capture attempt per active hour** (not a guaranteed capture): +12% |
 | Echo on an area special wiped a swarm of 3 in 2 s | Echo repeats on the **primary target only** |
 | Kindred first draft (60 power on every target) won 3 of 4 fight types | Supports strike the **primary target for 40 power each**, and never add control |
 | An 8 s control diminishing-returns window made faster cooldowns *worse* | **4 s** window, shorter than any cooldown; **one control per special** |
@@ -114,7 +122,7 @@ The V4.1 percentage check is **not** evidence for these traits. V4.2 simulates e
 | Rule | Casual | Regular | Dedicated | Economic impact |
 |---|---|---|---|---|
 | V4.1: second calm capture in every herd | +74% catches | +73% | +73% | Inflates supply; the best trait in the game for migration players |
-| **Proposed: one extra calm capture per hour of active play** | **+12%** | **+12%** | **+12%** | Bounded and equal for every play style; costs one relic per attempt |
+| **Proposed: one additional calm capture attempt per active hour** | **+12%** | **+12%** | **+12%** | Bounded and equal for every play style; costs one relic per attempt |
 
 **Model:**
 - A herd passes every 6 minutes; players join 60% of herds while online.
@@ -170,7 +178,7 @@ The V4.1 percentage check is **not** evidence for these traits. V4.2 simulates e
 
 | Stat | Every source at maximum (raw) | Old: multiply + hard cap | **New: add + soft cap** | Cap |
 |---|---|---|---|---|
-| Damage | +99%: Legendary +20, Titanic +30, Elder +10, Eternal Bond +9, Shove supports +30 | +50% | **+43%** | +50% |
+| Damage | +69%: Legendary +20, Titanic +30, Elder +10, Eternal Bond +9 (V4.2 also counted Shove supports as +30 damage, but no support verb adds damage; corrected in V4.2.1) | +50% | **+37%** | +50% |
 | Damage reduction | +35%: Titanic mass +9, Ironhide +12, Iron Will +14 | +30% | **+21%** | +30% |
 | Cooldown reduction | +53%: Microscopic +45, Swift +8 | +35% | **+27%** | +35% |
 | Evasion | +36%: Microscopic | +25% | **+19%** | +25% |
@@ -191,7 +199,7 @@ The V4.1 percentage check is **not** evidence for these traits. V4.2 simulates e
 - A maxed Titanic Aurora Elder on a level-20 habitat earns ×46.9 from the V3 multipliers. Traits add at most +27% on top (×59.5).
 - **The income outliers are coat and size (V3.2.2), not traits.**
 
-**Is any build best at everything?** Every combat build below is a Legendary Elder with two Adult supports; only size, visual trait, hidden trait and support verbs differ. Damage taken (lower is better), 200 fights each:
+**Is any build best at everything?** *(Superseded by [V4.2.1 §4](TRAIT_VALIDATION_V4_2_1.md#4-combat-builds-matched-baseline-paired-seeds-pareto-comparison): that version uses a matched baseline, paired seeds, no support damage and a Pareto comparison. The table and the "4 builds win 7 jobs" claim below are kept as history only.)* Every combat build below is a Legendary Elder with two Adult supports; only size, visual trait, hidden trait and support verbs differ. Damage taken (lower is better), 200 fights each:
 
 | Build | Brute | Swarm | Skirmisher | Boss | Gathering | Capture | Income |
 |---|---|---|---|---|---|---|---|
@@ -249,7 +257,7 @@ Only the rows that changed in V4.2 are listed; every other trait is as in [TRAIT
 | Gentle Hands | Hidden / Rare | Bait ×2 duration; full-health condition ×1.12 | Bait ×2 duration; **a failed capture keeps the relic 25% of the time** |
 | Echo | Hidden / Legendary | Special repeats at 40% after 1 s | Same, **primary target only** |
 | Kindred | Hidden / Mythical | Each support adds its verb effect | **Each support strikes the primary target for 40 power; Glow/Sniff mark +10% for 4 s; never adds control** |
-| Herdcaller | Hidden / Mythical | 2 calm captures per herd | **One extra calm capture per hour of active play** |
+| Herdcaller | Hidden / Mythical | 2 calm captures per herd | **One additional calm capture attempt per active hour** |
 | Wildheart | Hidden / Mythical | Once per biome visit | **Once per 30 min of play**; size and visual-trait notables only |
 | Ironhide | Visual / Rare | 1% of Quad-L spawns | **4%** of Quad-L spawns |
 | All visual traits | — | "Visual traits act in the wild" | **The body/owner rule (§7)** |
