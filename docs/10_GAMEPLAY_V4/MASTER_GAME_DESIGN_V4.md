@@ -15,7 +15,7 @@ Players explore three habitats around a shared hub and meet wild creatures that 
 | Creatures as collectibles | D-001: never fighters | Collectibles first; companions fight alongside the player (**D-026 APPROVED**) | [CORE_GAMEPLAY_LOOP_V4](CORE_GAMEPLAY_LOOP_V4.md) |
 | Combat, crafting | D-005: none | Mobile-first action combat, relic crafting; still no survival needs, base-building or workers (**D-027 APPROVED**) | [MOBILE_COMBAT_SYSTEM_V4](MOBILE_COMBAT_SYSTEM_V4.md) |
 | Permanent log-normal size (D-002, D-008) | Income and rarity only | Kept unchanged; adds combat and environment roles through explicit, capped formulas (PROPOSED) | [SIZE_AND_ABILITY_SCALING_V4](SIZE_AND_ABILITY_SCALING_V4.md) |
-| Traits | 4 traits, Night Glow visible | **Visible** traits (e.g. Night Glow) plus **hidden** gameplay traits kept on the server until the owner inspects (PROPOSED) | [HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SECURITY_V4.md) |
+| Traits | 4 traits, Night Glow visible | V4.1: **visual** traits (rolled at spawn, visible) and **hidden** traits (generated at the first owner inspection), each in six tiers, Common to Mythical (PROPOSED) | [TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md), [HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SECURITY_V4.md) |
 | Acquisition | Migration claim (D-003 APPROVED) | Wild capture becomes the main source. **D-003 is still in force**: migration herds become a shared peaceful-capture event (owner decision V4-05) | [WILDBIND_CAPTURE_SYSTEM_V4](WILDBIND_CAPTURE_SYSTEM_V4.md) |
 | Rarity, mint record (V3.2.2) | Exact mint odds, frozen record | Kept; adds temperament, capture context and the relic used (PROPOSED) | [TRADING_AND_COLLECTIBLE_VALUE_V4](TRADING_AND_COLLECTIBLE_VALUE_V4.md) |
 | Sanctuary, income, growth, archive, Research | V3.2.2 proposals | Kept; growth stage also scales combat; trophies (PROPOSED) | [SANCTUARY_ECONOMY_INTEGRATION_V4](SANCTUARY_ECONOMY_INTEGRATION_V4.md) |
@@ -53,7 +53,9 @@ Older docs remain the record. Where they conflict with this table, the V4 doc is
 | 16 | [ROBLOX_TECHNICAL_ARCHITECTURE_V4](ROBLOX_TECHNICAL_ARCHITECTURE_V4.md) | Services, remotes, data, replication |
 | 17 | [PRODUCTION_ROADMAP_V4](PRODUCTION_ROADMAP_V4.md) | Budgets A/B/C and stages |
 | 18 | [OWNER_DECISIONS_V4](OWNER_DECISIONS_V4.md) | What the owner must decide |
+| V4.1 | [TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md) | Trait categories, six tiers, catalogue, probabilities, inspection reveal |
 
 **Simulations:**
 - [v4_balance.py](../../tools/sim/v4/v4_balance.py), output in [v4_balance_output.txt](../../tools/sim/v4/v4_balance_output.txt). It ran in V4, and every self-check passed.
+- [trait_rarity.py](../../tools/sim/v4_1/trait_rarity.py), output in [trait_rarity_output.txt](../../tools/sim/v4_1/trait_rarity_output.txt). It ran in V4.1, and every self-check passed.
 - [draw_map_v4.py](../../tools/map/draw_map_v4.py) draws [MAP_TOPDOWN_V4.png](../../diagrams/MAP_TOPDOWN_V4.png).

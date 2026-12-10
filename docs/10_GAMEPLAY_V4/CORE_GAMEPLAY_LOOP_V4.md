@@ -22,7 +22,7 @@ EXPLORE → SPOT a wild creature (species, size and coat visible; temperament sh
 |---|---|---|
 | 0-1 | Spawn in the Crossroads; the Ranger gives 3 Field Relics and points to the Meadow | Hub, goal |
 | 1-3 | Peaceful glade: a Curious Clovertail walks up. Tap it, then tap **Capture**: the relic plants and unfolds, and the creature is bound (guaranteed first capture) | Target → Capture |
-| 3-4 | The sealed relic opens on the spot: **Inspect** reveals size ("Among the largest 4% of Clovertails") and the hidden trait slot ("No hidden trait", or the trait) | Inspection excitement |
+| 3-4 | The sealed relic opens on the spot: **Inspect** reveals size ("Among the largest 4% of Clovertails") and generates the hidden trait on the spot: a tiered reveal, Common to Mythical ([traits V4.1](TRAIT_RARITY_SYSTEM_V4_1.md#8-inspection-screen)) | Inspection excitement |
 | 4-6 | Set it as your **lead companion**; it follows you. Its size gives a small perk | Companion |
 | 6-9 | Middle band: a Skittish Dandelynx flees. Bait or sneak (crouch button) gets close; capture at full health with bait | Temperament, peaceful capture |
 | 9-12 | Outer band: an Aggressive Bumbleboar charges. The red telegraph tells you to **Dodge**; the companion auto-attacks; the special staggers it; at low health the Capture button pulses | Combat + weakened capture |

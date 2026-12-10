@@ -53,7 +53,7 @@ Each species has at least one peaceful route, so pacifist play can collect the w
 - Population cap: **40 active wild creatures per server**, at most 15 per biome.
 
 ## 6. Server authority
-- The server rolls species, size, coat, visible trait, hidden trait and temperament at spawn ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SECURITY_V4.md)).
+- The server rolls species, size, coat, visual trait and temperament at spawn. The hidden trait doesn't exist until the owner's first inspection ([TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md#6-generation-flow)).
 - It runs the AI state machine (Idle → Alert → Approach / Flee / Warn / Attack → Return), owns the creature's physics (network ownership stays with the server), and decides every hit.
 - Clients only animate what the server replicates.
 

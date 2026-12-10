@@ -15,7 +15,9 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles** (never fighters, workers or playable characters). Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Original IP only. No Palworld-style survival/combat/crafting.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V4.0 (2026-12-10, newest): read this first.** The owner approved a new direction: creature collection + action adventure + combat + capture + sanctuary economy + trading. It's logged as D-026 and D-027.
+> **V4.1 (2026-12-10, newest):** a tiered trait system in [TRAIT_RARITY_SYSTEM_V4_1](../10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md). Hidden traits are generated at the first owner inspection, from a table stamped at capture; all values PROPOSED.
+>
+> **V4.0 (2026-12-10): read this first.** The owner approved a new direction: creature collection + action adventure + combat + capture + sanctuary economy + trading. It's logged as D-026 and D-027.
 > - Start at [MASTER_GAME_DESIGN_V4](../10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md); the owner's open decisions are [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md).
 > - Every V4 system and number is PROPOSED.
 > - Key risks: the capture-throw patent area (IP-04), mobile combat feel, and the cost increase (launch ~1,520 person-days).

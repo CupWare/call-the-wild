@@ -4,38 +4,30 @@
 1. Some traits may be visible. The rare gameplay traits must be undetectable from outside, so exploiters can't find them on wild creatures.
 2. Two creatures of the same species, size and coat look identical if they differ only in hidden traits.
 
-## 1. Trait set (reconciled with the V3 traits)
-A creature rolls **two independent slots**: a visible trait (or none), and a hidden trait (or none). Independence means a visible trait reveals nothing about the hidden slot.
+## 1. Trait set
+**Superseded in V4.1** by [TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md):
+- two categories (visual, hidden), six tiers;
+- 20 hidden and 6 visual traits.
 
-| Trait | Slot | Chance | Effect (owned creatures only) | Was |
-|---|---|---|---|---|
-| **Night Glow** | Visible | 1 in 40 (2.5%) | Glows at night; +60% income at night | V3 trait, unchanged |
-| **Thrifty** | Hidden | 1 in 30 (3.33%) | +30% own sanctuary income | V3, unchanged |
-| **Herdmate** | Hidden | 1 in 50 (2%) | +4% income to same-zone creatures (cap +20%) | V3 (was 1 in 40) |
-| **Keen** | Hidden | 1 in 60 (1.67%) | Spots Ambush creatures and hidden nodes at 2× range; +15% precision | Merges V3 "Keen Caller" (its Call-hold bonus stays for migration) |
-| **Swift** | Hidden | 1 in 60 | −15% special-ability cooldown | New |
-| **Resilient** | Hidden | 1 in 60 | −15% damage taken | New |
-| **Fortunate** | Hidden | 1 in 80 (1.25%) | +20% gathering materials and relic drops for the owner | New |
+The V4 list (Night Glow visible; Thrifty, Herdmate, Keen, Swift, Resilient, Fortunate hidden at 11.58%) is kept only as history. V3 mint records keep their own names and `gen_version`.
 
-- Hidden slot total: **11.58%**. Visible slot: 2.5%. Both together: 0.29%.
-- The V3.2.2 rarity module must move to two slots (new `gen_version`). Existing mint records keep their own version, and their numbers never change.
-- Future visible traits are allowed (owner's choice) as long as each one is a **separate, independent slot**.
+## 2. Generation and reveal (V4.1)
+1. **Spawn.** The server rolls species, z, coat, **visual trait** and temperament. Only visible fields replicate. **No hidden trait exists yet.**
+2. **Capture.** In one atomic step the server writes ownership and the mint record, including `hiddenTable` (standard, event or Guardian). The card shows "Hidden trait: sealed", with no tier.
+3. **First valid inspection.** The server checks:
+   - ownership;
+   - the creature isn't in a trade or mid-inspection;
+   - rate (1 per second);
+   - no reveal record exists yet.
 
-## 2. Generation and reveal
-1. **Spawn.** The server rolls species, z, coat, visible trait, hidden trait and temperament once. The hidden trait goes into a server-only table keyed by creature id, in a ModuleScript under ServerScriptService that is never replicated.
-2. **Wild.** The replicated model carries only what players can see anyway: species, scale (from z), coat, visible trait, and the current animation state.
-3. **Capture.** In one atomic server step, the server creates the ownership record and the mint record, with the hidden trait stored plus `revealed = false`. The client gets a sealed card: species, size, coat, visible trait, and "Hidden trait: ?".
-4. **Inspect.** The client sends `Inspect(creatureId)`. The server checks ownership, rate (1 per second), and that the creature exists and isn't in a trade. It sets `revealed = true` (once), then returns the **stored** trait. Nothing is ever rolled here: repeated inspections return the same value.
-5. **Afterwards.** Once revealed, the trait shows on the owner's card and in trade offers.
+   It then rolls tier and trait from the stamped table, and writes the reveal record. It **commits the save before replying** (save-then-show).
+4. **Later inspections** return the stored record and never roll.
+5. **A sealed trade** moves the creature with no reveal record; the new owner's first inspection generates it.
 
 ## 3. Dormant-in-the-wild rule
-**Hidden traits have no effect until the creature is owned.**
-- A wild Resilient creature takes normal damage.
-- A wild Swift creature uses normal timings.
-- Capture probability never includes the hidden trait.
-- Wild AI doesn't read it.
-
-Otherwise damage numbers, attack rhythm or capture failure rates would leak it. The server tests assert that wild combat and capture functions are never passed the hidden trait.
+Under V4.1 this holds by construction: **a wild creature has no hidden trait to leak.**
+- Wild stats, AI and capture odds can't depend on something that doesn't exist.
+- Visual traits do act in the wild. They're visible, so nothing leaks.
 
 ## 4. What must never carry an undisclosed hidden trait
 | Channel | Rule |
@@ -52,14 +44,17 @@ Otherwise damage numbers, attack rhythm or capture failure rates would leak it. 
 ## 5. Threat model: inspecting before capture
 | Attacker goal | Attack | Defence |
 |---|---|---|
-| Read a wild creature's hidden trait | Dump replicated instances, attributes or memory | Data never replicated (§2, §4) |
+| Read a wild creature's hidden trait | Dump replicated instances, attributes or memory | Nothing to read: the trait isn't generated until the owner inspects (§2) |
 | Same | Sniff remote traffic | Allowlisted serializer; the trait isn't in any message about wild creatures |
 | Same | Call `Inspect` on a wild creature's id | The server checks ownership; a creature with no owner is rejected and rate-limited |
 | Infer the trait from behaviour | Measure damage, cooldowns, capture rate | Dormant rule (§3); wild stats identical |
-| Infer it from the visible trait | Correlation | Independent rolls; a statistical test in CI (χ² over 1M generated creatures) |
+| Infer it from the visual trait | Correlation | Rolled at different times from independent tables; a statistical test in CI (χ² over 1M generated creatures) |
 | Reroll by re-inspecting | Spam `Inspect` | Value is stored, never rolled; the first reveal is logged |
 | Sell a "sealed" creature already inspected | Lie in trade | `revealed` is server state, shown truthfully |
 | Capture then cancel, to scan many creatures | Capture/release loop | Each capture consumes a relic; release is logged; the trait is still unknown until inspected |
+| Reroll by losing the save | Inspect, dislike the result, crash or hop servers before autosave | Save-then-show: the result is committed before the client sees it; a failed save means no reveal |
+| Pick a good moment to inspect | Wait for an event, a time of day or a server | The table is stamped at capture; the server Random is not seeded from time or client data |
+| Inspect during a trade | Race `Inspect` against `TradeConfirm` | A creature in a trade can't be inspected, and one mid-inspection can't be traded (per-creature lock) |
 | Read data through a compromised alt in the same party | Party share | Party gets capture priority only, never trait data |
 
 **Exploit testing:** before launch, a pen-test pass with a client-side script dumper on a staging place ([ROBLOX_TECHNICAL_ARCHITECTURE_V4 §5](ROBLOX_TECHNICAL_ARCHITECTURE_V4.md#5-security)).

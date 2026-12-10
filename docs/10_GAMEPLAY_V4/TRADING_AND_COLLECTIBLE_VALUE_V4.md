@@ -8,8 +8,8 @@ The V3 collectible economy is kept: exact size rarity, coats, traits, the frozen
 | Species and tier | Yes | No | A Grovehorn is wanted, but it's not automatically worth more than every Common |
 | Exact size (z) and size class | Yes | No | "Among the largest 0.05%": records boards; combat role (area or precision) |
 | Coat | Yes | No | Aurora (1 in 4,000) |
-| Visible trait (e.g. Night Glow) | Yes | No | Night display |
-| Hidden trait | Owner only, after inspection; buyers see it once revealed | No (revealing it is separate state) | Swift Tiny for precision builds |
+| Visual trait and tier (V4.1) | Yes | No | Aurum (Legendary) on a Titanic |
+| Hidden trait and tier (V4.1) | Doesn't exist until the first owner inspection; then shown to buyers | Generated once, then never | Echo on a Titanic for swarms |
 | Temperament | Yes (on the card) | No | Story value; some collectors want "Docile Titanic" |
 | Combat usefulness | Derived from the above | Growth stage only | Titanic + Resilient tank |
 | Provenance | Yes | No | "First owner Maya, bound at 9% health with a Field Relic, Lily Falls Guardian" |
@@ -18,7 +18,7 @@ The V3 collectible economy is kept: exact size rarity, coats, traits, the frozen
 
 **Sealed creatures:**
 - An uninspected creature can be traded **sealed**. The server guarantees `revealed = false` and shows it truthfully. The buyer gets the reveal moment.
-- Sealed odds are honest: the trade screen shows "Hidden trait chance 11.6%" from the generation version.
+- Sealed odds are honest: the trade screen shows the stamped table (standard, event or Guardian) and its tier odds ([V4.1 §5](TRAIT_RARITY_SYSTEM_V4_1.md#5-species-pools-events-and-bosses)).
 - This creates a fair mystery market without paid randomness.
 
 ## 2. The trade screen

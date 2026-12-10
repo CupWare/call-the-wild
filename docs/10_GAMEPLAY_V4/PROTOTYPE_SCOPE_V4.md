@@ -9,7 +9,7 @@ It **replaces** the V3.2.1 Stage 0.5 collection greybox, which no longer tests t
 |---|---|
 | Environment | One small Meadow (≈ 250 × 250 studs): peaceful glade, skittish patch, aggressive nest, boss clearing, 1 camp, 1 sanctuary plot per player |
 | Species (3 original placeholders on 2 rigs) | **Clovertail** (Docile/Curious), **Dandelynx** (Skittish), **Bumbleboar** (Territorial/Aggressive; the enemy, with 3 attack patterns: charge, tusk sweep (area), stomp (ring)) |
-| Generation | Server roll: species, z (size), coat, visible trait (Night Glow), hidden trait (Thrifty/Swift/Resilient/Keen), temperament |
+| Generation | Server roll at spawn: species, z (size), coat, visual trait (Verdant, Luminous), temperament. Hidden trait generated at first inspection: one trait per tier, test odds ([V4.1 §9](TRAIT_RARITY_SYSTEM_V4_1.md#9-prototype-subset)) |
 | Inspection | Server-verified reveal, stored value, sealed card before it |
 | Relics | Field and Copper (planted deployment); fibre and ore nodes; one craft bench |
 | Capture | Odds formula, health factor, bait, cap; atomic bind; priority tag |
@@ -25,7 +25,7 @@ It **replaces** the V3.2.1 Stage 0.5 collection greybox, which no longer tests t
 2. Find a Curious Clovertail.
 3. Capture it with a Field Relic.
 4. Return to the sanctuary.
-5. Inspect it: the hidden trait is revealed.
+5. Inspect it: the hidden trait is generated and revealed, with its tier.
 6. Notice its size on the card.
 7. Make it the lead companion.
 8. Meet an Aggressive Bumbleboar.

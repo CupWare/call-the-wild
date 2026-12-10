@@ -5,7 +5,7 @@ Extends [TECHNICAL_ARCHITECTURE](../03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) and 
 ## 1. Authority split
 | Server owns | Client handles |
 |---|---|
-| Creature generation (species, z, coat, visible and hidden trait, temperament), wild AI and physics, health, damage, status effects, capture odds and results, relics and materials inventory, crafting, ownership, mint records, inspection, currency, sanctuary income, trades, boss state and reward eligibility | Input, camera, UI, animation playback, VFX/SFX, **cosmetic prediction only** (e.g. starting the deploy animation before the server replies). The client never decides a capture, a hit or a reward |
+| Creature generation (species, z, coat, visual trait, temperament at spawn; hidden trait at first inspection), wild AI and physics, health, damage, status effects, capture odds and results, relics and materials inventory, crafting, ownership, mint records, inspection, currency, sanctuary income, trades, boss state and reward eligibility | Input, camera, UI, animation playback, VFX/SFX, **cosmetic prediction only** (e.g. starting the deploy animation before the server replies). The client never decides a capture, a hit or a reward |
 
 ## 2. Services (one ModuleScript each, started by one bootstrap; no "god script")
 | Service | Responsibility | Depends on |
@@ -17,7 +17,7 @@ Extends [TECHNICAL_ARCHITECTURE](../03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) and 
 | CombatService | Hits, damage, caps, status effects, aggro, telegraph scheduling, defeat/respawn | CreatureService, ExpeditionService |
 | WildbindService | Relic definitions, crafting, consumption, stack caps | InventoryService |
 | CaptureService | Validation, priority tags, the per-creature bind lock, odds roll, atomic ownership write | Combat, Wildbind, Inventory, Data |
-| InspectionService | Ownership check, reveal once, return the stored trait | Data |
+| InspectionService | Ownership check; generates the hidden trait once from the stamped table; saves before replying; returns the stored record afterwards | Data |
 | InventoryService | Creatures (active/archive), relics, materials; server counts only | Data |
 | SanctuaryService | Display spots, income, growth, trophies, offline allowance | Inventory, Economy |
 | EconomyService | Coins ledger, prices, sinks | Data |
@@ -35,7 +35,7 @@ Shared pure modules (`src/shared/`): `Size`, `Rarity`, `CaptureMath`, `CombatMat
 | `UseSpecial` (event) | — | Lead alive, cooldown elapsed (server clock) | 4/s | Replicated effect |
 | `Dodge` (event) | direction (unit vector) | Cooldown, alive; the server applies i-frames | 2/s | — |
 | `AttemptCapture` (function) | creatureId, relicGrade, requestId | See [capture doc §5](WILDBIND_CAPTURE_SYSTEM_V4.md#5-server-validation-and-atomicity) | 1 per 2 s per target; 5 per 10 s | `Bound`, `Failed{nearMiss}`, `Rejected{reason}` |
-| `Inspect` (function) | creatureId | Owner, not in a trade | 1/s | `{hiddenTrait}` |
+| `Inspect` (function) | creatureId | Owner, not in a trade or mid-inspection; first call generates (save-then-show) | 1/s | `{hiddenTrait, tier, table}` |
 | `Craft` (function) | recipeId, count | Materials (server), bench nearby | 2/s | New stack counts |
 | `Gather` (event) | nodeId | Distance, node ready | 2/s | — |
 | `SetTeam` (function) | lead, support1, support2 | Owned, distinct, out of combat 5 s | 1/s | Team state |
@@ -48,7 +48,8 @@ Shared pure modules (`src/shared/`): `Size`, `Rarity`, `CaptureMath`, `CombatMat
 - **Profile:** coins, materials, relic stacks, active creatures (≤ capacity + storage), team, sanctuary layout, settings, Journal.
 - **Archive:** separate keys in pages (archive cap 5,000; VERIFY the per-key limit).
 - **Creature:** `{id, mint{…immutable, checksum}, revealed, growth, location, locked, provenance[]}`.
-- **Mint record:** `gen_version, species, z, coat, visibleTrait, hiddenTrait, temperament, source, spawn_table, herd/boss id, capture{relic, health, attempt}, first_owner, claim_time, server_id, mint_odds, attribute_index, checksum`.
+- **Reveal record** (V4.1, write-once, beside the mint): `hiddenTrait, tier, gen_version, table, inspected_by, time, server_id, checksum`.
+- **Mint record:** `gen_version, species, z, coat, visualTrait, hiddenTable, temperament, source, spawn_table, herd/boss id, capture{relic, health, attempt}, first_owner, claim_time, server_id, mint_odds, attribute_index, checksum`.
 - **Writes:** capture and trade use one update each (atomic). Session locking prevents dupes on server hop.
 
 ## 5. Security

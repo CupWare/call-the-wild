@@ -14,7 +14,7 @@ These resolve consolidated-sheet items **A-01** (amend D-001) and **A-02** (conf
 | **V4-01** | Budget for the combat-and-capture micro prototype | **Approve ฿291,500** (~฿364k with contingency), 69 person-days, ~6-7 weeks | Tests the whole new loop on real phones before the ~฿1.2M vertical slice ([roadmap A](PRODUCTION_ROADMAP_V4.md#a-combat-and-capture-micro-prototype)) | Everything |
 | **V4-02** | Capture deployment method | **Planted** relic for the prototype; commission an IP freedom-to-operate review before any thrown version | A thrown capture item is the mechanic in Nintendo's JP 7545191 (IP-04) ([capture §7](WILDBIND_CAPTURE_SYSTEM_V4.md#7-ip-and-originality)) | Capture build |
 | **V4-03** | Size perk formula | **C: class steps** (Normal 1.00; Small/Large 1.08; Tiny/Huge 1.18; Pocket/Colossal 1.25; Microscopic/Titanic 1.30). Includes A-04 (size model) | Formula A gives a muddy +4% to most creatures, and its headline values are 1-in-10M rolls ([size §1](SIZE_AND_ABILITY_SCALING_V4.md#1-the-perk-value-m-one-number-per-creature-from-its-stored-z)) | Combat tuning |
-| **V4-04** | Trait slots | **Visible slot** (Night Glow) + **hidden slot** (Thrifty, Herdmate, Keen, Swift, Resilient, Fortunate; 11.6%), rolled independently; hidden traits dormant in the wild | Your rule: some visible, rare ones hidden and unexploitable ([traits](HIDDEN_TRAIT_SECURITY_V4.md)) | Generation |
+| **V4-04** | Trait system (updated in V4.1) | **Visual** traits rolled at spawn (~7.6%); **hidden** traits generated at the first owner inspection, one per creature; six tiers with **table C** (Mythical 0.05%); table stamped at capture; save-then-show | Your V4.1 brief; table C keeps Mythical rare for active players ([V4.1](TRAIT_RARITY_SYSTEM_V4_1.md#4-probabilities-three-tier-tables-compared-hidden-traits-from-the-sim)) | Generation |
 | **V4-05** | Migration's role (D-003 is still APPROVED) | **Keep:** herds carry Docile/Curious creatures, and each player may calm-capture one per herd at +50% odds | Keeps the signature social hook alongside wild capture ([bosses §4](BOSS_AND_WORLD_EVENTS_V4.md#4-migration-events-d-003-approved-kept)) | Vertical slice |
 
 ## Answer before the vertical slice
@@ -28,6 +28,8 @@ These resolve consolidated-sheet items **A-01** (amend D-001) and **A-02** (conf
 | V4-11 | Capture priority tag | 30 s for the first damager or the calm approacher, shared with their party |
 | V4-12 | Sealed trading | Allow trading uninspected creatures, with a server-guaranteed "Sealed" label |
 | V4-13 | Temperament catalogue | The table in [CREATURE_TEMPERAMENT_V4 §2](CREATURE_TEMPERAMENT_V4.md#2-distribution-per-species-mvp-catalogue-assumption) |
+| V4-14 | Trait catalogue and effects | The 20 hidden and 6 visual traits in [V4.1 §2-3](TRAIT_RARITY_SYSTEM_V4_1.md#2-hidden-trait-catalogue-proposed) |
+| V4-15 | Event and Guardian tier tables | Event: Epic+ ×2; Guardian: Rare floor, Mythical 2%; no boss-exclusive traits |
 
 ## Still open from the consolidated sheet
 A-06…A-30 in [CONSOLIDATED_OWNER_APPROVALS](../08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) (rarity display, offline rate, storage, monetisation, legal) keep their status. V4 doesn't change them, except where the V4 docs name a replacement.

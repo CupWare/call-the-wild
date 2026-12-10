@@ -32,7 +32,7 @@ cap         = 95% wild, 60% Elite, 35% Guardian (shield phases: no capture at al
 **Why not the multiplicative start:** `base × device × health × condition` hits 100% for a Rare at 25% health with only a Verdant Relic, so every grade above that is pointless. The odds form keeps each grade meaningful and can never exceed 100%.
 
 **Factors deliberately *not* in the formula:**
-- **Hidden trait:** it would leak the trait ([HIDDEN_TRAIT_SECURITY_V4 §3](HIDDEN_TRAIT_SECURITY_V4.md#3-dormant-in-the-wild-rule)).
+- **Hidden trait:** it doesn't exist yet; it's generated at the first inspection ([HIDDEN_TRAIT_SECURITY_V4 §3](HIDDEN_TRAIT_SECURITY_V4.md#3-dormant-in-the-wild-rule)).
 - **Player level:** there are no levels.
 - **Size:** a rare size shouldn't be harder to keep. Players will chase it anyway.
 
@@ -92,7 +92,7 @@ The server checks, in order:
 - **Duplicates:** a request id per attempt, idempotent for 10 s, so a network retry can't double-roll.
 
 ## 6. Mint record additions (immutable, extends V3.2.2)
-- `source = wild_capture`, plus temperament, visible trait and hidden trait (stored, with the `revealed` flag kept *beside* the record).
+- `source = wild_capture`, plus temperament, visual trait and `hiddenTable` (the tier table stamped at capture). The hidden trait itself goes into a separate write-once reveal record at the first inspection (V4.1).
 - Capture context: relic grade, health share at capture, attempt number, biome band, server id, time.
 - `mint_odds` stays the spawn odds of the individual (species, size, coat and traits from the actual spawn table). Capture chance is kept as provenance ("bound with a Field Relic at 9% health on the 3rd try"), never as rarity.
 

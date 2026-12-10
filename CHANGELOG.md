@@ -2,6 +2,15 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V4.1 trait rarity system (all values PROPOSED)
+- New `docs/10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md`:
+  - visual traits (spawn, visible) vs hidden traits (generated at the first owner inspection, write-once reveal record, save-then-show);
+  - six tiers; 20 hidden and 6 visual traits;
+  - tier tables A/B/C (C recommended), event and Guardian tables stamped at capture;
+  - collectible dimensions; inspection reveal.
+- New sim `tools/sim/v4_1/trait_rarity.py`: supply, ownership chance, species pools and power balance across six jobs. It ran and passed; the first catalogue draft failed the balance check and was retuned.
+- Updated V4 docs (hidden-trait security, capture, architecture, trading, prototype, loop, temperament, master, owner decisions V4-04, V4-14, V4-15) and the handoff docs.
+
 ## 2026-12-10 · Claude · V4.0 master design evolution (direction APPROVED by owner; all systems PROPOSED)
 - Decision log:
   - **D-026** amends D-001: companions fight alongside the player.

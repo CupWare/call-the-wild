@@ -1,11 +1,18 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (V4.0 master design evolution)_
+_Last updated: 2026-12-10 by Claude (V4.1 trait rarity system)_
 
 ## Phase
 **Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)) and the **V3.1 final audit** ([OWNER_FINAL_DECISIONS](docs/08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md), which supersedes V3 where IDs overlap). V3.1 recommends Scope B (team of 3 companions, species signatures, size-gate tiers, no combat) with the Balanced budget; v3 recommended companions with size-gated field skills and no combat at launch. **None of this is approved:** D-001 (creatures are collectibles, not fighters or workers) and D-005 (no combat or survival) remain in force, and the owner has not approved companions, field skills or combat. Next build step after sign-off: the first playable prototype (greybox).
 
-**V4.0 (newest): combat, capture and mobile-first prototype.** The owner approved the direction; it's logged as D-026 and D-027 in the decision log. 18 PROPOSED docs live in [docs/10_GAMEPLAY_V4/](docs/10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md):
+**V4.1 (newest): trait rarity system.** [TRAIT_RARITY_SYSTEM_V4_1](docs/10_GAMEPLAY_V4/TRAIT_RARITY_SYSTEM_V4_1.md), PROPOSED:
+- visual traits rolled at spawn; hidden traits generated at the first owner inspection, then permanent;
+- six tiers, Common to Mythical; 20 hidden and 6 visual traits;
+- tier table stamped at capture; save-then-show.
+
+Sim `tools/sim/v4_1/trait_rarity.py` ran and passed. Recommended tier table: C (Mythical 0.05%).
+
+**V4.0: combat, capture and mobile-first prototype.** The owner approved the direction; it's logged as D-026 and D-027 in the decision log. 18 PROPOSED docs live in [docs/10_GAMEPLAY_V4/](docs/10_GAMEPLAY_V4/MASTER_GAME_DESIGN_V4.md):
 - temperaments;
 - visible and hidden traits with a threat model;
 - size roles with capped formulas;

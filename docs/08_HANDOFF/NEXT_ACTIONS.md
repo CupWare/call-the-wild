@@ -1,11 +1,11 @@
 # Next actions
 
-_Updated 2026-12-10 (V4.0)._
+_Updated 2026-12-10 (V4.1)._
 
 > **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4 system and number is PROPOSED. No game code exists yet.
 
 ## For the owner: the only decisions needed now
-**Answer V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)** (~20 minutes): prototype budget, capture deployment method (IP), size perk formula, visible and hidden trait slots, and migration's role.
+**Answer V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md)** (~20 minutes): prototype budget, capture deployment method (IP), size perk formula, the trait system (V4.1: visual and hidden traits, six tiers, table C), and migration's role.
 
 The V4 approvals resolve or supersede A-01, A-02, A-03 and A-05 below. A-04 is folded into V4-03.
 
