@@ -22,7 +22,7 @@ An original Roblox creature-collection game. Players collect creatures as **coll
 
 **03 Technical**: [Architecture](docs/03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) · [Project structure](docs/03_TECHNICAL/PROJECT_STRUCTURE.md) · [Data model](docs/03_TECHNICAL/DATA_MODEL.md) · [Server/client](docs/03_TECHNICAL/SERVER_CLIENT_ARCHITECTURE.md) · [Security & anti-exploit](docs/03_TECHNICAL/SECURITY_AND_ANTI_EXPLOIT.md) · [Performance](docs/03_TECHNICAL/PERFORMANCE.md) · [Testing strategy](docs/03_TECHNICAL/TESTING_STRATEGY.md)
 
-**04 UX & art**: [UI/UX](docs/04_UX_AND_ART/UI_UX_DESIGN.md) · [Visual identity](docs/04_UX_AND_ART/VISUAL_IDENTITY.md) · [Creature art](docs/04_UX_AND_ART/CREATURE_ART_GUIDELINES.md) · [Animation](docs/04_UX_AND_ART/ANIMATION_GUIDELINES.md) · [Asset pipeline](docs/04_UX_AND_ART/ASSET_PIPELINE.md)
+**04 UX & art**: [🖼 Concept gallery (Codex images)](docs/04_UX_AND_ART/CONCEPT_GALLERY.md) · [UI/UX](docs/04_UX_AND_ART/UI_UX_DESIGN.md) · [Visual identity](docs/04_UX_AND_ART/VISUAL_IDENTITY.md) · [Creature art](docs/04_UX_AND_ART/CREATURE_ART_GUIDELINES.md) · [Animation](docs/04_UX_AND_ART/ANIMATION_GUIDELINES.md) · [Asset pipeline](docs/04_UX_AND_ART/ASSET_PIPELINE.md)
 
 **05 Business**: [Monetization](docs/05_BUSINESS/MONETIZATION.md) · [Revenue model](docs/05_BUSINESS/REVENUE_MODEL.md) · [Retention](docs/05_BUSINESS/RETENTION_STRATEGY.md) · [Analytics](docs/05_BUSINESS/ANALYTICS.md) · [Live ops](docs/05_BUSINESS/LIVE_OPERATIONS.md)
 

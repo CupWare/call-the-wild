@@ -7,7 +7,8 @@ _Updated 2026-12-10._
 2. **CTW-0012**: tell us team size, hours per week and budget.
 3. **CTW-0007**: start a trademark search for the title (and alternatives) and the 12 creature names.
 4. Answer the other [open questions](OPEN_QUESTIONS.md) when convenient.
-5. Optional: share the [handoff](HANDOFF_FOR_CHATGPT.md) with ChatGPT for an independent review.
+5. **CTW-0081**: in Codex, say: *"Generate every image in docs/04_UX_AND_ART/CONCEPT_GALLERY.md and save each at its path."* Then open the gallery to see them all.
+6. Optional: share the [handoff](HANDOFF_FOR_CHATGPT.md) with ChatGPT for an independent review.
 
 ## Next up once design is approved (parallel)
 | Task | Who | Effort |

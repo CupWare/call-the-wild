@@ -14,6 +14,9 @@ This repo is the shared source of truth for **Call the Wild**, a Roblox creature
 - No fabricated research. Cite sources (title, URL, access date) in [SOURCES.md](docs/07_REFERENCES/SOURCES.md).
 - Never mark a task DONE or code "tested" unless it is.
 
+## Images (Codex)
+All design images are generated with Codex's image generator from the prompts in [docs/04_UX_AND_ART/CONCEPT_GALLERY.md](docs/04_UX_AND_ART/CONCEPT_GALLERY.md). Save each at its listed path and follow the rules there (original designs only, concept references, not final assets).
+
 ## How to contribute
 - Reviews: add findings to `docs/08_HANDOFF/OPEN_QUESTIONS.md` under "Reviewer findings" with your agent name and date.
 - Tasks: use IDs from [TASK_BACKLOG.md](docs/06_PRODUCTION/TASK_BACKLOG.md); new tasks get the next free `CTW-` number.
