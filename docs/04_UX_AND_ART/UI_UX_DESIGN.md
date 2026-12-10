@@ -5,7 +5,7 @@ Status: **PROPOSED**. Mobile first: design at 812×375 landscape phone, then sca
 ## Principles
 1. **One context button.** A big CALL button (bottom-right) appears when something is callable; otherwise it shows the most useful action (Place, Admire, Trade).
 2. **Rarity is color + word + icon**, never color alone (color-blind safe): tier color band, size-class word, coat icon, trait badge.
-3. **Numbers you can brag with**: "Top 0.06%", "1 in 888,800".
+3. **Numbers you can brag with**: "Top 0.06%", "1 in 888,800". (V3.2.1 correction: these example numbers were wrong; see [SIZE_RARITY_CORRECTIONS §5](../08_HANDOFF/V3_2_1/SIZE_RARITY_CORRECTIONS.md#5-card-specification-corrected).)
 4. **No reading needed for the core loop.** Icons, arrows, rings.
 5. Min touch target 44×44 pt; text ≥ 14 pt on phones.
 

@@ -67,6 +67,8 @@ N = tierOdds × sizeClassOdds × coatOdds × traitOdds
 ```
 `sizeClassOdds` for Normal = 1 (so plain creatures show the tier odds only). `traitOdds` = odds of that specific trait (1 in 30-50) or 1 for none.
 Example: Colossal (1,111) Gilded (400) Clovertail (2) → **1 in 888,800**.
+
+> **Correction (V3.2.1, PROPOSED):** this product uses the class share instead of the exact size and leaves out the named species, the trait and the acquisition source. It isn't the probability of any real event. See [SIZE_RARITY_CORRECTIONS](../08_HANDOFF/V3_2_1/SIZE_RARITY_CORRECTIONS.md).
 Purpose: makes rarity instantly comparable across all axes and gives traders a common language. It is **not** a price; the market decides prices.
 
 ## 6. Creature data definition (catalog row)

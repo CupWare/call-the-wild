@@ -11,3 +11,5 @@ __pycache__/
 tools/sim/v3_2/economy_results.pkl
 tools/sim/v3_2/supply_bags.json
 tools/sim/v3_2/*.log
+tools/sim/v3_2_1/economy_results.pkl
+tools/sim/v3_2_1/*.log

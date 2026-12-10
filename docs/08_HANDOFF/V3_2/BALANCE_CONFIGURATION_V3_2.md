@@ -44,7 +44,7 @@
 4. **Late Dedicated sink exhaustion:** Dedicated players buy all 120 Mastery ranks by day 180, after which 7.5% of their offline income is capped. Live-ops must add ranks before then.
 5. **Showcase vs income:** showing your rarest creatures cuts income to 45%. Proposed fix: Showcase pedestals outside the earning spots (not yet simulated).
 6. **Behaviour assumptions:** placement habits, Tracking use, the pledge model, the style mix and DAU levels are all unmeasured until the alpha.
-7. **Trait odds text:** PERKS says "~10% get a trait", but its odds sum to 7.83%. The doc text should be corrected when approved.
+7. ~~Trait odds text~~ **Corrected in V3.2.1:** the odds sum to **10.33%** (1/30 + 1/40 + 1/40 + 1/50), so PERKS "~10%" was right and the 7.83% stated here was wrong ([SIZE_RARITY_CORRECTIONS](../V3_2_1/SIZE_RARITY_CORRECTIONS.md#1-errors-corrected)).
 
 ## 3. Full table (generated)
 Columns:
@@ -70,7 +70,7 @@ Columns:
 | size_income | 5 / 2.5 / 1.5 / 1.1 / 1 / 1.1 / 1.5 / 2.5 / 5 | V3/V3.1 2 / 1.6 / 1.3 / 1.05 / 1 / 1.05 / 1.3 / 1.6 / 2 | SIZE_RANDOMIZATION up to 5x vs V3.1 up to 2x | **2.5 / 1.75 / 1.35 / 1.1 / 1 / 1.1 / 1.35 / 1.75 / 2.5** | required |
 | coat_probs | Standard 0.9722; Dusk 0.025; Gilded 0.0025; Aurora 0.00025 | same | - | **Standard 0.9722; Dusk 0.025; Gilded 0.0025; Aurora 0.00025** | required |
 | coat_income | Standard 1; Dusk 2; Gilded 5; Aurora 15 | V2/V3.1 Standard 1; Dusk 1.3; Gilded 1.6; Aurora 2 | PERKS 1/2/5/15 vs V3.1 sims 1/1.3/1.6/2 | **Standard 1; Dusk 1.5; Gilded 2.5; Aurora 5** | required |
-| traits | Thrifty 0.03333 / x1.3 own; Herdmate 0.025 / +4% zone, max +20%; Night Glow 0.025 / x1.6 at night (~40%); Keen Caller 0.02 / Call -0.5 s | V3.1 sims: 10% of creatures x1.2 (simplification) | PERKS says '~10% get a trait' but its odds sum to 7.83%; V3.1 sims used a flat 10% x1.2 | **Thrifty 0.03333 / 1.3; Herdmate 0.025 / 0.04; Night Glow 0.025 / 1.24; Keen Caller 0.02 / 1** (Night Glow as its day-average 1 + 0.6 x 0.4 = 1.24; the doc text should say ~7.8%) | required |
+| traits | Thrifty 0.03333 / x1.3 own; Herdmate 0.025 / +4% zone, max +20%; Night Glow 0.025 / x1.6 at night (~40%); Keen Caller 0.02 / Call -0.5 s | V3.1 sims: 10% of creatures x1.2 (simplification) | V3.1 sims used a flat 10% x1.2. (V3.2 wrongly said the PERKS odds sum to 7.83%; they sum to 10.33%, matching PERKS '~10%'. Corrected in V3.2.1) | **Thrifty 0.03333 / 1.3; Herdmate 0.025 / 0.04; Night Glow 0.025 / 1.24; Keen Caller 0.02 / 1** (Night Glow as its day-average 1 + 0.6 x 0.4 = 1.24; total trait chance 10.33%) | required |
 | growth_hours | Common 0.25 / 4; Uncommon 0.3333 / 6; Rare 0.5 / 10; Epic 1 / 18; Legendary 2 / 24 | V3.1 sims: 0.5 h / 10 h for every tier, aged for the whole day (bug) | - | **Common 0.25 / 4; Uncommon 0.3333 / 6; Rare 0.5 / 10; Epic 1 / 18; Legendary 2 / 24** ((Young->Adult, Adult->Elder) hours while DISPLAYED, online and offline) | no (derived/technical) |
 | stage_income | Young 0.5; Adult 1; Elder 1.25 | same | - | **Young 0.5; Adult 1; Elder 1.25** | no (derived/technical) |
 | habitat_match | 1.25 | V3.1 sims: omitted | V3.1 economy ignored habitats | **1.25** | required |

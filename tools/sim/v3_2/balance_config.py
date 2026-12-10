@@ -73,8 +73,8 @@ param("traits", {"Thrifty": (1 / 30, "x1.3 own"), "Herdmate": (1 / 40, "+4% zone
                  "Night Glow": (1 / 40, "x1.6 at night (~40%)"), "Keen Caller": (1 / 50, "Call -0.5 s")},
       "V3.1 sims: 10% of creatures x1.2 (simplification)",
       {"Thrifty": (1 / 30, 1.3), "Herdmate": (1 / 40, 0.04), "Night Glow": (1 / 40, 1.24), "Keen Caller": (1 / 50, 1.0)},
-      conflict="PERKS says '~10% get a trait' but its odds sum to 7.83%; V3.1 sims used a flat 10% x1.2",
-      note="Night Glow as its day-average 1 + 0.6 x 0.4 = 1.24; the doc text should say ~7.8%")
+      conflict="V3.1 sims used a flat 10% x1.2. (V3.2 wrongly said the PERKS odds sum to 7.83%; they sum to 10.33%, matching PERKS '~10%'. Corrected in V3.2.1)",
+      note="Night Glow as its day-average 1 + 0.6 x 0.4 = 1.24; total trait chance 10.33%")
 param("growth_hours", {"Common": (0.25, 4), "Uncommon": (1 / 3, 6), "Rare": (0.5, 10), "Epic": (1, 18), "Legendary": (2, 24)},
       "V3.1 sims: 0.5 h / 10 h for every tier, aged for the whole day (bug)",
       {"Common": (0.25, 4), "Uncommon": (1 / 3, 6), "Rare": (0.5, 10), "Epic": (1, 18), "Legendary": (2, 24)},
@@ -227,6 +227,7 @@ if __name__ == "__main__":
         assert abs(sum(CFG[k].values()) - 1) < 1e-9, k
     assert len(SPECIES) == 12 and {s[1] for s in SPECIES} == set(TIERS)
     assert all(SPECIES_BY_TIER[t] for t in TIERS)
+    assert abs(sum(v[0] for v in CFG["traits"].values()) - (1 / 30 + 1 / 40 + 1 / 40 + 1 / 50)) < 1e-12   # 10.333%
     assert len(CFG["size_income"]) == 9 and CFG["size_income"] == CFG["size_income"][::-1]
     assert abs(1 / size_tail(math.log(2.85) / .20) - 12_227_473) < 2e3
     out = os.path.join(os.path.dirname(__file__), "balance_config_table.md")

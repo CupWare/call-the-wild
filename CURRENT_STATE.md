@@ -1,11 +1,13 @@
 # Current state
 
-_Last updated: 2026-12-10 by Claude (V3.2 balance integrity and production readiness)_
+_Last updated: 2026-12-10 by Claude (V3.2.1 consistency and gameplay audit)_
 
 ## Phase
 **Phase 0 (Research & validation) → Phase 1 (Game design), first proposal delivered.** Waiting on owner review of the PROPOSED design, the v2 review ([OWNER_DECISIONS_V2](docs/08_HANDOFF/OWNER_DECISIONS_V2.md)) the **v3 direction review** ([OWNER_DECISIONS_V3](docs/08_HANDOFF/OWNER_DECISIONS_V3.md)) and the **V3.1 final audit** ([OWNER_FINAL_DECISIONS](docs/08_HANDOFF/V3_1/OWNER_FINAL_DECISIONS.md), which supersedes V3 where IDs overlap). V3.1 recommends Scope B (team of 3 companions, species signatures, size-gate tiers, no combat) with the Balanced budget; v3 recommended companions with size-gated field skills and no combat at launch. **None of this is approved:** D-001 (creatures are collectibles, not fighters or workers) and D-005 (no combat or survival) remain in force, and the owner has not approved companions, field skills or combat. Next build step after sign-off: the first playable prototype (greybox).
 
-**V3.2 (newest):** one canonical balance table ([BALANCE_CONFIGURATION_V3_2](docs/08_HANDOFF/V3_2/BALANCE_CONFIGURATION_V3_2.md), code in `tools/sim/v3_2/balance_config.py`) that every V3.2 simulation reads; a stateful Tracking model; exact size rarity; a rebuilt event-level economy simulation (100 paired runs per style); a fixed Leader low-population rule; species identities; trading analysis; a staged production plan with approval gates. **No balance value is owner-approved**; the owner's V3.2 list is B-01…B-10 in [PRODUCTION_APPROVAL_PLAN §6](docs/08_HANDOFF/V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32).
+**V3.2.1 (newest, correction pass):** fixes to rarity (named species, acquisition source, trait total 10.33%, directional size text, a frozen mint record), the actual Out Exploring companion income rule, voluntary creature donation (Sanctuary Research) plus an archive, offline-allowance semantics, growth duration, and a cheaper first experiment (Stage 0.5 Micro Greybox, 14 person-days). **One approval sheet** now replaces the D/OD/OD3/F/B lists: [CONSOLIDATED_OWNER_APPROVALS](docs/08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md). Nothing is approved.
+
+**V3.2:** one canonical balance table ([BALANCE_CONFIGURATION_V3_2](docs/08_HANDOFF/V3_2/BALANCE_CONFIGURATION_V3_2.md), code in `tools/sim/v3_2/balance_config.py`) that every V3.2 simulation reads; a stateful Tracking model; exact size rarity; a rebuilt event-level economy simulation (100 paired runs per style); a fixed Leader low-population rule; species identities; trading analysis; a staged production plan with approval gates. **No balance value is owner-approved**; the owner's V3.2 list is B-01…B-10 in [PRODUCTION_APPROVAL_PLAN §6](docs/08_HANDOFF/V3_2/PRODUCTION_APPROVAL_PLAN.md#6-owner-decisions-for-v32).
 
 ## What exists
 | Area | State |

@@ -156,6 +156,11 @@ Common UI prompt add-on: *Mobile game UI mockup, landscape phone screen 812×375
 ![ART-24](../../assets/concepts/ui/ART-24_inspection_card.png)
 > Creature inspection card: left half a 3D view of a Clovertail (rabbit-like creature with clover-leaf ears, see ART-02) with a gold coat; right half stats: "CLOVERTAIL · COMMON", "SIZE 1.942× COLOSSAL", "Top 0.06% of Clovertails" with a small bell-curve graph and a marker at the far right, "COAT Gilded (1 in 400)", "TRAIT Thrifty (+30% income)", "RARITY 1 in 888,800", "Claimed by Maya · 2 Mar 2027". Buttons along the bottom: Place, Compare, Lock, Share.
 
+
+### ART-24b Inspection card, corrected data (V3.2.1)
+**Path:** `assets/concepts/ui/ART-24b_inspection_card_corrected.png` · **Size:** 1842×854
+![ART-24b](../../assets/concepts/ui/ART-24b_inspection_card_corrected.png)
+> ART-24 with only the data rows corrected: "Among the largest 0.045% of Clovertails", "Thrifty · 1 in 30 · +30% income", ODDS "1 in 128.4M (Follower roll)", provenance with source and generation. ART-24 is kept unchanged. Spec: [SIZE_RARITY_CORRECTIONS §5](../08_HANDOFF/V3_2_1/SIZE_RARITY_CORRECTIONS.md#5-card-specification-corrected).
 ### ART-25 Calling Circle overlay
 **Path:** `assets/concepts/ui/ART-25_calling_circle.png` · **Size:** 1536×712
 ![ART-25](../../assets/concepts/ui/ART-25_calling_circle.png)

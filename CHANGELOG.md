@@ -2,6 +2,23 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-10 · Claude · V3.2.1 consistency and gameplay audit (PROPOSED, no approved decision changed)
+- New folder `docs/08_HANDOFF/V3_2_1/` with 7 docs:
+  - SIZE_RARITY_CORRECTIONS, COMPANION_ECONOMY_MODEL, CREATURE_SINK_AND_STORAGE, OFFLINE_INCOME_MODEL, GROWTH_PROGRESSION_REVIEW, PROTOTYPE_SCOPE_REVIEW;
+  - CONSOLIDATED_OWNER_APPROVALS: one sheet, A-01…A-30, merging the D, OD, OD3, F and B lists.
+- New code in `tools/sim/v3_2_1/`:
+  - `rarity.py`: the shared rarity module, with mint odds per source, a collectible index and directional size text, plus self-tests;
+  - `economy.py`: extends the unchanged V3.2 model with Out Exploring, Sanctuary Research donation, an archive, offline-allowance modes, a time-only vault and growth multipliers.
+- Corrections:
+  - the trait total is 10.33%, not 7.83% (config note fixed and asserted);
+  - the rarity score ignored the named species, the source and the trait (ART-24's "1 in 888,800");
+  - the V3.2 offline 8 h applied per gap (Regular 12.8 h/day);
+  - the vault compared the whole wallet;
+  - the companion rule simulated was the rejected V3 one.
+- New asset `assets/concepts/ui/ART-24b_inspection_card_corrected.png` (ART-24 kept).
+- Correction pointers added to CREATURE_SYSTEM, UI_UX_DESIGN, CONCEPT_GALLERY and BALANCE_CONFIGURATION_V3_2.
+- Updated CURRENT_STATE, HANDOFF_FOR_CHATGPT, NEXT_ACTIONS and README.
+
 ## 2026-12-10 · Claude · V3.2 balance integrity and production readiness (PROPOSED, no approved decision changed)
 - New folder `docs/08_HANDOFF/V3_2/` with 8 docs:
   - BALANCE_CONFIGURATION_V3_2: one canonical (PROPOSED) table of 36 parameters, generated from `tools/sim/v3_2/balance_config.py`;
