@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L = []
 say = L.append
 R0 = random.Random(42)
+NORM = __import__("statistics").NormalDist()
 TIERS = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythical"]
 
 # ------------------------------------------------------------ shared assumptions
@@ -24,7 +25,8 @@ EVENT_SHARE, BOSS_PER_1000 = 0.05, 3.0
 BOSS_TABLE = [0, 0, 0.60, 0.28, 0.10, 0.02]
 STYLE = {"Casual": (0.50, 1.3, 0.33), "Regular": (0.35, 4.0, 1.0), "Dedicated": (0.15, 12.0, 3.0)}  # share, catches/d, h/d
 INSPECT = {"all inspected": {"Casual": 1.0, "Regular": 1.0, "Dedicated": 1.0},
-           "partial (ASSUMPTION)": {"Casual": 0.60, "Regular": 0.80, "Dedicated": 0.95}}
+           "partial (ASSUMPTION, 83.6% overall)": {"Casual": 0.60, "Regular": 0.80, "Dedicated": 0.95},
+           "low (ASSUMPTION, 46.5% overall)": {"Casual": 0.30, "Regular": 0.50, "Dedicated": 0.80}}
 HIDDEN_TIER = {"Common": ["Hardy", "Forager", "Homebody", "Steady"], "Uncommon": ["Keen", "Swift", "Herdmate"],
                "Rare": ["Thrifty", "Iron Will", "Pathfinder", "Gentle Hands"],
                "Epic": ["Fortune Keeper", "Pack Leader", "Second Wind"],
@@ -68,7 +70,31 @@ def part1():
     say(f"\nReading (table C, all inspected): by day 180 a Regular owns a Mythical-tier hidden trait with chance "
         f"{reg:.0%}, a Casual {cas:.0%}. A Legendary-tier trait: Regular "
         f"{1 - (1 - p[4]) ** 720:.0%}, Casual {1 - (1 - p[4]) ** 234:.0%}. Ownership chances ignore trading.")
+    rarity_reading(p)
     return p
+
+
+def rarity_reading(p):
+    """V4.2.2: cumulative chances over a player's own inspections; per-inspection odds are not lifetime odds."""
+    one = p[5] / len(HIDDEN_TIER["Mythical"])
+    say("\n### 1b. Reading the odds: per inspection vs per player (V4.2.2)")
+    say(f"Per **inspection** (table C with 5% event catches): any Legendary {p[4]:.3%}, any Mythical {p[5]:.3%}, one "
+        f"particular Mythical trait (e.g. Kindred) {one:.4%} = 1 in {1 / one:,.0f}. Per **player** the chance grows "
+        "with the number of inspections: P(at least one) = 1 - (1 - p)^inspections. Uninspected creatures stay sealed "
+        "and count as nothing. Own catches only: no trading, no Guardian captures.")
+    say("| Inspection scenario | Style | Inspections by d30 / d90 / d180 | Any Legendary trait: d30 / d90 / d180 | "
+        "Any Mythical trait | One particular Mythical trait |")
+    say("|---|---|---|---|---|---|")
+    for scen, insp in INSPECT.items():
+        for k, (_, c, _) in STYLE.items():
+            n = [c * insp[k] * d for d in (30, 90, 180)]
+            f = lambda q: " / ".join(f"{1 - (1 - q) ** x:.1%}" for x in n)
+            say(f"| {scen} | {k} | {' / '.join(f'{x:,.0f}' for x in n)} | {f(p[4])} | {f(p[5])} | {f(one)} |")
+    reg = 1 - (1 - p[5]) ** (4 * 180)
+    assert 0.25 < reg < 0.35 and abs(1 - (1 - one) ** 1 - one) < 1e-15
+    say("So 0.05% is the chance **per inspection**, not per lifetime: a Regular who inspects every catch has a "
+        f"{reg:.0%} chance of some Mythical trait by day 180, but only {1 - (1 - one) ** 720:.0%} for one particular "
+        "one. Table C is unchanged; alternatives need owner approval (see the V4.2.2 review).")
 
 
 # ------------------------------------------------------------ 2. visual traits from a spawn model
@@ -592,7 +618,7 @@ def builds():
                              hp=700 * 1.2 * 1.1),
         "Huge + Ironhide + Iron Will": dict(dmg=LE + .18, cdr=0, dr=.05 + .12 + .14, eva=0, prec=0, aoe=2, kin=(),
                                             echo=None, hp=700 * 1.2 * 1.1),
-        "Normal + Eternal Bond (+9%)": dict(dmg=LE + .09, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(), echo=None,
+        "Normal + Eternal Bond (+9% damage, +9% health)": dict(dmg=LE + .09, cdr=0, dr=0, eva=0, prec=0, aoe=1, kin=(), echo=None,
                                             hp=700 * 1.2 * 1.1 * 1.09),
     }
     sp = SPECIALS["Burrow Rush (dash + daze 2 s)"]
@@ -642,8 +668,197 @@ def builds():
     return out
 
 
+# ------------------------------------------------------------ V4.2.2: size rarity and a harder encounter
+SIZE_CUTS = [NORM.inv_cdf(q) for q in (.0001, .001, .01, .15, .85, .99, .999, .9999)]
+SIZE_CLASSES = ["Microscopic", "Pocket", "Tiny", "Small", "Normal", "Large", "Huge", "Colossal", "Titanic"]
+
+
+def size_class_of(z):
+    return SIZE_CLASSES[sum(1 for c in SIZE_CUTS if z >= c)]
+
+
+def perk_C(z):   # recommended formula C: one step per class (SIZE_AND_ABILITY_SCALING_V4 §1)
+    return {0: 1.30, 1: 1.25, 2: 1.18, 3: 1.08, 4: 1.00, 5: 1.08, 6: 1.18, 7: 1.25, 8: 1.30}[
+        sum(1 for c in SIZE_CUTS if z >= c)]
+
+
+def perk_A(z):   # alternative A (continuous, owner's first idea), for contrast only
+    return min(1.35, 1 + 0.20 * abs(math.log2(math.exp(0.20 * z))))
+
+
+def size_stats(z, perk=perk_C):
+    """Combat roles from the stored z (SIZE_AND_ABILITY_SCALING_V4 §2), before soft caps."""
+    k = perk(z) - 1
+    big, small = (k, 0.0) if z > 0 else (0.0, k)
+    return dict(dmg=big, dr=0.3 * big, aoe=1 + min(2, int(10 * big + 1e-9)), cdr=1.5 * small, eva=1.2 * small,
+                prec=min(0.9, 2.5 * small), hitbox=min(1.6, 1 + 0.6 * big))
+
+
+HARD = dict(hp=2000, every=2.8, enraged_every=2.0, res=0.5, eva=0.10, player_hp=600,
+            patterns=[("Horn Sweep (arc, both)", 0.40, 1.0, 130, "both"),
+                      ("Charge (line, player)", 0.35, 1.2, 180, "player"),
+                      ("Stomp quake (ring, both)", 0.25, 0.8, 90, "both")])
+HOP = 0.55   # ASSUMPTION: chance the companion AI hops clear of an area telegraph it stands in
+
+
+def hard_fight(skill, dmg=0.0, cdr=0.0, dr=0.0, eva=0.0, prec=0.0, hitbox=1.0, comp_hp=700.0, kindred=(),
+               echo=False, R=R0):
+    """Elite Ridgehorn (PROPOSED test encounter). Every attack is telegraphed (0.8-1.2 s); the player avoids it with
+    chance `skill` (+0.1 per second of telegraph above 1.0 s) - a RANDOM stand-in for real thumb input. The companion
+    avoids area attacks with HOP, scaled by its hitbox, then its evasion. A special's daze cancels an attack whose
+    telegraph ends while the Elite is dazed. Lost if the player or the companion reaches 0 HP. 180 s limit."""
+    e = HARD
+    hp, t, t_hit, t_spec, t_att = e["hp"], 0.0, 0.0, 1.0, 2.0
+    hp_p, hp_c, taken, dazed, recent, mark, queue = e["player_hp"], comp_hp, 0.0, 0.0, [], -1.0, []
+    mult = 1 + soft(dmg, .50)
+    while t < 180 and hp > 0:
+        t = round(t + 0.1, 1)
+        hit = lambda a: (a * (1 + MARK["bonus"] if t < mark else 1.0))
+        if t >= t_hit:
+            t_hit = t + 1.2
+            if R.random() >= e["eva"] * (1 - prec):
+                hp -= hit(45 * mult)
+        if t >= t_spec:
+            t_spec = t + 10 * (1 - soft(cdr, .35))
+            hp -= hit(200 * mult)
+            recent[:] = [x for x in recent if t - x < 4.0]
+            f = (1.0, 0.5)[len(recent)] if len(recent) < 2 else 0.0
+            recent.append(t)
+            dazed = max(dazed, t + 2.0 * f * (1 - e["res"]))
+            for verb in kindred:
+                hp -= hit(40 * mult)
+                if verb in ("Glow", "Sniff"):
+                    mark = t + MARK["dur"]
+            if echo:
+                queue.append(t + 1.0)
+        for q in [q for q in queue if q <= t]:
+            queue.remove(q)
+            hp -= hit(80 * mult)
+        if t >= t_att and hp > 0:
+            t_att = t + (e["enraged_every"] if hp < 0.3 * e["hp"] else e["every"])
+            name, _, tele, d, who = R.choices(e["patterns"], weights=[x[1] for x in e["patterns"]])[0]
+            if t + tele < dazed:
+                continue                                    # interrupted by the daze
+            if R.random() >= min(0.95, skill + 0.1 * (tele - 1.0)):
+                hp_p -= d
+                taken += d
+            if who == "both":
+                if R.random() < min(1.0, (1 - HOP) * hitbox) and R.random() >= soft(eva, .25):
+                    x = d * (1 - soft(dr, .30))
+                    hp_c -= x
+                    taken += x
+            if hp_p <= 0 or hp_c <= 0:
+                return t, taken, False
+    return t, taken, hp <= 0
+
+
+def paired_hard(n=400, **kw):
+    rows = [hard_fight(R=random.Random(20_000 + k), **kw) for k in range(n)]
+    w = sum(r[2] for r in rows) / n
+    ci = 1.96 * math.sqrt(max(w * (1 - w), 1e-9) / n)
+    won = [r for r in rows if r[2]] or rows
+    return dict(win=w, ci=ci, dur=sum(r[0] for r in won) / len(won), taken=sum(r[1] for r in rows) / n, raw=rows)
+
+
+LE_HP = 700 * 1.2 * 1.1
+CHASSIS = dict(dmg=.30, comp_hp=LE_HP)          # Legendary Elder: tier +20%, Elder +10%, health x1.2 x1.1
+
+
+def size_rarity():
+    say("\n### 4c. Size class rarity vs exact-size rarity (V4.2.2)")
+    zm, zt = math.log(0.35) / 0.20, math.log(2.85) / 0.20
+    pm, pt = NORM.cdf(zm), 1 - NORM.cdf(zt)
+    z_ord_m, z_ord_t = NORM.inv_cdf(0.00005), NORM.inv_cdf(1 - 0.00005)   # median member of each end class
+    say(f"- **Size class** Microscopic = the smallest 1 in 10,000 (z < {SIZE_CUTS[0]:.2f}, size below "
+        f"{math.exp(.2 * SIZE_CUTS[0]):.3f}x); Titanic = the largest 1 in 10,000 (z > {SIZE_CUTS[-1]:.2f}, above "
+        f"{math.exp(.2 * SIZE_CUTS[-1]):.3f}x). A typical class member sits at z {z_ord_m:.2f} "
+        f"({math.exp(.2 * z_ord_m):.3f}x) or {z_ord_t:+.2f} ({math.exp(.2 * z_ord_t):.3f}x).")
+    say(f"- **Exact sizes** (one-sided tail from the stored z, sigma 0.20): 0.35x or smaller (z {zm:.2f}) = 1 in "
+        f"{1 / pm:,.0f}; 2.85x or larger (z {zt:+.2f}) = 1 in {1 / pt:,.0f}. These are ~1,000x rarer than their class.")
+    assert abs(NORM.cdf(SIZE_CUTS[0]) - 1e-4) < 1e-12 and 1e7 < 1 / pt < 1.3e7
+    builds = [("Ordinary Microscopic (z %.2f)" % z_ord_m, z_ord_m), ("Exact 0.35x (z %.2f)" % zm, zm),
+              ("Ordinary Titanic (z %+.2f)" % z_ord_t, z_ord_t), ("Exact 2.85x (z %+.2f)" % zt, zt)]
+    say("\nCombat stats from the stored z (Legendary Elder chassis, no traits):")
+    say("| Build | Formula C perk | C: damage / DR / targets / CDR / evasion / precision | Formula A perk (contrast) |")
+    say("|---|---|---|---|")
+    for name, z in builds:
+        c = size_stats(z)
+        say(f"| {name} | x{perk_C(z):.2f} | +{c['dmg']:.0%} / {c['dr']:.0%} / {c['aoe']} / {c['cdr']:.0%} / "
+            f"{c['eva']:.0%} / {c['prec']:.0%} | x{perk_A(z):.3f} |")
+    say("\nPaired fights (200 per row, mean duration s / damage received; hard encounter at dodge skill 0.70: "
+        "win rate):")
+    say("| Build | Formula | Brute | Swarm of 3 | Skirmisher | Elite Ridgehorn win rate |")
+    say("|---|---|---|---|---|---|")
+    sp = SPECIALS["Burrow Rush (dash + daze 2 s)"]
+    seen = {}
+    for name, z in builds:
+        for fname, f in (("C", perk_C), ("A", perk_A)):
+            c = size_stats(z, f)
+            cells = []
+            for enemy in ("Brute", "Swarm of 3", "Skirmisher"):
+                r = paired(n=200, enemy=enemy, special=sp, cdr=soft(c["cdr"], .35), dmg=1 + soft(.30 + c["dmg"], .50),
+                           prec=c["prec"], aoe_basic=c["aoe"], dr=soft(c["dr"], .30), eva=soft(c["eva"], .25),
+                           comp_hp=LE_HP)
+                cells.append(f"{r['dur'][0]:.1f} / {r['taken'][0]:.0f}")
+            h = paired_hard(n=200, skill=0.70, dmg=.30 + c["dmg"], cdr=c["cdr"], dr=c["dr"], eva=c["eva"],
+                            prec=c["prec"], hitbox=c["hitbox"], comp_hp=LE_HP)
+            cells.append(f"{h['win']:.0%} ± {h['ci']:.0%}")
+            seen[(name, fname)] = cells
+            say(f"| {name} | {fname} | " + " | ".join(cells) + " |")
+    assert seen[(builds[0][0], "C")] == seen[(builds[1][0], "C")] and seen[(builds[2][0], "C")] == seen[(builds[3][0], "C")]
+    say("Reading: under formula C (recommended) combat depends only on the **class**, so an exact 0.35x fights exactly "
+        "like any Microscopic and an exact 2.85x like any Titanic (checked: identical rows). Exact sizes only change "
+        "visual scale, the rarity score and trading value. Under formula A they would also fight better, which is one "
+        "more reason for C.")
+
+
+def hard_encounter():
+    say("\n### 4d. Harder encounter: Elite Ridgehorn (V4.2.2 test, PROPOSED)")
+    say("2,000 health (Brute 1,400); attacks every 2.8 s (2.0 s below 30% health); Horn Sweep arc 130 to player and "
+        "companion (1.0 s telegraph), Charge 180 to the player (1.2 s), Stomp quake 90 to both (0.8 s); daze resisted "
+        "50%. Player 600 HP, companion 700 x tier x growth; the fight is lost if either reaches 0. Incoming damage is "
+        "meaningful: four missed attacks can end the fight. Tuned so a Common Adult at the assumed mobile skill "
+        "(0.70) wins about half the time; health was lowered, not raised.")
+    say("**Limitation:** dodging is a random roll per telegraph at a given skill (0.50 = new mobile player, 0.70 = "
+        "V4 mobile ASSUMPTION, 0.85 = skilled), not real thumb input. Python cannot show whether 0.8-1.2 s telegraphs "
+        "are readable on a phone; the Roblox prototype must measure dodge success per telegraph (CTW-0090, CTW-0098, "
+        "CTW-0100). 100% survival in the earlier encounters says only that those encounters were easy.")
+    B = {"Reference: Common Adult, Normal": dict(dmg=0.0, comp_hp=700.0),
+         "Matched baseline: Legendary Elder, Normal": dict(CHASSIS),
+         "Titanic + Echo": dict(dmg=.30 + .30, dr=.09, hitbox=1.18, comp_hp=LE_HP, echo=True),
+         "Microscopic + Kindred (Glow+Sniff)": dict(dmg=.30, cdr=.45, eva=.36, prec=.75, comp_hp=LE_HP,
+                                                    kindred=("Glow", "Sniff")),
+         "Huge + Ironhide + Iron Will": dict(dmg=.48, dr=.05 + .12 + .14, hitbox=1.11, comp_hp=LE_HP),
+         "Normal + Eternal Bond (+9% damage, +9% health)": dict(dmg=.39, comp_hp=LE_HP * 1.09)}
+    say("| Build | Skill 0.50: win ± CI / damage taken | Skill 0.70 | Skill 0.85 | Mean win time at 0.70 (s) |")
+    say("|---|---|---|---|---|")
+    wins = {}
+    for name, b in B.items():
+        cells, dur = [], None
+        for sk in (0.50, 0.70, 0.85):
+            r = paired_hard(skill=sk, **b)
+            wins[(name, sk)] = r["win"]
+            cells.append(f"{r['win']:.0%} ± {r['ci']:.0%} / {r['taken']:.0f}")
+            if sk == 0.70:
+                dur = r["dur"]
+        say(f"| {name} | " + " | ".join(cells) + f" | {dur:.0f} |")
+    ref = "Reference: Common Adult, Normal"
+    assert wins[(ref, 0.50)] < 0.9 and all(wins[(n, .85)] >= wins[(n, .50)] for n in B), "encounter must be able to fail"
+    base = "Matched baseline: Legendary Elder, Normal"
+    eb = "Normal + Eternal Bond (+9% damage, +9% health)"
+    best = max((n for n in B if not n.startswith(("Reference", "Matched"))), key=lambda n: wins[(n, .50)])
+    say(f"Reading: failure is real. Skill 0.50 -> 0.85 moves a Common Adult from {wins[(ref, .50)]:.0%} to "
+        f"{wins[(ref, .85)]:.0%} and the matched Legendary baseline from {wins[(base, .50)]:.0%} to "
+        f"{wins[(base, .85)]:.0%}. The rarest builds mostly rescue weak dodgers: at skill 0.50 {best} wins "
+        f"{wins[(best, .50)]:.0%} against the baseline's {wins[(base, .50)]:.0%}; at 0.85 every Legendary build is "
+        f"at {min(wins[(n, .85)] for n in B if n != ref):.0%} or more. Eternal Bond adds "
+        f"{wins[(eb, .70)] - wins[(base, .70)]:+.0%} win rate at 0.70, the smallest of the trait builds. "
+        "Whether rare builds should carry weak dodgers this much is a prototype question; these numbers tune nothing "
+        "until real dodge data exists.")
+
+
 if __name__ == "__main__":
-    say("# Trait validation output (V4.2.1). Generated by tools/sim/v4_2/trait_validation.py. All values PROPOSED.")
+    say("# Trait validation output (V4.2.2). Generated by tools/sim/v4_2/trait_validation.py. All values PROPOSED.")
     say("Python checks rules and numbers. It does not test Roblox networking, replication or multiplayer security.")
     p = part1()
     glob, capt = part2()
@@ -654,12 +869,14 @@ if __name__ == "__main__":
     wildheart()
     part4()
     builds()
+    size_rarity()
+    hard_encounter()
     assert abs(sum(TABLE_C) - 1) < 1e-9 and abs(sum(p) - 1) < 1e-9 and abs(sum(BOSS_TABLE) - 1) < 1e-9
     assert all(soft(x, c) < c for x in (0.1, 1, 10) for c in (0.3, 0.5))
     assert p_odds(.20, 1.0, 1.0, 99) <= 0.95
     say("\nself-checks passed: tables sum to 1; single-slot visual generation (12 species, frequencies, eligibility, "
         "boundaries); Herdcaller token rules (5 traces + naive exploit reproduced); per-target mark tests; soft caps "
-        "below caps; capture below 95%")
+        "below caps; capture below 95%; size class vs exact size (identical under C); hard encounter can be lost")
     out = os.path.join(HERE, "trait_validation_output.txt")
     open(out, "w", encoding="utf8").write("\n".join(L) + "\n")
     print("\n".join(L))

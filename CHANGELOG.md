@@ -2,6 +2,27 @@
 
 Format: date · author · task ID · change. Newest first.
 
+## 2026-12-11 · Claude · V4.2.2 final technical review (all values PROPOSED; no spending authorised)
+- New `docs/10_GAMEPLAY_V4/FINAL_TECHNICAL_REVIEW_V4_2_2.md` (the last documentation pass).
+- `tools/sim/v4_2/economy_v4_2_1.py` rewritten:
+  - sealed hidden traits, generated only at the first inspection, with inspection scenarios 100% / 83.6% / 46.5%;
+  - per-creature growth (V3 hours x3), with the all-Elder upper bound reported separately;
+  - real habitat match (82-89%) and zones;
+  - concentration, trading, displayed vs stored, and alternatives computed but not applied.
+- `tools/sim/v4_2/trait_validation.py`:
+  - per-player rarity table (1b);
+  - size class (1 in 10,000) vs exact size (1 in 12-13 million) from stored z, identical under formula C;
+  - Elite Ridgehorn hard encounter at three dodge-skill levels (dodging labelled as a random stand-in);
+  - Eternal Bond modelled as +9% damage and +9% health.
+- Docs:
+  - Eternal Bond narrowed to +9% damage and health;
+  - "stamped at capture" clarified as table-only, never generation;
+  - D-010 relabelled as history (trait axis replaced in proposal by V4-04);
+  - "1-in-10-million builds" corrected;
+  - V4-18 updated;
+  - status docs now have one current summary, with older ones labelled history.
+- TASK_BACKLOG: first-playable milestones reordered to the owner's priority; CTW-0101 sealed inventory added; capture no longer waits for combat.
+
 ## 2026-12-10 · Claude · V4.2.1 final simulation corrections (all values PROPOSED)
 - New `docs/10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md`, covering:
   - the single-slot weighted visual draw (`roll_visual`); P(none) per species; 4.69% per spawn, 4.83% per capture; tests on all 12 species;

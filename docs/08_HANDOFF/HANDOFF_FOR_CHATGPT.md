@@ -1,15 +1,15 @@
 # Handoff for ChatGPT (and any independent reviewer)
 
-_Last updated 2026-12-10 by Claude. Update whenever a major design or technical decision changes._
+_Last updated 2026-12-11 by Claude (V4.2.2). Update whenever a major design or technical decision changes._
 
 You are reviewing **Call the Wild** (working title), a commercial Roblox creature-collection game. You can't talk to Claude; this repo is the shared source of truth. Please read [AGENTS.md](../../AGENTS.md) first.
 
 ## 0. What is approved and what is not (read first)
-> **Status key (corrected 2026-12-10, V4.2.1):**
+> **Status key (current, 2026-12-11, V4.2.2):**
 > 1. **Owner-approved (in force):** the broad combat-and-capture direction, **D-026** (amends D-001: companions fight alongside the player, never controlled, never workers) and **D-027** (supersedes D-005 and D-022: combat, capture with Wildbind Relics, relic crafting; still no survival needs, base-building, deep crafting, workers or PvP). Also D-002…D-004 and the other APPROVED rows in the [decision log](../00_FOUNDATION/DECISION_LOG.md).
-> 2. **Proposed (NOT approved):** every V4, V4.1 and V4.2 detail: trait probabilities and effects, the size formula, capture odds, the capture deployment method (IP review pending), stacking rules, prototype budget A and budgets B/C.
+> 2. **Proposed (NOT approved):** every V4, V4.1, V4.2, V4.2.1 and V4.2.2 detail: trait probabilities and effects, the size formula, capture odds, the capture deployment method (IP review pending), stacking rules, prototype budget A and budgets B/C.
 > 3. **Awaiting owner decision now:** V4-01…V4-05 in [OWNER_DECISIONS_V4](../10_GAMEPLAY_V4/OWNER_DECISIONS_V4.md). A-06…A-30 in the [consolidated sheet](V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) stay open where V4 doesn't replace them.
-> 4. **Not started:** Roblox implementation. Next milestone: [first playable tasks CTW-0082…0100](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype). Budget A is still PROPOSED.
+> 4. **Not started:** Roblox implementation. Next milestone: [first playable tasks CTW-0082…0101](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype). Budget A is still PROPOSED; no spending is authorised.
 >
 > History: until 2026-12-10 the key said D-001 and D-005 forbade combat and companions. That's superseded; the v2…V3.2.2 blocks below keep their original wording as history.
 
@@ -17,7 +17,19 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 "Every creature is one of a kind, and the whole server sees it arrive." Creatures are **collectibles first** that may fight alongside the player as AI companions (D-026), never controlled and never workers. Each has a **permanent server-rolled size**. **Shared migrations** are the signature acquisition hook. Mobile-first combat and capture with Wildbind Relics are allowed (D-027). Original IP only; no survival needs, base-building, deep crafting, workers or PvP, and nothing that copies Palworld or Pokémon expression.
 
 ## 2. Latest mechanics (all PROPOSED unless marked)
-> **V4.2.1 (2026-12-10, newest):** [TRAIT_VALIDATION_V4_2_1](../10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md) is the final simulation correction pass. It covers:
+> **V4.2.2 (2026-12-11, current):** [FINAL_TECHNICAL_REVIEW_V4_2_2](../10_GAMEPLAY_V4/FINAL_TECHNICAL_REVIEW_V4_2_2.md) is the last documentation pass. It covers:
+> - the economy sim with sealed hidden traits, per-creature growth, real habitat match and zones;
+> - size class (1 in 10,000) vs exact size (1 in 12-13 million);
+> - a harder encounter that can be lost (with dodging labelled as a random stand-in);
+> - Eternal Bond narrowed to +9% damage and health;
+> - income concentration with alternatives;
+> - per-player rarity odds.
+>
+> Python does not test Roblox security or mobile usability.
+>
+> **History (superseded summaries, newest first):**
+>
+> **V4.2.1 (2026-12-10):** [TRAIT_VALIDATION_V4_2_1](../10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md) is the final simulation correction pass. It covers:
 > - the single-slot visual draw (4.69% / 95.31% none);
 > - per-target marks and Herdcaller attempts;
 > - a paired build comparison;
@@ -92,12 +104,13 @@ You are reviewing **Call the Wild** (working title), a commercial Roblox creatur
 - **Monetization:** passes (spots, storage, offline), subscription, cosmetics, Stampede Horn (server event with odds disclosure), private servers, rewarded video. → [MONETIZATION](../05_BUSINESS/MONETIZATION.md)
 
 ## 3. Important decisions
-See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-001…D-007 and D-025 (low-poly art). PROPOSED: D-008…D-021.
+See [DECISION_LOG](../00_FOUNDATION/DECISION_LOG.md). APPROVED: D-002…D-004, D-006, D-007, D-025 (low-poly art), D-026 and D-027 (D-001 amended by D-026; D-005 superseded by D-027). PROPOSED: D-008…D-021 (D-010's trait axis is replaced in proposal by the V4.1 visual + hidden traits).
 
 ## 4. Roadmap status
-Phase 0 done (first pass); Phase 1 waiting on owner approval. No game code yet. → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
+Phase 0 done (first pass); Phase 1 design finished and waiting on owner decisions V4-01…V4-05. No game code yet. Next: the first playable (CTW-0082…0101). → [ROADMAP](../06_PRODUCTION/MASTER_ROADMAP.md), [BACKLOG](../06_PRODUCTION/TASK_BACKLOG.md)
 
 ## 5. Recent changes
+2026-12-11: V4.2.2 final technical review (simulation lifecycle, growth, size rarity, hard encounter, concentration, rarity reading).
 2026-12-10: Project created; full documentation and simulations. Low-poly art (D-025) and 29 concept images. Independent review v2, V3 direction review, V3.1 final audit, V3.2 balance integrity and the V3.2.1 correction pass (proposals only). → [CHANGELOG](../../CHANGELOG.md)
 
 ## 6. Open questions

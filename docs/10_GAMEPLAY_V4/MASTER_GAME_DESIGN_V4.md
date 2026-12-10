@@ -54,6 +54,7 @@ Older docs remain the record. Where they conflict with this table, the V4 doc is
 | 17 | [PRODUCTION_ROADMAP_V4](PRODUCTION_ROADMAP_V4.md) | Budgets A/B/C and stages |
 | 18 | [OWNER_DECISIONS_V4](OWNER_DECISIONS_V4.md) | What the owner must decide |
 | V4.1 | [TRAIT_RARITY_SYSTEM_V4_1](TRAIT_RARITY_SYSTEM_V4_1.md) | Trait categories, six tiers, catalogue, probabilities, inspection reveal |
+| V4.2.2 | [FINAL_TECHNICAL_REVIEW_V4_2_2](FINAL_TECHNICAL_REVIEW_V4_2_2.md) | Final technical pass: sealed hidden traits and growth in the economy sim, size class vs exact size, a harder encounter, Eternal Bond narrowed, income concentration, per-player rarity; last documentation pass |
 | V4.2.1 | [TRAIT_VALIDATION_V4_2_1](TRAIT_VALIDATION_V4_2_1.md) | Final simulation corrections: single-slot visual draw, per-target marks, Herdcaller attempts, paired build comparison, economy check, first-playable tasks |
 | V4.2 | [TRAIT_RARITY_VALIDATION_V4_2](TRAIT_RARITY_VALIDATION_V4_2.md) | Table C results, spawn-weighted visual odds, mechanic sims, stacking rules, catalogue fixes |
 

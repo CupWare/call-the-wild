@@ -1,5 +1,7 @@
 # Trait validation V4.2.1: final simulation corrections (PROPOSED; values await owner approval)
 
+> **V4.2.2 supersedes parts of this report:** §5's economy (now with sealed hidden traits, per-creature growth, real habitat match and zones), the "1-in-10-million" size wording in §4 (the size classes are 1 in 10,000) and the Eternal Bond wording. See the [V4.2.2 review](FINAL_TECHNICAL_REVIEW_V4_2_2.md).
+
 V4.2 stays the design foundation. This pass only corrects the simulations and the documents that quote them. No creatures, traits or tiers were added or changed. It's the last design-documentation pass: the next milestone is a working Roblox experience (§8).
 
 **Simulations (both ran in V4.2.1, and their self-checks passed):**
@@ -106,7 +108,7 @@ V4.2 stays the design foundation. This pass only corrects the simulations and th
 
 **Reading:**
 - **The Pareto front** (no other build is both faster and safer on average) is Titanic + Echo and Microscopic + Kindred against brutes and the boss, the Titanic builds against swarms, and Microscopic + Kindred against skirmishers.
-- The two size extremes trade blows rather than one dominating, but **both extremes beat every middle build**. Both are 1-in-10-million rolls, so this is prestige, not everyday play.
+- The two size extremes trade blows rather than one dominating, but **both extremes beat every middle build**. Both are 1-in-10,000 size classes (corrected in V4.2.2; exact sizes such as 0.35x are 1 in 12-13 million but fight the same under formula C).
 - **Eternal Bond (Legendary) is nearly worthless here.** +9% damage rarely crosses a kill threshold. If playtests agree, make it a mechanic rather than a percentage. That's a catalogue tweak for the owner, not made here.
 - **Survival is 100% for every build in every solo fight.** These encounters don't threaten a player in the model, so real danger must be tuned in the prototype.
 - **Damage output** (per second, in the output) moves with duration and adds no separate signal.

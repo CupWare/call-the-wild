@@ -23,7 +23,7 @@ Results come from [v4_balance_output.txt §1, §3](../../tools/sim/v4/v4_balance
 | B | 1.000 | 11.9% | 1.2% | 0.01% | ~0 |
 | C | 1.000 | 30% | 2% | 0.2% | 0.02% |
 
-**Finding:** with σ 0.20, sizes like 0.35× and 2.85× are 1-in-10-million rolls. Formula A gives the typical creature a muddy +4%, and almost nobody sees the headline values.
+**Finding:** with σ 0.20, exact sizes like 0.35× and 2.85× are 1-in-12-to-13-million rolls (the Microscopic and Titanic *classes* are 1 in 10,000 each; V4.2.2). Formula A gives the typical creature a muddy +4%, and almost nobody sees the headline values.
 
 **Recommendation: C.**
 - Each class has one readable number ("Huge: +18%"), and Normal creatures (70%) are plainly Normal.

@@ -6,7 +6,7 @@
 
 These resolve consolidated-sheet items **A-01** (amend D-001) and **A-02** (confirm no combat, now superseded) and replace **A-03** (scope). **A-05** (Stage 0.5 spend) is superseded by V4-01.
 
-**Everything below is PROPOSED, including the prototype budget.** Simulation corrections: [V4.2.1](TRAIT_VALIDATION_V4_2_1.md). Next milestone: the first playable ([CTW-0082…0100](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype)). Answer with **Approve**, **Change: …** or **Reject**. Each approval becomes a decision-log entry (D-028 onward).
+**Everything below is PROPOSED, including the prototype budget.** Latest corrections: [V4.2.2 review](FINAL_TECHNICAL_REVIEW_V4_2_2.md) (earlier: [V4.2.1](TRAIT_VALIDATION_V4_2_1.md)). Next milestone: the first playable ([CTW-0082…0101](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype)). Answer with **Approve**, **Change: …** or **Reject**. Each approval becomes a decision-log entry (D-028 onward).
 
 ## Answer now (these block the prototype)
 | ID | Decision | Recommendation | Why | Blocks |
@@ -32,7 +32,7 @@ These resolve consolidated-sheet items **A-01** (amend D-001) and **A-02** (conf
 | V4-15 | Event and Guardian tier tables | Event: Epic+ ×2; Guardian: Rare floor, Mythical 2%; no boss-exclusive traits |
 | V4-16 | Stacking rules (V4.2) | Add + soft caps; traits from the lead only; one control per special; 4 s control DR; bosses resist 75% ([V4.2 §6](TRAIT_RARITY_VALIDATION_V4_2.md#6-combined-attribute-stacking)) |
 | V4-17 | Visual traits in the wild (V4.2) | Body effects in the wild, owner effects only when owned, no effect on capture odds ([V4.2 §7](TRAIT_RARITY_VALIDATION_V4_2.md#7-visual-traits-in-the-wild-one-consistent-rule)) |
-| V4-18 | Economy ladder pricing (V4.2.1) | Keep the income multipliers; lengthen the spot and habitat ladder (prices in hours of own income, or Journal Mastery as the sink); optional per-creature income soft cap only if trading concentrates assets ([V4.2.1 §5](TRAIT_VALIDATION_V4_2_1.md#5-economy-do-extreme-income-assets-destabilise-progression)). Not needed for the first playable |
+| V4-18 | Economy ladder and income concentration (V4.2.1, updated V4.2.2) | Recommended for the prototype: keep the multipliers (option 0). Later options: lengthen the spot and habitat ladder; per-creature income cap; stored creatures earn a little; species-set bonus. V4.2.2 numbers: one traded maxed Legendary = 60% of its owner's income, a typical new catch adds ~0.35% ([V4.2.2 §6](FINAL_TECHNICAL_REVIEW_V4_2_2.md#6-passive-income-concentration)). Not needed for the first playable |
 
 ## Still open from the consolidated sheet
 A-06…A-30 in [CONSOLIDATED_OWNER_APPROVALS](../08_HANDOFF/V3_2_1/CONSOLIDATED_OWNER_APPROVALS.md) (rarity display, offline rate, storage, monetisation, legal) keep their status. V4 doesn't change them, except where the V4 docs name a replacement.

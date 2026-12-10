@@ -42,7 +42,7 @@ V4.1 extends the V4 two-slot design ([HIDDEN_TRAIT_SECURITY_V4](HIDDEN_TRAIT_SEC
 | Epic | **Fortune Keeper** | +1 extra *material* roll on Elite and boss chests; +8% gathering | Exploring |
 | Epic | **Pack Leader** | Support-creature bonuses +25% (still inside the +30% support cap) | Swarms |
 | Epic | **Second Wind** | Once per fight, at 25% health: heals 20% and clears status | **Brutes (best)** |
-| Legendary | **Eternal Bond** | Grows with time spent as your lead: up to +9% all combat stats after 10 h in total. Never decays; no daily streak | Even, all fights |
+| Legendary | **Eternal Bond** | Grows with time spent as your lead: up to **+9% damage and +9% health** after 10 h in total (V4.2.2: narrowed from "all combat stats" to what the sims model). Never decays; no daily streak | Even, all fights |
 | Legendary | **Echo** | Its special repeats 1 s later at 40% power, **on the primary target only (V4.2)** | **Swarms (best)** |
 | Legendary | **Tamer's Calm** | Docile, Curious and Skittish creatures within 20 studs don't flee; peaceful-capture condition ×1.15 | **Capture (best)** |
 | Mythical | **Wildheart** | **Once per 30 min of play (V4.2; was once per biome visit)**, the server points to the nearest existing notable creature (size or visual trait; never announced species spawns) | Exploring |
@@ -96,6 +96,8 @@ Within a tier, each trait is equally likely.
 - **Trade value comes from combinations:** the right trait on the right species and size (e.g. an Echo Titanic) is far rarer than the tier alone.
 
 **Hoarding sealed creatures for events gains nothing.** The tier table a creature uses is **stamped at capture** (`hiddenTable` in the mint record). Inspecting it during a later event doesn't change its odds.
+
+**Stamping is not generating (V4.2.2 clarification).** Capture records only *which table and table version* the first inspection will use. The hidden trait does not exist until the first valid inspection generates it, saves it and only then shows it. Reinspection returns the stored trait. A sealed creature has no hidden trait and no hidden-trait bonus.
 
 ## 5. Species pools, events and bosses
 | Option | Proposal | Why |

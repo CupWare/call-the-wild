@@ -1,6 +1,6 @@
 # Next actions
 
-_Updated 2026-12-10 (V4.2.1)._
+_Updated 2026-12-11 (V4.2.2)._
 
 > **V4.0:** the owner approved the new direction (creature collection + action adventure + combat + capture + sanctuary + trading). It's logged as D-026 (amends D-001) and D-027 (supersedes D-005). Every V4, V4.1 and V4.2 system and number is PROPOSED, including the trait probabilities, size formula, capture deployment and budgets. No game code exists yet. V4.2 trait validation: [TRAIT_RARITY_VALIDATION_V4_2](../10_GAMEPLAY_V4/TRAIT_RARITY_VALIDATION_V4_2.md); final corrections: [TRAIT_VALIDATION_V4_2_1](../10_GAMEPLAY_V4/TRAIT_VALIDATION_V4_2_1.md). **Design documentation stops here.**
 
@@ -24,7 +24,19 @@ These were the five immediate decisions before V4 (details in [§1 of the sheet]
 
 Superseded by V4 (see above). The latest corrections are in [V3_2_2/FINAL_CONSISTENCY_REPORT](V3_2_2/FINAL_CONSISTENCY_REPORT.md).
 
-## After V4-01…V4-05: the combat-and-capture micro prototype
+## Next milestone: a playable Roblox build
+Design documentation is finished ([V4.2.2 review](../10_GAMEPLAY_V4/FINAL_TECHNICAL_REVIEW_V4_2_2.md)). The build starts only after **V4-01** (budget, or the owner's OK for a Claude-built prototype). Capture also needs **V4-02**. **No spending is authorised.**
+
+Build order (owner priority), task IDs in the [backlog](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype):
+1. Creature spawning, individual size, visual trait: CTW-0082…0086, 0088.
+2. Secure capture: CTW-0091.
+3. Sealed inventory: CTW-0101.
+4. First-inspection hidden trait: CTW-0093.
+5. Mobile companion combat: CTW-0087, 0089, 0090, 0097.
+6. Sanctuary income: CTW-0094.
+7. Then the team, boss, telemetry, exploit pass and device playtest.
+
+## After V4-01…V4-05: the combat-and-capture micro prototype (history: earlier wording)
 See [PROTOTYPE_SCOPE_V4](../10_GAMEPLAY_V4/PROTOTYPE_SCOPE_V4.md). The exact build tasks are [CTW-0082…CTW-0100](../06_PRODUCTION/TASK_BACKLOG.md#v4-first-playable-combat-and-capture-micro-prototype) in four milestones: walk and fight, capture and inspect, home and boss, test. V4-01 gates all of them; V4-02 gates capture (CTW-0091). The V3.2.2 Stage 0.5 checklist ([§10](V3_2_2/FINAL_CONSISTENCY_REPORT.md#10-stage-05-implementation-checklist)) is superseded; it's kept as history.
 
 ## Other owner items (not blocking the prototype)

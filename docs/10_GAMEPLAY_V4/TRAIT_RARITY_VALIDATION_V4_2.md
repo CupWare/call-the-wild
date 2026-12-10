@@ -1,5 +1,7 @@
 # Trait rarity validation V4.2 (PROPOSED; every probability and effect value awaits owner approval)
 
+> **V4.2.2:** the economy, size-rarity, hard-encounter and Eternal Bond corrections are in the [V4.2.2 review](FINAL_TECHNICAL_REVIEW_V4_2_2.md).
+>
 > **V4.2.1 corrections:** [TRAIT_VALIDATION_V4_2_1](TRAIT_VALIDATION_V4_2_1.md) fixes this report's simulation details:
 > - the any-visual-trait figure is 4.69% per spawn (not 4.5%);
 > - Kindred marks are per target;
@@ -219,7 +221,7 @@ The V4.1 percentage check is **not** evidence for these traits. V4.2 simulates e
 - **Legendary/Mythical traits are not universally superior.** Each adds 12-23% in its fights, about the same as Iron Will's 14%. The gathering, capture and income winners use Uncommon, Rare and Legendary traits.
 - **Risk:** the small extreme (Microscopic) wins three of the four fight types.
   - Even with no hidden trait, it takes 10-20% less damage than Titanic in single-target fights, because cooldown, evasion and precision all apply there. Big creatures win swarms.
-  - Both extremes are 1-in-10-million rolls, so this matters for prestige rather than everyday play.
+  - Both extremes are 1-in-10,000 size *classes* (V4.2.2 correction: exact sizes like 0.35x and 2.85x are 1 in 12-13 million, but under formula C they fight the same as any member of their class).
   - **Lever if the prototype confirms it:** small-side cooldown coefficient 1.5 → 1.2.
 
 ## 7. Visual traits in the wild: one consistent rule

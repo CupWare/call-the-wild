@@ -16,7 +16,7 @@ Extends [TECHNICAL_ARCHITECTURE](../03_TECHNICAL/TECHNICAL_ARCHITECTURE.md) and 
 | TemperamentService | AI state machines, detection, leash, packs, tick-rate tiers | CreatureService |
 | CombatService | Hits, damage, caps, status effects, aggro, telegraph scheduling, defeat/respawn | CreatureService, ExpeditionService |
 | WildbindService | Relic definitions, crafting, consumption, stack caps | InventoryService |
-| CaptureService | Validation, priority tags, the per-creature bind lock, odds roll, atomic ownership write | Combat, Wildbind, Inventory, Data |
+| CaptureService | Validation, priority tags, the per-creature bind lock, odds roll, atomic ownership write; stamps the hidden-trait **table name and version only** (never generates the trait) | Combat, Wildbind, Inventory, Data |
 | InspectionService | Ownership check; generates the hidden trait once from the stamped table; saves before replying; returns the stored record afterwards | Data |
 | InventoryService | Creatures (active/archive), relics, materials; server counts only | Data |
 | SanctuaryService | Display spots, income, growth, trophies, offline allowance | Inventory, Economy |

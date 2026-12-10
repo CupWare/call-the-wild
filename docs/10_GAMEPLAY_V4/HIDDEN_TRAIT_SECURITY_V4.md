@@ -20,7 +20,7 @@ The V4 list (Night Glow visible; Thrifty, Herdmate, Keen, Swift, Resilient, Fort
    - rate (1 per second);
    - no reveal record exists yet.
 
-   It then rolls tier and trait from the stamped table, and writes the reveal record. It **commits the save before replying** (save-then-show).
+   It then rolls tier and trait from the stamped table, and writes the reveal record. (Capture only stamped the table name and version; this is the first and only moment the trait is generated.) It **commits the save before replying** (save-then-show).
 4. **Later inspections** return the stored record and never roll.
 5. **A sealed trade** moves the creature with no reveal record; the new owner's first inspection generates it.
 
